@@ -5,7 +5,7 @@ blueprint:
   homeassistant:
     min_version: 2026.3.0
   domain: automation
-  description: "**Phiên bản: v.2026.11.24.1**"
+  description: "**Phiên bản: v.2026.11.29.1**"
   input:
     tai_khoan_zalo:
       name: ⓪ Tài khoản Zalo
@@ -111,6 +111,19 @@ blueprint:
           selector:
             boolean: {}
           default: true
+        tre_toi_da_phut:
+          name: Chỉ trả lời tin đến trong vòng N phút
+          description: >-
+            Khi Ralo mất kết nối rồi nối lại, các tin đến lúc offline được báo sang Home Assistant MUỘN (kèm `tre_giay`).
+            Trợ lý chỉ trả lời tin đến trong vòng số phút này — tránh trả lời hàng loạt tin cũ. Đặt 0 = trả lời cả tin muộn.
+          selector:
+            number:
+              min: 0
+              max: 1440
+              step: 1
+              unit_of_measurement: phút
+              mode: box
+          default: 10
 
 mode: queued
 max: 20
@@ -135,6 +148,7 @@ variables:
   mention_sender: !input mention_sender
   send_error: !input send_error
   nhan_tep: !input nhan_tep
+  tre_toi_da_phut: !input tre_toi_da_phut
   ev: "{{ trigger.event.data }}"
   is_voice: "{{ trigger.event.event_type == 'ralo_voice_text' }}"
   thread_id: "{{ ev.thread_id | default('', true) | string }}"
@@ -163,6 +177,9 @@ conditions:
   - condition: template
     alias: Đúng tài khoản Zalo (nếu có chọn)
     value_template: "{{ tai_khoan == '' or not (trigger.event is defined and (trigger.event.event_type | default('')).startswith('ralo')) or (trigger.event.data.entry_id | default('')) == tai_khoan }}"
+  - alias: Tin còn mới (bỏ qua tin đến lúc Ralo offline, quá «Chỉ trả lời tin đến trong vòng N phút»)
+    condition: template
+    value_template: "{{ is_voice or (tre_toi_da_phut | int(0)) == 0 or (ev.tre_giay | default(0, true) | int(0)) <= (tre_toi_da_phut | int(0)) * 60 }}"
   - alias: Không xử lý tin do chính mình gửi
     condition: template
     value_template: "{{ not (ev.is_self | default(false)) }}"
