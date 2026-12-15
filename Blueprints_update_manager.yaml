@@ -214,7 +214,7 @@ blueprint:
         zalo_calling_ttl:
           name: ⏳ Tự xóa tin sau (ms)
           description: >-
-            0 = không tự xóa. Zalo chỉ nhận một số mức cố định (1, 7, 14, 30 ngày); mức khác app sẽ báo lỗi.
+            0 = không tự xóa. Zalo chỉ nhận một số mức cố định (1, 7, 14, 30 ngày); mức khác app sẽ báo lỗi. Muốn thời gian bất kỳ: dùng ô «🧹 Tự xoá (Ralo) sau».
           default: 0
           selector:
             number:
@@ -223,6 +223,31 @@ blueprint:
               step: 1000
               mode: box
               unit_of_measurement: "ms"
+        zalo_calling_ralo_tu_xoa:
+          name: 🧹 Tự xoá (Ralo) sau — thời gian bất kỳ
+          description: >-
+            Tự xoá RIÊNG của Ralo, đặt bất kỳ: số giây hoặc 90s / 15m / 2h / 3d. Để trống = không.
+            Khác ô «Tự xóa tin sau (ms)» của Zalo (chỉ nhận mức cố định).
+          default: ""
+          selector:
+            text: {}
+        zalo_calling_ralo_che_do:
+          name: 🧹 Chế độ tự xoá (Ralo)
+          description: >-
+            Chỉ dùng khi đã đặt «Tự xoá (Ralo) sau». Tự động = theo loại tin; Hai phía = xoá cho mọi người (nhóm, cần quyền quản trị);
+            Chỉ phía tôi = xoá phía tôi + khỏi kho Ralo; Thu hồi = thu hồi tin của tôi ở cả hai phía (trong hạn Zalo cho phép).
+          default: auto
+          selector:
+            select:
+              options:
+                - label: Tự động
+                  value: auto
+                - label: Hai phía
+                  value: hai_phia
+                - label: Chỉ phía tôi
+                  value: phia_toi
+                - label: Thu hồi
+                  value: thu_hoi
         zalo_calling_recall_after:
           name: ↩️ Tự thu hồi sau (giây)
           description: >-
@@ -525,6 +550,8 @@ variables:
   zalo_calling_ma_nhom: !input zalo_calling_ma_nhom
   zalo_calling_ttl: !input zalo_calling_ttl
   zalo_calling_recall_after: !input zalo_calling_recall_after
+  zalo_calling_ralo_tu_xoa: !input zalo_calling_ralo_tu_xoa
+  zalo_calling_ralo_che_do: !input zalo_calling_ralo_che_do
   zalo_calling_format: !input zalo_calling_format
   zalo_calling_text_color: !input zalo_calling_text_color
   zalo_calling_font_size: !input zalo_calling_font_size
@@ -542,6 +569,7 @@ variables:
     {% if zalo_calling_tai_khoan | string | trim != '' %}{% set o = dict(o, entry_id=zalo_calling_tai_khoan | string | trim) %}{% endif %}
     {% if zalo_calling_ttl | int(0) > 0 %}{% set o = dict(o, ttl=zalo_calling_ttl | int) %}{% endif %}
     {% if zalo_calling_recall_after | int(0) > 0 %}{% set o = dict(o, recall_after=zalo_calling_recall_after | int) %}{% endif %}
+    {% if zalo_calling_ralo_tu_xoa | string | trim not in ['', '0'] %}{% set o = dict(o, ralo_tu_xoa_sau=zalo_calling_ralo_tu_xoa | string | trim, ralo_che_do=(zalo_calling_ralo_che_do | default('auto', true))) %}{% endif %}
     {% if zalo_calling_format | string not in ['default', ''] %}{% set o = dict(o, format=zalo_calling_format) %}{% endif %}
     {% if zalo_calling_text_color | string not in ['default', ''] %}{% set o = dict(o, text_color=zalo_calling_text_color) %}{% endif %}
     {% if zalo_calling_font_size | string not in ['default', ''] %}{% set o = dict(o, font_size=zalo_calling_font_size) %}{% endif %}
@@ -558,12 +586,14 @@ variables:
     {% if zalo_calling_tai_khoan | string | trim != '' %}{% set o = dict(o, entry_id=zalo_calling_tai_khoan | string | trim) %}{% endif %}
     {% if zalo_calling_ttl | int(0) > 0 %}{% set o = dict(o, ttl=zalo_calling_ttl | int) %}{% endif %}
     {% if zalo_calling_recall_after | int(0) > 0 %}{% set o = dict(o, recall_after=zalo_calling_recall_after | int) %}{% endif %}
+    {% if zalo_calling_ralo_tu_xoa | string | trim not in ['', '0'] %}{% set o = dict(o, ralo_tu_xoa_sau=zalo_calling_ralo_tu_xoa | string | trim, ralo_che_do=(zalo_calling_ralo_che_do | default('auto', true))) %}{% endif %}
     {{ o }}
   zc_opt_video: >-
     {% set o = {} %}
     {% if zalo_calling_tai_khoan | string | trim != '' %}{% set o = dict(o, entry_id=zalo_calling_tai_khoan | string | trim) %}{% endif %}
     {% if zalo_calling_ttl | int(0) > 0 %}{% set o = dict(o, ttl=zalo_calling_ttl | int) %}{% endif %}
     {% if zalo_calling_recall_after | int(0) > 0 %}{% set o = dict(o, recall_after=zalo_calling_recall_after | int) %}{% endif %}
+    {% if zalo_calling_ralo_tu_xoa | string | trim not in ['', '0'] %}{% set o = dict(o, ralo_tu_xoa_sau=zalo_calling_ralo_tu_xoa | string | trim, ralo_che_do=(zalo_calling_ralo_che_do | default('auto', true))) %}{% endif %}
     {% if zalo_calling_video_thumbnail | string | trim != '' %}{% set o = dict(o, thumbnail=zalo_calling_video_thumbnail | string | trim) %}{% endif %}
     {{ o }}
   zalo_calling_ds: >-
