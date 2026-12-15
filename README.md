@@ -24,10 +24,10 @@ Bộ sưu tập **Home Assistant Blueprints** tích hợp AI (LLM) để tự đ
   - [LLM Vision Camera](#️-llm-vision-camera)
 - **Gửi tin nhắn**
   - [Gửi Telegram (Voice + xóa file)](#-gửi-telegram-voice--xóa-file)
-  - [Gửi Zalo Bot chính thức (Voice)](#-gửi-zalo-bot-chính-thức-voice)
-  - [Gửi Zalo Custom Bot (Voice + xóa file)](#-gửi-zalo-custom-bot-voice--xóa-file)
-  - [🔗 Zalo Calling trong các blueprint cũ](#-zalo-calling-trong-các-blueprint-cũ)
-  - [🎤 Voice gửi Zalo Calling (nhiều người và nhóm)](#-voice-gửi-zalo-calling-nhiều-người-và-nhóm)
+  - [Gửi Chat Bot chính thức (Voice)](#-gửi-chat-bot-chính-thức-voice)
+  - [Gửi Chat Custom (Voice + xóa file)](#-gửi-chat-custom-voice--xóa-file)
+  - [🔗 Ralo trong các blueprint cũ](#-ralo-trong-các-blueprint-cũ)
+  - [🎤 Voice gửi Ralo (nhiều người và nhóm)](#-voice-gửi-ralo-nhiều-người-và-nhóm)
   - [📞 Ralo gọi cảnh báo khi cảm biến kích hoạt](#-ralo-gọi-cảnh-báo-khi-cảm-biến-kích-hoạt)
   - [📲 Ralo quy tắc cho cuộc gọi đến](#-ralo-quy-tắc-cho-cuộc-gọi-đến)
   - [💬 Ralo Messenger tuỳ biến](#-ralo-messenger-tuỳ-biến)
@@ -100,7 +100,7 @@ Một automation cho mọi sự kiện (cảm biến, sự kiện, giờ…) chi
 
 | File `.py` | Blueprint dùng nó |
 |---|---|
-| `common_utilities.py` | `devices_schedules_restart_handler.yaml`, `telegram_bot_webhook.yaml`, `zalo_bot_webhook.yaml`, `memory_tool_local.yaml`, `devices_schedules.yaml` |
+| `common_utilities.py` | `devices_schedules_restart_handler.yaml`, `telegram_bot_webhook.yaml`, `chat_bot_webhook.yaml`, `memory_tool_local.yaml`, `devices_schedules.yaml` |
 | `date_conversion_tool.py` | `create_lunar_events.yaml`, `date_lookup_and_conversion_full_llm.yaml` |
 | `devices_scheduler.py` | `devices_schedules_controller_v2_full_llm.yaml` |
 | `flow_image.py` | `ai_creat_image_weather_3.yaml` |
@@ -108,7 +108,7 @@ Một automation cho mọi sự kiện (cảm biến, sự kiện, giờ…) chi
 | `telegram_bot_handle_tool.py` | `send_to_telegram_full_llm.yaml`, `telegram_bot_webhook.yaml` |
 | `weather_image.py` | `ai_creat_image_weather_2.yaml`, `ai_creat_image_weather_3.yaml` |
 | `youtube_data_tool.py` | `advanced_youtube_search_full_llm.yaml` |
-| `zalo_bot_handle_tool.py` | `ai_creat_image_weather_3.yaml`, `alarm_person_camera.yaml`, `alarm_person_camera_2.yaml`, `alarm_person_camera_3.yaml`, `alarm_person_camera_4.yaml`, `calendar_weather_notification.yaml`, `send_to_zalo_bot_full_llm.yaml`, `zalo_bot_webhook.yaml` |
+| `chat_bot_handle_tool.py` | `ai_creat_image_weather_3.yaml`, `alarm_person_camera.yaml`, `alarm_person_camera_2.yaml`, `alarm_person_camera_3.yaml`, `alarm_person_camera_4.yaml`, `calendar_weather_notification.yaml`, `send_to_chat_bot_full_llm.yaml`, `chat_bot_webhook.yaml` |
 
 ---
 
@@ -124,7 +124,7 @@ Tạo ảnh theo prompt bằng mô hình AI. Chỉ cần nói hoặc nhập mô 
 
 > **Chạy chatgpt2api thì đừng cài blueprint này.** Cổng
 > [chatgpt2api](https://github.com/TriTue2011/chatgpt2api) đã có sẵn công cụ `generate_image`
-> vẽ được từ mọi kênh — Zalo, Telegram lẫn trợ lý trong nhà — kèm `library_media` để xem lại
+> vẽ được từ mọi kênh — Ralo, Chat Bot, Telegram lẫn trợ lý trong nhà — kèm `library_media` để xem lại
 > và `delete_media` để dọn. Vào **Cài đặt → Home Assistant → Giới hạn chức năng** tích ô
 > **🎨 Ảnh** là nói với loa «vẽ con mèo» sẽ ra ảnh, không cần script nào trong HA cả.
 >
@@ -158,7 +158,7 @@ Tạo ảnh AI với ảnh tham chiếu đính kèm (kính, trang phục, phụ 
 
 > **Chạy chatgpt2api thì đừng cài blueprint này.** Cổng
 > [chatgpt2api](https://github.com/TriTue2011/chatgpt2api) đã có sẵn công cụ `generate_image`
-> vẽ được từ mọi kênh — Zalo, Telegram lẫn trợ lý trong nhà — kèm `library_media` để xem lại
+> vẽ được từ mọi kênh — Ralo, Chat Bot, Telegram lẫn trợ lý trong nhà — kèm `library_media` để xem lại
 > và `delete_media` để dọn. Vào **Cài đặt → Home Assistant → Giới hạn chức năng** tích ô
 > **🎨 Ảnh** là nói với loa «vẽ con mèo» sẽ ra ảnh, không cần script nào trong HA cả.
 >
@@ -262,7 +262,7 @@ template:
 
 **Dùng Gemini. Sử dụng addon (dockercompse) https://github.com/luuquangvu/Gemini-FastAPI và tích hợp https://github.com/luuquangvu/hass_local_openai_llm** 
 
-**Cần file Pyscript:** `weather_image.py`, `flow_image.py`, `zalo_bot_handle_tool.py` (trong thư mục `scripts/`, chép vào `/config/pyscript/`).
+**Cần file Pyscript:** `weather_image.py`, `flow_image.py`, `chat_bot_handle_tool.py` (trong thư mục `scripts/`, chép vào `/config/pyscript/`).
 
 [![Import Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2Fai_creat_image_weather.yaml)
 
@@ -270,7 +270,7 @@ template:
 
 [![Import Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2Fai_creat_image_weather_2.yaml)
 
-**Gộp 2 blueprint kèm gửi ảnh qua zalo**
+**Gộp 2 blueprint kèm gửi ảnh qua Ralo / Chat Bot**
 
 [![Import Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2Fai_creat_image_weather_3.yaml)
 
@@ -358,7 +358,7 @@ Gửi ảnh hoặc file cho mô hình ngôn ngữ lớn (LLM) để phân tích 
 
 ## 🚨 Cảnh báo người qua camera bằng AI
 
-Tự động phân tích sự kiện camera bằng AI Task khi phát hiện có người đi qua vùng giám sát. Gửi thông báo kèm ảnh và phân tích AI qua điện thoại, Telegram, Zalo và TTS ra loa.
+Tự động phân tích sự kiện camera bằng AI Task khi phát hiện có người đi qua vùng giám sát. Gửi thông báo kèm ảnh và phân tích AI qua điện thoại, Telegram, Ralo / Chat Bot và TTS ra loa.
 
 | Thông tin | Chi tiết |
 |-----------|----------|
@@ -375,12 +375,12 @@ Tự động phân tích sự kiện camera bằng AI Task khi phát hiện có 
 **Kênh thông báo hỗ trợ:**
 - Mobile App (điện thoại)
 - Telegram
-- Zalo Bot / Zalo Custom Bot
+- Chat Bot (Pyscript) / Bot cá nhân (tích hợp ngoài)
 - TTS (phát qua loa)
 
 **Gemini**
 
-**Cần file Pyscript:** `zalo_bot_handle_tool.py` (trong thư mục `scripts/`, chép vào `/config/pyscript/`).
+**Cần file Pyscript:** `chat_bot_handle_tool.py` (trong thư mục `scripts/`, chép vào `/config/pyscript/`).
 
 [![Import Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2Falarm_person_camera.yaml)
 
@@ -446,9 +446,9 @@ Ba dòng có dính "mất an ninh" chỉ dùng được ở chế độ phân t�
 
 ### Một ảnh hoặc một video thì phân tích đi kèm luôn
 
-Telegram và Zalo cá nhân đều cho gửi ảnh hoặc video kèm chú thích, nên bạn nhận đúng **một tin** có cả hình lẫn lời. Chỉ khi gửi nhiều ảnh mới phải tách hai lần, vì dịch vụ gửi chùm không có chỗ đặt chú thích.
+Telegram và Bot cá nhân (tích hợp ngoài) đều cho gửi ảnh hoặc video kèm chú thích, nên bạn nhận đúng **một tin** có cả hình lẫn lời. Chỉ khi gửi nhiều ảnh mới phải tách hai lần, vì dịch vụ gửi chùm không có chỗ đặt chú thích.
 
-Trần từng kênh khác nhau và blueprint đã tính sẵn: Telegram gộp tối đa 10 ảnh một chùm, Zalo cá nhân tới 50, Zalo Bot không có chùm nên mỗi tấm một tin, còn thông báo điện thoại thì mỗi tấm một thông báo.
+Trần từng kênh khác nhau và blueprint đã tính sẵn: Telegram gộp tối đa 10 ảnh một chùm, Bot cá nhân (Chat Custom) tới 50, Chat Bot (Pyscript) không có chùm nên mỗi tấm một tin, còn thông báo điện thoại thì mỗi tấm một thông báo.
 
 ### Bấm vào thông báo là mở đúng tấm ảnh đó
 
@@ -486,7 +486,7 @@ Thiếu dòng này thì AI Task và thông báo điện thoại không đọc đ
 
 Nhánh video muốn cho AI đọc thẳng tệp mp4 thì phải dùng provider đọc được video, hiện là Google Gemini. Model chạy tại nhà qua Ollama hay llama.cpp chỉ nhận ảnh tĩnh, nên với chúng hãy để video ở chế độ chỉ gửi kèm — đó cũng là mặc định.
 
-**Cần file Pyscript:** `zalo_bot_handle_tool.py` (trong thư mục `scripts/`, chép vào `/config/pyscript/`).
+**Cần file Pyscript:** `chat_bot_handle_tool.py` (trong thư mục `scripts/`, chép vào `/config/pyscript/`).
 
 [![Import Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2Falarm_person_camera_4.yaml)
 
@@ -540,7 +540,7 @@ Model giữ VRAM suốt khung giờ ấy — với Qwen3-VL-4B là khoảng 4,4 
 
 ## 👁️ LLM Vision Camera
 
-Tóm tắt sự kiện cửa ra vào bằng AI với phát hiện người. Hỗ trợ gửi thông báo qua điện thoại, Zalo và phân tích camera khi cửa mở.
+Tóm tắt sự kiện cửa ra vào bằng AI với phát hiện người. Hỗ trợ gửi thông báo qua điện thoại, Ralo / Chat Bot và phân tích camera khi cửa mở.
 
 | Thông tin | Chi tiết |
 |-----------|----------|
@@ -583,72 +583,72 @@ Gửi tin nhắn, ảnh hoặc file qua Telegram bằng giọng nói. Hỗ trợ
 
 ---
 
-## 💬 Gửi Zalo Bot chính thức (Voice)
+## 💬 Gửi Chat Bot chính thức (Voice)
 
-Gửi tin nhắn đến Zalo qua bot chính thức bằng giọng nói. Địa điểm tự động được kèm link Google Maps.
+Gửi tin nhắn đến Chat Bot chính thức bằng giọng nói. Địa điểm tự động được kèm link Google Maps.
 
 | Thông tin | Chi tiết |
 |-----------|----------|
 | **Loại** | Script |
 | **HA tối thiểu** | 2024.10.0 |
-| **Yêu cầu** | Zalo Bot integration (HACS) |
+| **Yêu cầu** | Bot chính thức (Pyscript) |
 
-> **Gửi ảnh không cần mở Home Assistant ra Internet.** Zalo Bot chỉ nhận ảnh qua URL công khai
-> — nó tự đi tải về — nên mặc định blueprint chép ảnh vào `/config/www/zalo` rồi đưa URL đó cho
-> Zalo, tức máy chủ HA của bạn phải ra được Internet. Ai đang chạy `zalo-server` của dự án
+> **Gửi ảnh không cần mở Home Assistant ra Internet.** Chat Bot (Pyscript) chỉ nhận ảnh qua URL công khai
+> — nó tự đi tải về — nên mặc định blueprint chép ảnh vào `/config/www/chat_bot` rồi đưa URL đó cho
+> bot, tức máy chủ HA của bạn phải ra được Internet. Ai đang chạy **máy chủ trung gian** của dự án
 > [chatgpt2api](https://github.com/TriTue2011/chatgpt2api) thì đặt ô **Hành động gửi ảnh** để đẩy
-> thẳng tệp lên server; server lưu vào kho ảnh công khai của nó rồi mới gọi Zalo. Khai trước một
+> thẳng tệp lên server; server lưu vào kho ảnh công khai của nó rồi mới gọi bot. Khai trước một
 > `shell_command`:
 >
 > ```yaml
 > shell_command:
->   zalo_gui_anh: >
->     curl -s -m 30 -X POST http://172.16.10.38:3030/api/zalo-bot/send
+>   gui_anh_chat_bot: >
+>     curl -s -m 30 -X POST http://172.16.10.38:3030/api/chat-bot/send
 >     -H "authorization: Bearer {{ token }}"
 >     -F "text={{ text }}"
 >     -F "photo=@{{ duong_dan }}"
 > ```
 >
-> Đường này còn tự chuyển ảnh không phải PNG sang PNG, vì Zalo trả sai content-type khi byte
+> Đường này còn tự chuyển ảnh không phải PNG sang PNG, vì máy chủ nhận ảnh có thể trả sai content-type khi byte
 > JPEG nằm trong tệp `.png`. Đổi lại: `shell_command` không trả kết quả về, nên blueprint báo
-> "đã gửi đi, chưa có xác nhận" chứ không dám nói đã tới nơi — xem log zalo-server nếu nghi ngờ.
+> "đã gửi đi, chưa có xác nhận" chứ không dám nói đã tới nơi — xem log máy chủ trung gian nếu nghi ngờ.
 
 **Ví dụ lệnh giọng nói:**
-- "Tìm nhà hàng ngon ở Hà Nội và gửi lên Zalo"
-- "Gửi địa chỉ Văn Miếu lên Zalo"
+- "Tìm nhà hàng ngon ở Hà Nội và gửi qua Chat Bot"
+- "Gửi địa chỉ Văn Miếu qua Chat Bot"
 
-**Cần file Pyscript:** `zalo_bot_handle_tool.py` (trong thư mục `scripts/`, chép vào `/config/pyscript/`).
+**Cần file Pyscript:** `chat_bot_handle_tool.py` (trong thư mục `scripts/`, chép vào `/config/pyscript/`).
 
-[![Import Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2Fsend_to_zalo_bot_full_llm.yaml)
+[![Import Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2Fsend_to_chat_bot_full_llm.yaml)
 
 *Hãy đọc kỹ mô tả blueprint trước khi sử dụng.*
 
 ---
 
-## 🧩 Gửi Zalo Custom Bot (Voice + xóa file)
+## 🧩 Gửi Chat Custom (Voice + xóa file)
 
-Gửi tin nhắn, ảnh, video qua Zalo Custom Bot. Hỗ trợ webhook, đồng bộ trạng thái và xóa file sau khi gửi.
+Gửi tin nhắn, ảnh, video qua Bot cá nhân (tích hợp ngoài) / Chat Custom. Hỗ trợ webhook, đồng bộ trạng thái và xóa file sau khi gửi.
 
 | Thông tin | Chi tiết |
 |-----------|----------|
 | **Loại** | Script |
 | **HA tối thiểu** | 2024.10.0 |
-| **Yêu cầu** | Zalo Bot integration (HACS) + [delete-file-home-assistant](https://github.com/chomupashchuk/delete-file-home-assistant) |
+| **Yêu cầu** | Tích hợp Bot cá nhân (HACS) + [delete-file-home-assistant](https://github.com/chomupashchuk/delete-file-home-assistant) |
 
-> **Đây là nhánh riêng của kho này.** Ngày 18/08/2026 kho gốc [luuquangvu/tutorials](https://github.com/luuquangvu/tutorials) đã bỏ đường Zalo Custom Bot để gộp hết về bot OA chính thức. Blueprint dưới đây vẫn được giữ và tự bảo trì ở đây, vì nó gửi qua **tài khoản Zalo cá nhân** — việc mà bot OA không làm được. Đừng cài đồng thời nó và [Gửi Zalo Bot chính thức](#-gửi-zalo-bot-chính-thức-voice): hai script cùng nhận lệnh gửi Zalo sẽ làm trợ lý chọn nhầm.
+> **Đây là nhánh riêng của kho này.** Ngày 18/08/2026 kho gốc [luuquangvu/tutorials](https://github.com/luuquangvu/tutorials) đã bỏ đường Chat Custom để gộp hết về Bot chính thức (Pyscript). Blueprint dưới đây vẫn được giữ và tự bảo trì ở đây, vì nó gửi qua **tài khoản cá nhân** — việc mà Bot chính thức không làm được. Đừng cài đồng thời nó và [Gửi Chat Bot chính thức](#-gửi-chat-bot-chính-thức-voice): hai script cùng nhận lệnh gửi tin sẽ làm trợ lý chọn nhầm.
 
-**Cấu hình Zalo:**
-- **Account:** Số điện thoại tài khoản Zalo
+**Cấu hình Chat Custom:**
+- **Account:** Số điện thoại tài khoản
 - **Thread ID:** ID cuộc hội thoại
 - **Type of Receiver:** User (0) hoặc Group (1)
 - **TTL:** Thời gian tự hủy tin nhắn (ms), 0 = không tự hủy
 - **Delete After Send:** Tự động xóa file ảnh sau khi gửi
 
 **Ví dụ lệnh giọng nói:**
-- "Gửi ảnh camera sân cho nhóm gia đình qua Zalo"
-- "Gửi địa chỉ Hồ Tây cho vợ qua Zalo"
+- "Gửi ảnh camera sân cho nhóm gia đình qua Chat Custom"
+- "Gửi địa chỉ Hồ Tây cho vợ qua Chat Custom"
 
-[![Import Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2Fsend_to_zalo_custom_bot_full_llm.yaml)
+[![Import Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2Fsend_to_chat_custom_bot_full_llm.yaml)
 
 *Hãy đọc kỹ mô tả blueprint trước khi sử dụng.*
 
@@ -656,7 +656,7 @@ Gửi tin nhắn, ảnh, video qua Zalo Custom Bot. Hỗ trợ webhook, đồng 
 
 ## 📞 Ralo gọi cảnh báo khi cảm biến kích hoạt
 
-Cảm biến kích hoạt (có người, khói, rò nước, cửa mở, mất điện...) thì **gọi điện Zalo** cho người bạn chọn: máy đọc cảnh báo rồi nối thẳng loa, mic, camera trong nhà. Gọi **lần lượt** từng người cho tới khi có người nghe máy. **Mọi thứ chọn từ danh sách**, không phải gõ mã.
+Cảm biến kích hoạt (có người, khói, rò nước, cửa mở, mất điện...) thì **gọi điện Ralo** cho người bạn chọn: máy đọc cảnh báo rồi nối thẳng loa, mic, camera trong nhà. Gọi **lần lượt** từng người cho tới khi có người nghe máy. **Mọi thứ chọn từ danh sách**, không phải gõ mã.
 
 **Cần:** Ralo từ bản 2026.11.11.2; người nhận chọn ở *Ralo → Cấu hình*.
 
@@ -691,7 +691,7 @@ Giống blueprint Ralo cùng tên, dùng tích hợp **Telegram Call** (tài kho
 
 ## 💬 Ralo Messenger tuỳ biến
 
-Nhắn tin Zalo (hoặc gọi) khi thiết bị thay đổi, **tuỳ biến rộng nhưng chỉ chọn từ danh sách**: thiết bị theo dõi, chế độ (mọi thay đổi, bật, tắt, vượt ngưỡng, báo cáo hằng ngày), câu có sẵn, kiểu chữ (emoji, đậm, màu, cỡ chữ), người nhận.
+Gửi tin nhắn Ralo (hoặc gọi) khi thiết bị thay đổi, **tuỳ biến rộng nhưng chỉ chọn từ danh sách**: thiết bị theo dõi, chế độ (mọi thay đổi, bật, tắt, vượt ngưỡng, báo cáo hằng ngày), câu có sẵn, kiểu chữ (emoji, đậm, màu, cỡ chữ), người nhận.
 
 **Cần:** Ralo từ bản 2026.11.11.2; người nhận chọn ở *Ralo → Cấu hình*.
 
@@ -701,7 +701,7 @@ Nhắn tin Zalo (hoặc gọi) khi thiết bị thay đổi, **tuỳ biến rộ
 
 ## 💬 Ralo nhắn tin hai chiều với trợ lý
 
-Ai nhắn Zalo cho tài khoản của bạn (người hoặc nhóm bạn chọn) thì **trợ lý hội thoại của Home Assistant** đọc và **trả lời lại trên Zalo**, nhớ mạch trò chuyện theo từng người/nhóm. Chọn người/nhóm từ danh bạ hoặc dán **mã Zalo** cho người lạ; trong nhóm chỉ trả lời khi tin có **từ khóa gọi**. **Không cần Pyscript, không cần token bot, không cần tạo webhook riêng**: tích hợp tự nhận tin từ app.
+Ai gửi tin nhắn Ralo cho tài khoản của bạn (người hoặc nhóm bạn chọn) thì **trợ lý hội thoại của Home Assistant** đọc và **trả lời lại trên Ralo**, nhớ mạch trò chuyện theo từng người/nhóm. Chọn người/nhóm từ danh bạ hoặc dán **mã người nhận / mã nhóm (`threadID`)** cho người lạ; trong nhóm chỉ trả lời khi tin có **từ khóa gọi**. **Không cần Pyscript, không cần token bot, không cần tạo webhook riêng**: tích hợp tự nhận tin từ app.
 
 **Cần:** Ralo đã kết nối với app và một trợ lý hội thoại đã chọn mô hình AI. Đừng bật cùng lúc với quy tắc `reply_ai` của Ralo cho cùng một người/nhóm (mỗi tin sẽ bị trả lời hai lần).
 
@@ -711,7 +711,7 @@ Ai nhắn Zalo cho tài khoản của bạn (người hoặc nhóm bạn chọn)
 
 ## ⏰ Ralo gọi hoặc nhắn nhắc hẹn theo lịch
 
-Đúng giờ đã chọn, **gọi điện Zalo đọc lời nhắc** (hoặc nhắn tin): uống thuốc, đi ngủ, thức dậy, ăn cơm, uống nước, tập thể dục, họp, tưới cây. Hợp cho người lớn tuổi ít nhìn tin nhắn.
+Đúng giờ đã chọn, **gọi điện Ralo đọc lời nhắc** (hoặc nhắn tin): uống thuốc, đi ngủ, thức dậy, ăn cơm, uống nước, tập thể dục, họp, tưới cây. Hợp cho người lớn tuổi ít nhìn tin nhắn.
 
 **Cần:** Ralo từ bản 2026.11.11.2; người nhận chọn ở *Ralo → Cấu hình*.
 
@@ -751,9 +751,9 @@ Người gọi xin chuyển từ thoại sang video: **hỏi trên điện tho�
 
 ---
 
-## 🧩 Tham số của dịch vụ Zalo Calling trong các mẫu
+## 🧩 Tham số của dịch vụ Ralo trong các mẫu
 
-Các blueprint có nhánh **Zalo Calling** (camera 1–4, LLM Vision, lịch và thời tiết, tạo ảnh thời tiết, cập nhật Pyscript, cập nhật blueprint) có thêm các ô chọn từ danh sách, cùng nhóm với ô chọn người nhận: **tự xóa tin**, **tự thu hồi**, **định dạng, màu chữ, cỡ chữ, đậm, nghiêng, gạch chân, tiêu đề, emoji, nhờ AI chọn định dạng**; với video: **chú thích nằm trong video** (một tin duy nhất) và **ảnh bìa** (mặc định là khung hình đầu của chính video). Mọi ô mặc định «Theo mặc định trên thiết bị» nên automation cũ chạy như trước. Ô «thêm người / nhóm theo mã» nay nằm cùng nhóm Zalo Calling.
+Các blueprint có nhánh **Ralo** (camera 1–4, LLM Vision, lịch và thời tiết, tạo ảnh thời tiết, cập nhật Pyscript, cập nhật blueprint) có thêm các ô chọn từ danh sách, cùng nhóm với ô chọn người nhận: **tự xóa tin**, **tự thu hồi**, **định dạng, màu chữ, cỡ chữ, đậm, nghiêng, gạch chân, tiêu đề, emoji, nhờ AI chọn định dạng**; với video: **chú thích nằm trong video** (một tin duy nhất) và **ảnh bìa** (mặc định là khung hình đầu của chính video). Mọi ô mặc định «Theo mặc định trên thiết bị» nên automation cũ chạy như trước. Ô «thêm người / nhóm theo mã» nay nằm cùng nhóm Ralo.
 
 Các mẫu có gọi điện (gọi đi, cảnh báo, nút bấm, nghe máy, nhắc hẹn, messenger) có thêm ô **độ to mic / loa (%)**, **engine TTS** (chọn từ danh sách thực thể tts) và **ngôn ngữ đọc**.
 
@@ -785,9 +785,9 @@ Các mẫu có gọi điện (gọi đi, cảnh báo, nút bấm, nghe máy, nh�
 
 ---
 
-## 🗣️ Voice gọi Zalo: chọn camera, loa, mic và âm lượng
+## 🗣️ Voice gọi Ralo: chọn camera, loa, mic và âm lượng
 
-Script cho **Voice Assistant**: nói *«gọi Đại ca bằng camera phòng khách, loa bếp, âm lượng 40»* là trợ lý gọi đúng thiết bị đó. Người gọi chọn theo **tên**; camera, loa, mic lấy từ **danh sách bạn cho phép** (thứ tự = **ưu tiên dự phòng**: thiết bị đầu không dùng được thì lấy thiết bị kế; chỉ nói một phần tên cũng được). Trợ lý **trả lời kèm thiết bị đã dùng và thiết bị còn có thể chọn**, nên nói tiếp được «đổi sang loa phòng ngủ». Nói *«liệt kê thiết bị gọi Zalo»* để chỉ xem danh sách. Tên không có trong danh sách thì không gọi và đọc lại danh sách.
+Script cho **Voice Assistant**: nói *«gọi Đại ca bằng camera phòng khách, loa bếp, âm lượng 40»* là trợ lý gọi đúng thiết bị đó. Người gọi chọn theo **tên**; camera, loa, mic lấy từ **danh sách bạn cho phép** (thứ tự = **ưu tiên dự phòng**: thiết bị đầu không dùng được thì lấy thiết bị kế; chỉ nói một phần tên cũng được). Trợ lý **trả lời kèm thiết bị đã dùng và thiết bị còn có thể chọn**, nên nói tiếp được «đổi sang loa phòng ngủ». Nói *«liệt kê thiết bị gọi Ralo»* để chỉ xem danh sách. Tên không có trong danh sách thì không gọi và đọc lại danh sách.
 
 **Cần:** Ralo từ bản 2026.11.14.
 
@@ -799,7 +799,7 @@ Script cho **Voice Assistant**: nói *«gọi Đại ca bằng camera phòng kh�
 
 Thay cho các blueprint nút cũ (nghe máy/cúp/gọi đi, nút cho cuộc gọi đến, nhấn nút ở đâu dùng thiết bị ở đó, nút giữa R1 nhiều cử chỉ, một nút nhiều việc — **đã xoá**): **một automation cho mọi nút**. Nút loại nào cũng được (loa R1, Zigbee/Z-Wave/Matter, sự kiện, công tắc…): thêm trigger của từng nút/cử chỉ và đặt **ID** (`don`, `doi`, `giu`…). Phần **Việc** bấm «Thêm» khi cần, **không giới hạn số lượng** (kể cả 100): mỗi việc gồm *nhấn kiểu nào* (ID), *cảm biến + trạng thái nghĩa là đang cần* (ví dụ cảm biến cuộc gọi = `incoming`) và các lời gọi dịch vụ chạy khi được chọn. Mỗi lần bấm, việc có cảm biến **vừa đổi trạng thái gần đây nhất** thắng (hoặc việc đứng đầu / chạy tất cả); việc không chọn cảm biến là việc dự phòng; ngoài ra có ô «Việc dự phòng» đầy đủ hành động của HA.
 
-Ví dụ nút R1: nhấn đơn + cuộc gọi Zalo/Telegram đang đổ chuông → nghe máy bằng loa và mic R1; nhấn đôi + không có cuộc gọi → gọi Zalo cho bạn.
+Ví dụ nút R1: nhấn đơn + cuộc gọi Ralo/Telegram đang đổ chuông → nghe máy bằng loa và mic R1; nhấn đôi + không có cuộc gọi → gọi Ralo cho bạn.
 
 **Cần:** một nút có trigger. Automation đã tạo từ blueprint nút cũ vẫn chạy trên máy bạn, nhưng nên tạo lại bằng blueprint này.
 
@@ -807,21 +807,21 @@ Ví dụ nút R1: nhấn đơn + cuộc gọi Zalo/Telegram đang đổ chuông 
 
 ---
 
-## 🎤 Voice gửi Zalo Calling (nhiều người và nhóm)
+## 🎤 Voice gửi Ralo (nhiều người và nhóm)
 
-Script cho **Voice Assistant** (Assist): gửi tin nhắn, vị trí hoặc ảnh cho **nhiều người và nhóm cùng lúc** qua **Zalo Calling**. Người nhận **chọn từ danh sách** (thực thể `notify.ralo_...`), không gõ mã Zalo. Cùng khuôn với «Gửi Zalo Custom Bot», nhưng không cần số điện thoại tài khoản và mã nhóm.
+Script cho **Voice Assistant** (Assist): gửi tin nhắn, vị trí hoặc ảnh cho **nhiều người và nhóm cùng lúc** qua **Ralo**. Người nhận **chọn từ danh sách** (thực thể `notify.ralo_...`), không gõ mã người nhận / mã nhóm (`threadID`). Cùng khuôn với «Gửi Chat Custom», nhưng không cần số điện thoại tài khoản và mã nhóm.
 
-**Cần:** Zalo Calling từ bản 2026.11.11.3; người nhận chọn ở *Ralo → Cấu hình*.
+**Cần:** Ralo từ bản 2026.11.11.3; người nhận chọn ở *Ralo → Cấu hình*.
 
 [![Import Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2Fsend_to_ralo_full_llm.yaml)
 
 ---
 
-## 🔗 Zalo Calling trong các blueprint cũ
+## 🔗 Ralo trong các blueprint cũ
 
-Các blueprint sau **đã có thêm nhóm «Zalo Calling»** (cạnh Zalo Bot / Zalo Custom): bật nó, chọn người nhận từ danh sách (người và nhóm lẫn lộn đều được) **hoặc nhập mã Zalo (threadID) của người/nhóm bất kỳ**, và blueprint gửi **song song** qua Zalo Calling. Cần Zalo Calling từ bản `2026.11.11.3`.
+Các blueprint sau **đã có thêm nhóm «Ralo»** (cạnh Chat Bot / Chat Custom): bật nó, chọn người nhận từ danh sách (người và nhóm lẫn lộn đều được) **hoặc nhập mã người nhận / mã nhóm (`threadID`) bất kỳ**, và blueprint gửi **song song** qua Ralo. Cần Ralo từ bản `2026.11.11.3`.
 
-| Blueprint | Gửi qua Zalo Calling |
+| Blueprint | Gửi qua Ralo |
 |---|---|
 | Cảnh báo người qua camera bằng AI (1, 2, 3) | Ảnh chụp kèm chú thích, kết quả AI, tin báo lỗi |
 | Cảnh báo camera AI 4 | Ảnh sớm/muộn, video sớm/muộn, kết quả AI, chữ riêng, tin báo lỗi |
@@ -846,7 +846,7 @@ Cài tích hợp **Pyscript** (HACS), bật `allow_all_imports` và `hass_is_glo
 - [Import](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2Fdevices_schedules_restart_handler.yaml) — `devices_schedules_restart_handler.yaml`: Khôi phục hẹn giờ thiết bị sau khi HA khởi động lại (bản cũ); cần `common_utilities.py`
 - [Import](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2Flink_multiple_devices.yaml) — `link_multiple_devices.yaml`: Liên kết trạng thái bật/tắt của nhiều thiết bị; không cần file `.py`
 - [Import](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2Ftelegram_bot_webhook.yaml) — `telegram_bot_webhook.yaml`: Bot Telegram hai chiều với Home Assistant (webhook); cần `telegram_bot_handle_tool.py`, `common_utilities.py`
-- [Import](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2Fzalo_bot_webhook.yaml) — `zalo_bot_webhook.yaml`: Bot Zalo hai chiều với Home Assistant (webhook); cần `zalo_bot_handle_tool.py`, `common_utilities.py`
+- [Import](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2Fchat_bot_webhook.yaml) — `chat_bot_webhook.yaml`: Chat Bot hai chiều với Home Assistant (webhook); cần `chat_bot_handle_tool.py`, `common_utilities.py`
 - [Import](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2Fcheck_the_device_turns_on_manually.yaml) — `check_the_device_turns_on_manually.yaml`: Phát hiện thiết bị bị bật tay; không cần file `.py`
 - [Import](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2Fstate_activated_device_with_timer.yaml) — `state_activated_device_with_timer.yaml`: Thiết bị bật thì tự tắt sau một khoảng thời gian; không cần file `.py`
 - [Import](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2Fmemory_tool_local.yaml) — `memory_tool_local.yaml`: Bộ nhớ cục bộ cho Assist (dọn bộ nhớ theo lịch); cần `memory.py`, `common_utilities.py`
@@ -904,10 +904,10 @@ Tự động nhắc nhở các sự kiện âm lịch kèm theo thông tin thờ
 **Kênh thông báo hỗ trợ:**
 - Mobile App
 - Telegram
-- Zalo Bot / Zalo Custom Bot
+- Chat Bot (Pyscript) / Bot cá nhân (tích hợp ngoài)
 - TTS (phát qua loa)
 
-**Cần file Pyscript:** `zalo_bot_handle_tool.py` (trong thư mục `scripts/`, chép vào `/config/pyscript/`).
+**Cần file Pyscript:** `chat_bot_handle_tool.py` (trong thư mục `scripts/`, chép vào `/config/pyscript/`).
 
 [![Import Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2Fcalendar_weather_notification.yaml)
 
@@ -1017,7 +1017,7 @@ Khi một thực thể chuyển trạng thái theo cấu hình, **bật hẹn gi
 
 ## 🔄 Tự động cập nhật Blueprints
 
-Quản lý việc kiểm tra và cập nhật blueprints tự động, với thông báo qua Zalo khi có phiên bản mới.
+Quản lý việc kiểm tra và cập nhật blueprints tự động, với thông báo qua Ralo / Chat Bot khi có phiên bản mới.
 
 | Thông tin | Chi tiết |
 |-----------|----------|
@@ -1039,7 +1039,7 @@ Quản lý việc kiểm tra và cập nhật blueprints tự động, với th�
 - **Lịch tự động:** Bật/tắt kiểm tra định kỳ
 - **Giờ kiểm tra:** 0–23 (mặc định: 3h sáng)
 - **Reload sau cập nhật:** Tự động reload automations và scripts
-- **Thông báo:** Hỗ trợ Zalo khi có cập nhật mới
+- **Thông báo:** Hỗ trợ Ralo / Chat Bot khi có cập nhật mới
 
 > **Cài đặt script:** Xem [hướng dẫn cài đặt Scripts](#️-cài-đặt-scripts-shell)
 
@@ -1397,7 +1397,7 @@ bash /config/scripts/pyscript_sync_from_urls.sh --update --no-reload
 1. Cài tích hợp **Pyscript** qua HACS.
 2. Trong `configuration.yaml`: `pyscript:` với `allow_all_imports: true` và `hass_is_global: true`.
 3. Chép các file `.py` cần dùng và `requirements.txt` từ `scripts/` vào `/config/pyscript/` (hoặc dùng blueprint «Tự động cập nhật Pyscript» ở trên).
-4. Token bot đặt trong `secrets.yaml` (ví dụ `zalo_bot_token`, `telegram_bot_token`) như hướng dẫn trong mô tả từng blueprint.
+4. Token bot đặt trong `secrets.yaml` (ví dụ `chat_bot_token`, `telegram_bot_token`) như hướng dẫn trong mô tả từng blueprint.
 
 ---
 
@@ -1469,8 +1469,8 @@ push vào `main` và mỗi pull request; riêng push vào `main` thì workflow c
 | 10 | Giữ model AI thức | Automation | 2026.3.0 | Gọi định kỳ cho model chạy tại nhà |
 | 11 | LLM Vision Camera | Automation | 2024.10.0 | Phân tích camera real-time |
 | 12 | Gửi Telegram | Script | 2024.10.0 | Gửi tin/ảnh qua Telegram |
-| 13 | Gửi Zalo Bot | Script | 2024.10.0 | Gửi tin qua Zalo chính thức |
-| 14 | Gửi Zalo Custom | Script | 2024.10.0 | Gửi tin/ảnh qua Zalo cá nhân |
+| 13 | Gửi Chat Bot | Script | 2024.10.0 | Gửi tin qua Bot chính thức (Pyscript) |
+| 14 | Gửi Chat Custom | Script | 2024.10.0 | Gửi tin/ảnh qua Bot cá nhân (tích hợp ngoài) |
 | 15 | Lịch âm & thời tiết | Automation | 2024.10.0 | Nhắc lịch âm + thời tiết |
 | 16 | Danh ngôn hàng ngày | Automation | 2025.7.0 | Quote AI tự động |
 | 17 | Kiểm tra thiết bị | Automation | 2024.10.0 | Phân biệt nguồn điều khiển |
@@ -1481,11 +1481,11 @@ push vào `main` và mỗi pull request; riêng push vào `main` thì workflow c
 | 22 | Ralo Messenger | Automation | 2026.3.0 | Nhắn tin hoặc gọi tuỳ biến theo thiết bị |
 | 23 | Ralo nhắc hẹn | Automation | 2026.3.0 | Gọi hoặc nhắn nhắc theo lịch |
 | 24 | Hẹn giờ phục hồi | Automation | 2024.10.0 | Hẹn giờ tự phục hồi sau khởi động lại |
-| 25 | Voice gửi Zalo Calling | Script | 2026.3.0 | Gửi tin/vị trí/ảnh tới nhiều người và nhóm |
+| 25 | Voice gửi Ralo | Script | 2026.3.0 | Gửi tin/vị trí/ảnh tới nhiều người và nhóm |
 | 26 | Khôi phục hẹn giờ thiết bị sau khi HA khởi động lại | Automation | — | common_utilities.py |
 | 27 | Liên kết trạng thái bật/tắt của nhiều thiết bị | Automation | 2024.12.0 | — |
 | 28 | Bot Telegram hai chiều với Home Assistant | Automation | 2025.8.0 | telegram_bot_handle_tool.py, common_utilities.py |
-| 29 | Bot Zalo hai chiều với Home Assistant | Automation | 2025.8.0 | zalo_bot_handle_tool.py, common_utilities.py |
+| 29 | Chat Bot hai chiều với Home Assistant | Automation | 2025.8.0 | chat_bot_handle_tool.py, common_utilities.py |
 | 30 | Phát hiện thiết bị bị bật tay | Automation | 2024.12.0 | — |
 | 31 | Thiết bị bật thì tự tắt sau một khoảng thời gian | Automation | 2024.12.0 | — |
 | 32 | Bộ nhớ cục bộ cho Assist | Automation | 2024.12.0 | memory.py, common_utilities.py |
@@ -1509,7 +1509,7 @@ push vào `main` và mỗi pull request; riêng push vào `main` thì workflow c
 | 50 | Bộ nhớ ghi nhớ cho Assist | Script | 2024.12.0 | memory.py |
 | 51 | Ralo gọi đi tuỳ biến | Automation | 2026.3.0 | Ralo gọi đi tuỳ biến |
 | 52 | Ralo người gọi xin chuyển sang video | Automation | 2026.3.0 | Ralo người gọi xin chuyển sang video |
-| 53 | Ralo nhắn tin hai chiều với trợ lý | Automation | 2026.3.0 | Trợ lý trả lời tin Zalo |
+| 53 | Ralo nhắn tin hai chiều với trợ lý | Automation | 2026.3.0 | Trợ lý trả lời tin nhắn Ralo |
 | 54 | Nút bấm mọi loại, thêm bao nhiêu việc cũng được | Automation | 2026.3.0 | Một automation cho mọi nút; việc có cảm biến đổi gần nhất thắng |
 | 55 | Telegram Call quy tắc cuộc gọi đến | Automation | 2026.3.0 | apply_call_rule: người/thẻ/danh bạ/người lạ, báo loa, tự nghe, lời nhắn |
 

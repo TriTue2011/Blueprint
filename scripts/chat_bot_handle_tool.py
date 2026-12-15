@@ -1,4 +1,4 @@
-"""Zalo Bot integration tools and service handlers for Home Assistant."""
+"""Chat Bot integration tools and service handlers for Home Assistant."""
 
 import asyncio
 import contextlib
@@ -16,9 +16,9 @@ import httpx
 import orjson
 from homeassistant.helpers import network
 
-DIRECTORY = "/media/zalo"
-WWW_DIRECTORY = "/config/www/zalo"
-TOKEN = pyscript.config.get("zalo_bot_token")  # noqa: F821  # ty:ignore[unresolved-reference]
+DIRECTORY = "/media/chat_bot"
+WWW_DIRECTORY = "/config/www/chat_bot"
+TOKEN = pyscript.config.get("chat_bot_token") or pyscript.config.get("zalo_bot_token")  # noqa: F821  # ty:ignore[unresolved-reference]
 if TOKEN:
     TOKEN = TOKEN.strip()
 
@@ -27,9 +27,9 @@ _session_lock = asyncio.Lock()
 
 
 if not TOKEN:
-    raise ValueError("Zalo bot token is missing")
+    raise ValueError("Chat bot token is missing")
 
-ZALO_API_BASE_URL = f"https://bot-api.zaloplatforms.com/bot{TOKEN}"
+BOT_API_BASE_URL = f"https://bot-api.zaloplatforms.com/bot{TOKEN}"
 
 
 def _clean_error(error: Exception | str) -> str:
@@ -182,7 +182,7 @@ async def _download_file(client: httpx.AsyncClient, url: str) -> tuple[str, str,
     try:
         safe_url = _validate_download_url(url)
         parsed_url = urlparse(safe_url)
-        original_name = Path(parsed_url.path).name or "zalo_file"
+        original_name = Path(parsed_url.path).name or "chat_bot_file"
 
         file_path, content_type = await asyncio.to_thread(
             _download_file_chunks_with_headers,
@@ -198,8 +198,8 @@ async def _download_file(client: httpx.AsyncClient, url: str) -> tuple[str, str,
 
 
 async def _send_message(client: httpx.AsyncClient, chat_id: str, message: str) -> dict[str, Any]:
-    """Send a text message via the Zalo Bot API."""
-    url = f"{ZALO_API_BASE_URL}/sendMessage"
+    """Send a text message via the Chat Bot API."""
+    url = f"{BOT_API_BASE_URL}/sendMessage"
     text = message
     if len(text) > 2000:
         text = f"{text[:1997]}..."
@@ -216,8 +216,8 @@ async def _send_photo(
     photo_url: str,
     caption: str | None = None,
 ) -> dict[str, Any]:
-    """Send a photo to a Zalo chat using a public URL."""
-    url = f"{ZALO_API_BASE_URL}/sendPhoto"
+    """Send a photo to a chat using a public URL."""
+    url = f"{BOT_API_BASE_URL}/sendPhoto"
     payload: dict[str, Any] = {"chat_id": chat_id, "photo": photo_url}
     if caption:
         payload["caption"] = caption
@@ -232,8 +232,8 @@ async def _send_sticker(
     chat_id: str,
     sticker: str,
 ) -> dict[str, Any]:
-    """Send a sticker to a Zalo chat using its sticker ID."""
-    url = f"{ZALO_API_BASE_URL}/sendSticker"
+    """Send a sticker to a chat using its sticker ID."""
+    url = f"{BOT_API_BASE_URL}/sendSticker"
     payload = {"chat_id": chat_id, "sticker": sticker}
     data = orjson.dumps(payload).decode("utf-8")
     resp = await client.post(url, content=data, headers={"Content-Type": "application/json"})
@@ -242,7 +242,7 @@ async def _send_sticker(
 
 
 def _validate_voice_url(url: str) -> str:
-    """Validate a public AAC voice URL accepted by the Zalo Bot API."""
+    """Validate a public AAC voice URL accepted by the Chat Bot API."""
     safe_url = _validate_download_url(url)
     if Path(urlparse(safe_url).path).suffix.lower() != ".aac":
         raise ValueError("voice_url must reference a file with the .aac extension")
@@ -254,8 +254,8 @@ async def _send_voice(
     chat_id: str,
     voice_url: str,
 ) -> dict[str, Any]:
-    """Send an AAC voice message to a one-to-one Zalo chat."""
-    url = f"{ZALO_API_BASE_URL}/sendVoice"
+    """Send an AAC voice message to a one-to-one chat."""
+    url = f"{BOT_API_BASE_URL}/sendVoice"
     payload = {"chat_id": chat_id, "voice_url": voice_url}
     data = orjson.dumps(payload).decode("utf-8")
     resp = await client.post(url, content=data, headers={"Content-Type": "application/json"})
@@ -264,8 +264,8 @@ async def _send_voice(
 
 
 async def _get_webhook_info(client: httpx.AsyncClient) -> dict[str, Any]:
-    """Retrieve current Zalo webhook status."""
-    url = f"{ZALO_API_BASE_URL}/getWebhookInfo"
+    """Retrieve current Chat Bot webhook status."""
+    url = f"{BOT_API_BASE_URL}/getWebhookInfo"
     resp = await client.post(url, json={})
     resp.raise_for_status()
     return orjson.loads(resp.content)
@@ -277,8 +277,8 @@ async def _set_webhook(
     webhook_id: str,
     secret_token: str,
 ) -> dict[str, Any]:
-    """Configure the Zalo bot webhook URL."""
-    url = f"{ZALO_API_BASE_URL}/setWebhook"
+    """Configure the Chat Bot webhook URL."""
+    url = f"{BOT_API_BASE_URL}/setWebhook"
     params = {
         "url": f"{base_url}/api/webhook/{webhook_id}",
         "secret_token": secret_token,
@@ -290,24 +290,24 @@ async def _set_webhook(
 
 
 async def _test_webhook(client: httpx.AsyncClient) -> dict[str, Any]:
-    """Test whether the configured Zalo webhook can receive a request."""
-    url = f"{ZALO_API_BASE_URL}/testWebhook"
+    """Test whether the configured Chat Bot webhook can receive a request."""
+    url = f"{BOT_API_BASE_URL}/testWebhook"
     resp = await client.post(url, json={})
     resp.raise_for_status()
     return orjson.loads(resp.content)
 
 
 async def _delete_webhook(client: httpx.AsyncClient) -> dict[str, Any]:
-    """Remove the Zalo bot webhook configuration."""
-    url = f"{ZALO_API_BASE_URL}/deleteWebhook"
+    """Remove the Chat Bot webhook configuration."""
+    url = f"{BOT_API_BASE_URL}/deleteWebhook"
     resp = await client.post(url, json={})
     resp.raise_for_status()
     return orjson.loads(resp.content)
 
 
 async def _get_updates(client: httpx.AsyncClient, timeout: int = 30) -> dict[str, Any]:
-    """Fetch updates from Zalo using long polling."""
-    url = f"{ZALO_API_BASE_URL}/getUpdates"
+    """Fetch updates from the Chat Bot API using long polling."""
+    url = f"{BOT_API_BASE_URL}/getUpdates"
     payload = {"timeout": timeout}
     data = orjson.dumps(payload).decode("utf-8")
     resp = await client.post(url, content=data, headers={"Content-Type": "application/json"})
@@ -316,16 +316,16 @@ async def _get_updates(client: httpx.AsyncClient, timeout: int = 30) -> dict[str
 
 
 async def _get_me(client: httpx.AsyncClient) -> dict[str, Any]:
-    """Retrieve basic Zalo bot account information."""
-    url = f"{ZALO_API_BASE_URL}/getMe"
+    """Retrieve basic Chat Bot account information."""
+    url = f"{BOT_API_BASE_URL}/getMe"
     resp = await client.post(url, json={})
     resp.raise_for_status()
     return orjson.loads(resp.content)
 
 
 async def _send_chat_action(client: httpx.AsyncClient, chat_id: str, action: str = "typing") -> dict[str, Any]:
-    """Broadcast a chat action status to a Zalo conversation."""
-    url = f"{ZALO_API_BASE_URL}/sendChatAction"
+    """Broadcast a chat action status to a conversation."""
+    url = f"{BOT_API_BASE_URL}/sendChatAction"
     params = {"chat_id": chat_id, "action": action}
     data = orjson.dumps(params).decode("utf-8")
     resp = await client.post(url, content=data, headers={"Content-Type": "application/json"})
@@ -349,7 +349,7 @@ async def _copy_to_www(file_path: str) -> tuple[str, str]:
 
     await asyncio.to_thread(shutil.copyfile, normalized, dest_path)
 
-    public_url = f"{external}/local/zalo/{name}"
+    public_url = f"{external}/local/chat_bot/{name}"
     return public_url, dest_path
 
 
@@ -404,11 +404,11 @@ async def _daily_cleanup() -> None:
 
 
 @service(supports_response="only")  # noqa: F821  # ty:ignore[unresolved-reference]
-async def send_zalo_message(chat_id: str, message: str) -> dict[str, Any]:
+async def send_chat_bot_message(chat_id: str, message: str) -> dict[str, Any]:
     """
     yaml
-    name: Send Zalo Message
-    description: Send a plain text message to a Zalo chat via your bot.
+    name: Send Chat Bot Message
+    description: Send a plain text message to a chat via your bot.
     fields:
       chat_id:
         name: Chat ID
@@ -437,16 +437,16 @@ async def send_zalo_message(chat_id: str, message: str) -> dict[str, Any]:
 
 
 @service(supports_response="only")  # noqa: F821  # ty:ignore[unresolved-reference]
-async def get_zalo_file(url: str) -> dict[str, Any]:
+async def get_chat_bot_file(url: str) -> dict[str, Any]:
     """
     yaml
-    name: Get Zalo File
+    name: Get Chat Bot File
     description: >-
       Download a file by direct URL and save it under Home Assistant media; returns a local path and file type.
     fields:
       url:
         name: URL
-        description: Direct file URL (e.g., from a Zalo attachment).
+        description: Direct file URL (e.g., from a chat attachment).
         required: true
         selector:
           text:
@@ -459,7 +459,7 @@ async def get_zalo_file(url: str) -> dict[str, Any]:
 
         file_path, header_content_type, error = await _download_file(client, url)
         if not file_path:
-            return {"error": f"Unable to download the file from Zalo. {error}"}
+            return {"error": f"Unable to download the file from the chat platform. {error}"}
 
         mimetypes.add_type("text/plain", ".yaml")
         guessed_mime, _ = (
@@ -497,10 +497,10 @@ async def get_zalo_file(url: str) -> dict[str, Any]:
 
 
 @service(supports_response="only")  # noqa: F821  # ty:ignore[unresolved-reference]
-async def get_zalo_webhook() -> dict[str, Any]:
+async def get_chat_bot_webhook() -> dict[str, Any]:
     """
     yaml
-    name: Get Zalo Bot Webhook
+    name: Get Chat Bot Webhook
     description: Retrieve current webhook configuration and status.
     """
     try:
@@ -513,12 +513,12 @@ async def get_zalo_webhook() -> dict[str, Any]:
 
 
 @service(supports_response="only")  # noqa: F821  # ty:ignore[unresolved-reference]
-async def test_zalo_webhook() -> dict[str, Any]:
+async def test_chat_bot_webhook() -> dict[str, Any]:
     """
     yaml
-    name: Test Zalo Bot Webhook
+    name: Test Chat Bot Webhook
     description: >-
-      Immediately test whether the configured Zalo webhook responds successfully.
+      Immediately test whether the configured Chat Bot webhook responds successfully.
       Check result.ok in the response; the outer ok only indicates that the API call succeeded.
     """
     try:
@@ -531,11 +531,11 @@ async def test_zalo_webhook() -> dict[str, Any]:
 
 
 @service(supports_response="only")  # noqa: F821  # ty:ignore[unresolved-reference]
-async def set_zalo_webhook(webhook_id: str | None = None) -> dict[str, Any]:
+async def set_chat_bot_webhook(webhook_id: str | None = None) -> dict[str, Any]:
     """
     yaml
-    name: Set Zalo Bot Webhook
-    description: Configure the HTTPS webhook endpoint for your Zalo bot.
+    name: Set Chat Bot Webhook
+    description: Configure the HTTPS webhook endpoint for your Chat Bot.
     fields:
       webhook_id:
         name: Webhook ID
@@ -562,10 +562,10 @@ async def set_zalo_webhook(webhook_id: str | None = None) -> dict[str, Any]:
 
 
 @service(supports_response="only")  # noqa: F821  # ty:ignore[unresolved-reference]
-async def delete_zalo_webhook() -> dict[str, Any]:
+async def delete_chat_bot_webhook() -> dict[str, Any]:
     """
     yaml
-    name: Delete Zalo Bot Webhook
+    name: Delete Chat Bot Webhook
     description: Remove the webhook configuration and stop webhook delivery.
     """
     try:
@@ -578,10 +578,10 @@ async def delete_zalo_webhook() -> dict[str, Any]:
 
 
 @service(supports_response="only")  # noqa: F821  # ty:ignore[unresolved-reference]
-async def get_zalo_updates(timeout: int = 30) -> dict[str, Any]:
+async def get_chat_bot_updates(timeout: int = 30) -> dict[str, Any]:
     """
     yaml
-    name: Get Zalo Updates
+    name: Get Chat Bot Updates
     description: Fetch new messages via long polling (use when no webhook).
     fields:
       timeout:
@@ -612,10 +612,10 @@ async def get_zalo_updates(timeout: int = 30) -> dict[str, Any]:
 
 
 @service(supports_response="only")  # noqa: F821  # ty:ignore[unresolved-reference]
-async def get_zalo_bot_info() -> dict[str, Any]:
+async def get_chat_bot_info() -> dict[str, Any]:
     """
     yaml
-    name: Get Zalo Bot Information
+    name: Get Chat Bot Information
     description: Get basic bot profile and status.
     """
     try:
@@ -628,10 +628,10 @@ async def get_zalo_bot_info() -> dict[str, Any]:
 
 
 @service(supports_response="only")  # noqa: F821  # ty:ignore[unresolved-reference]
-async def send_zalo_chat_action(chat_id: str) -> dict[str, Any]:
+async def send_chat_bot_chat_action(chat_id: str) -> dict[str, Any]:
     """
     yaml
-    name: Send Zalo Chat Action
+    name: Send Chat Bot Chat Action
     description: Show a 'typing' indicator in the chat.
     fields:
       chat_id:
@@ -654,16 +654,16 @@ async def send_zalo_chat_action(chat_id: str) -> dict[str, Any]:
 
 
 @service(supports_response="only")  # noqa: F821  # ty:ignore[unresolved-reference]
-async def send_zalo_photo(
+async def send_chat_bot_photo(
     chat_id: str,
     file_path: str,
     caption: str | None = None,
 ) -> dict[str, Any]:
     """
     yaml
-    name: Send Zalo Photo
+    name: Send Chat Bot Photo
     description: >-
-      Send a local image by temporarily publishing it to /local/zalo and posting its URL to Zalo;
+      Send a local image by temporarily publishing it to /local/chat_bot and posting its URL to the chat;
       the published file is deleted after a successful send.
     fields:
       chat_id:
@@ -674,7 +674,7 @@ async def send_zalo_photo(
           text:
       file_path:
         name: File Path
-        description: Local image path under /media or local/; the file is copied to /config/www/zalo temporarily.
+        description: Local image path under /media or local/; the file is copied to /config/www/chat_bot temporarily.
         required: true
         selector:
           text:
@@ -701,11 +701,11 @@ async def send_zalo_photo(
 
 
 @service(supports_response="only")  # noqa: F821  # ty:ignore[unresolved-reference]
-async def send_zalo_sticker(chat_id: str, sticker: str) -> dict[str, Any]:
+async def send_chat_bot_sticker(chat_id: str, sticker: str) -> dict[str, Any]:
     """
     yaml
-    name: Send Zalo Sticker
-    description: Send a sticker to a Zalo user or conversation by sticker ID.
+    name: Send Chat Bot Sticker
+    description: Send a sticker to a chat user or conversation by sticker ID.
     fields:
       chat_id:
         name: Chat ID
@@ -733,13 +733,13 @@ async def send_zalo_sticker(chat_id: str, sticker: str) -> dict[str, Any]:
 
 
 @service(supports_response="only")  # noqa: F821  # ty:ignore[unresolved-reference]
-async def send_zalo_voice(chat_id: str, voice_url: str) -> dict[str, Any]:
+async def send_chat_bot_voice(chat_id: str, voice_url: str) -> dict[str, Any]:
     """
     yaml
-    name: Send Zalo Voice
+    name: Send Chat Bot Voice
     description: >-
-      Send an AAC voice message from a public HTTPS URL to a one-to-one Zalo chat.
-      Group chats are not supported by the Zalo API.
+      Send an AAC voice message from a public HTTPS URL to a one-to-one chat.
+      Group chats are not supported by the Bot API.
     fields:
       chat_id:
         name: Chat ID
@@ -768,3 +768,204 @@ async def send_zalo_voice(chat_id: str, voice_url: str) -> dict[str, Any]:
         clean_error = _clean_error(error)
         log.error(f"{__name__}: {clean_error}")  # noqa: F821  # ty:ignore[unresolved-reference]
         return {"error": f"An unexpected error occurred during processing: {clean_error}"}
+
+
+# Bí danh tương thích ngược (Để bước 2)
+
+
+@service(supports_response="only")  # noqa: F821  # ty:ignore[unresolved-reference]
+async def send_zalo_message(chat_id: str, message: str) -> dict[str, Any]:
+    """
+    yaml
+    name: Legacy Alias - Send Message
+    description: Backward-compatible alias for send_chat_bot_message.
+    fields:
+      chat_id:
+        name: Chat ID
+        required: true
+        selector:
+          text:
+      message:
+        name: Message
+        required: true
+        selector:
+          text:
+    """
+    return await send_chat_bot_message(chat_id=chat_id, message=message)
+
+
+@service(supports_response="only")  # noqa: F821  # ty:ignore[unresolved-reference]
+async def get_zalo_file(url: str) -> dict[str, Any]:
+    """
+    yaml
+    name: Legacy Alias - Get File
+    description: Backward-compatible alias for get_chat_bot_file.
+    fields:
+      url:
+        name: URL
+        required: true
+        selector:
+          text:
+    """
+    return await get_chat_bot_file(url=url)
+
+
+@service(supports_response="only")  # noqa: F821  # ty:ignore[unresolved-reference]
+async def get_zalo_webhook() -> dict[str, Any]:
+    """
+    yaml
+    name: Legacy Alias - Get Webhook
+    description: Backward-compatible alias for get_chat_bot_webhook.
+    """
+    return await get_chat_bot_webhook()
+
+
+@service(supports_response="only")  # noqa: F821  # ty:ignore[unresolved-reference]
+async def test_zalo_webhook() -> dict[str, Any]:
+    """
+    yaml
+    name: Legacy Alias - Test Webhook
+    description: Backward-compatible alias for test_chat_bot_webhook.
+    """
+    return await test_chat_bot_webhook()
+
+
+@service(supports_response="only")  # noqa: F821  # ty:ignore[unresolved-reference]
+async def set_zalo_webhook(webhook_id: str | None = None) -> dict[str, Any]:
+    """
+    yaml
+    name: Legacy Alias - Set Webhook
+    description: Backward-compatible alias for set_chat_bot_webhook.
+    fields:
+      webhook_id:
+        name: Webhook ID
+        selector:
+          text:
+    """
+    return await set_chat_bot_webhook(webhook_id=webhook_id)
+
+
+@service(supports_response="only")  # noqa: F821  # ty:ignore[unresolved-reference]
+async def delete_zalo_webhook() -> dict[str, Any]:
+    """
+    yaml
+    name: Legacy Alias - Delete Webhook
+    description: Backward-compatible alias for delete_chat_bot_webhook.
+    """
+    return await delete_chat_bot_webhook()
+
+
+@service(supports_response="only")  # noqa: F821  # ty:ignore[unresolved-reference]
+async def get_zalo_updates(timeout: int = 30) -> dict[str, Any]:
+    """
+    yaml
+    name: Legacy Alias - Get Updates
+    description: Backward-compatible alias for get_chat_bot_updates.
+    fields:
+      timeout:
+        name: Timeout
+        selector:
+          number:
+            min: 30
+            max: 120
+            step: 1
+        default: 30
+    """
+    return await get_chat_bot_updates(timeout=timeout)
+
+
+@service(supports_response="only")  # noqa: F821  # ty:ignore[unresolved-reference]
+async def get_zalo_bot_info() -> dict[str, Any]:
+    """
+    yaml
+    name: Legacy Alias - Get Bot Information
+    description: Backward-compatible alias for get_chat_bot_info.
+    """
+    return await get_chat_bot_info()
+
+
+@service(supports_response="only")  # noqa: F821  # ty:ignore[unresolved-reference]
+async def send_zalo_chat_action(chat_id: str) -> dict[str, Any]:
+    """
+    yaml
+    name: Legacy Alias - Send Chat Action
+    description: Backward-compatible alias for send_chat_bot_chat_action.
+    fields:
+      chat_id:
+        name: Chat ID
+        required: true
+        selector:
+          text:
+    """
+    return await send_chat_bot_chat_action(chat_id=chat_id)
+
+
+@service(supports_response="only")  # noqa: F821  # ty:ignore[unresolved-reference]
+async def send_zalo_photo(
+    chat_id: str,
+    file_path: str,
+    caption: str | None = None,
+) -> dict[str, Any]:
+    """
+    yaml
+    name: Legacy Alias - Send Photo
+    description: Backward-compatible alias for send_chat_bot_photo.
+    fields:
+      chat_id:
+        name: Chat ID
+        required: true
+        selector:
+          text:
+      file_path:
+        name: File Path
+        required: true
+        selector:
+          text:
+      caption:
+        name: Caption
+        selector:
+          text:
+    """
+    return await send_chat_bot_photo(chat_id=chat_id, file_path=file_path, caption=caption)
+
+
+@service(supports_response="only")  # noqa: F821  # ty:ignore[unresolved-reference]
+async def send_zalo_sticker(chat_id: str, sticker: str) -> dict[str, Any]:
+    """
+    yaml
+    name: Legacy Alias - Send Sticker
+    description: Backward-compatible alias for send_chat_bot_sticker.
+    fields:
+      chat_id:
+        name: Chat ID
+        required: true
+        selector:
+          text:
+      sticker:
+        name: Sticker ID
+        required: true
+        selector:
+          text:
+    """
+    return await send_chat_bot_sticker(chat_id=chat_id, sticker=sticker)
+
+
+@service(supports_response="only")  # noqa: F821  # ty:ignore[unresolved-reference]
+async def send_zalo_voice(chat_id: str, voice_url: str) -> dict[str, Any]:
+    """
+    yaml
+    name: Legacy Alias - Send Voice
+    description: Backward-compatible alias for send_chat_bot_voice.
+    fields:
+      chat_id:
+        name: Chat ID
+        required: true
+        selector:
+          text:
+      voice_url:
+        name: Voice URL
+        required: true
+        selector:
+          text:
+    """
+    return await send_chat_bot_voice(chat_id=chat_id, voice_url=voice_url)

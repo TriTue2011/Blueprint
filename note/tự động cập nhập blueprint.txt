@@ -133,8 +133,8 @@ nội dung:
 
 
 blueprint:
-  name: Blueprints Update Manager with Zalo
-  description: Quản lý việc kiểm tra và cập nhật blueprints tự động với thông báo qua Zalo
+  name: Blueprints Update Manager
+  description: Quản lý việc kiểm tra và cập nhật blueprints tự động với thông báo qua Bot cá nhân
   domain: automation
   input:
     update_mode:
@@ -244,34 +244,34 @@ blueprint:
           selector:
             icon: {}
 
-    zalo_settings:
-      name: Zalo Notification Settings
+    chat_custom_settings:
+      name: Personal Chat Bot Notification Settings
       icon: mdi:message-image-outline
       collapsed: true
       input:
-        include_zalo_notify:
-          name: Bật thông báo Zalo
-          description: Gửi thông báo qua Zalo khi có cập nhật
+        include_chat_custom_notify:
+          name: Bật thông báo Bot cá nhân
+          description: Gửi thông báo qua Bot cá nhân khi có cập nhật
           default: false
           selector:
             boolean: {}
         
-        zalo_group_id:
-          name: Zalo Group ID
-          description: ID nhóm Zalo để gửi thông báo
+        chat_custom_group_id:
+          name: Chat / Group ID
+          description: ID nhóm hoặc người dùng để gửi thông báo
           default: ''
           selector:
             text: {}
         
-        zalo_phone:
-          name: Zalo Account
-          description: Số điện thoại tài khoản Zalo
+        chat_custom_phone:
+          name: Account
+          description: Số điện thoại tài khoản Bot cá nhân
           default: '+84000000000'
           selector:
             text: {}
         
-        zalo_types:
-          name: Zalo Type
+        chat_custom_types:
+          name: Receiver Type
           default: '0'
           selector:
             select:
@@ -281,7 +281,7 @@ blueprint:
                 - label: Group
                   value: '1'
         
-        zalo_ttl:
+        chat_custom_ttl:
           name: TTL (Time To Live)
           default: 0
           selector:
@@ -313,11 +313,11 @@ variables:
   notification_channel: !input notification_channel
   notification_color: !input notification_color
   notification_icon: !input notification_icon
-  include_zalo_notify: !input include_zalo_notify
-  zalo_group_id: !input zalo_group_id
-  zalo_phone: !input zalo_phone
-  zalo_types: !input zalo_types
-  zalo_ttl: !input zalo_ttl
+  include_chat_custom_notify: !input include_chat_custom_notify
+  chat_custom_group_id: !input chat_custom_group_id
+  chat_custom_phone: !input chat_custom_phone
+  chat_custom_types: !input chat_custom_types
+  chat_custom_ttl: !input chat_custom_ttl
   
   device_name_map: >
     {% set ns = namespace(device_names=[]) %}
@@ -419,17 +419,17 @@ action:
 
                   ⏱ {{ duration }}s
 
-  # Zalo Notification (Professional Format)
+  # Personal Chat Bot Notification (Professional Format)
   - if:
       - condition: template
-        value_template: "{{ include_zalo_notify }}"
+        value_template: "{{ include_chat_custom_notify }}"
     then:
       - action: zalo_bot.send_message
         data:
-          type: !input zalo_types
-          ttl: !input zalo_ttl
-          thread_id: !input zalo_group_id
-          account_selection: !input zalo_phone
+          type: !input chat_custom_types
+          ttl: !input chat_custom_ttl
+          thread_id: !input chat_custom_group_id
+          account_selection: !input chat_custom_phone
           message: >
             📋 BLUEPRINT UPDATE REPORT
 
@@ -453,4 +453,4 @@ action:
 mode: single
 
 #######
-rồi vào bản thiết kế (tab cuối cùng của automation) tim Blueprints Update Manager with Zalo. sau đó tùy chỉnh do các anh em
+rồi vào bản thiết kế (tab cuối cùng của automation) tim Blueprints Update Manager. sau đó tùy chỉnh do các anh em

@@ -7,13 +7,13 @@ blueprint:
   domain: automation
   description: "**Phiên bản: v.2026.11.24**"
   input:
-    tai_khoan_zalo:
-      name: ⓪ Tài khoản Zalo
+    tai_khoan_ralo:
+      name: ⓪ Tài khoản Ralo
       icon: mdi:account-switch
       input:
         tai_khoan:
-          name: Tài khoản Zalo điều khiển (tuỳ chọn)
-          description: Chỉ cần khi máy chủ có nhiều tài khoản Zalo (mỗi tài khoản là một mục «Ralo»). Để trống = mục đầu tiên. Với automation chạy theo sự kiện, chỉ phản ứng với sự kiện của tài khoản đã chọn.
+          name: Tài khoản Ralo điều khiển (tuỳ chọn)
+          description: Chỉ cần khi máy chủ có nhiều tài khoản Ralo (mỗi tài khoản là một mục «Ralo»). Để trống = mục đầu tiên. Với automation chạy theo sự kiện, chỉ phản ứng với sự kiện của tài khoản đã chọn.
           selector:
             config_entry:
               integration: ralo
@@ -33,7 +33,7 @@ blueprint:
                   domain: notify
           default: []
         ma_loc:
-          name: Hoặc theo mã Zalo (threadID)
+          name: Hoặc theo mã người nhận (threadID)
           description: Mỗi dòng một mã, chỉ gồm chữ số. Người bất kỳ, không cần cấu hình tích hợp. Dùng cùng ô chọn bên trên cũng được. Cả hai để trống = bất kỳ ai xin.
           selector:
             text:
@@ -134,8 +134,8 @@ variables:
     {% set ns = namespace(l=[]) %}{% for e in nguoi %}{% set ns.l = ns.l + [state_attr(e, 'thread_id') | string] %}{% endfor %}{% for m in ma_loc %}{% set t = m | string | trim %}{% if t is match('^[0-9]+$') %}{% set ns.l = ns.l + [t] %}{% endif %}{% endfor %}{{ ns.l }}
   ten_dt: >-
     {% set ns = namespace(l=[]) %}{% for d in dien_thoai %}{% set ns.l = ns.l + ['mobile_app_' ~ (device_attr(d, 'name') | slugify)] %}{% endfor %}{{ ns.l }}
-  id_dong_y: "ZC_VIDEO_YES_{{ trigger.event.data.call_id }}"
-  id_tu_choi: "ZC_VIDEO_NO_{{ trigger.event.data.call_id }}"
+  id_dong_y: "RALO_VIDEO_YES_{{ trigger.event.data.call_id }}"
+  id_tu_choi: "RALO_VIDEO_NO_{{ trigger.event.data.call_id }}"
 
 triggers:
   - trigger: event
@@ -145,7 +145,7 @@ triggers:
 
 conditions:
   - condition: template
-    alias: Đúng tài khoản Zalo (nếu có chọn)
+    alias: Đúng tài khoản Ralo (nếu có chọn)
     value_template: "{{ tai_khoan == '' or not (trigger.event is defined and (trigger.event.event_type | default('')).startswith('ralo')) or (trigger.event.data.entry_id | default('')) == tai_khoan }}"
   - condition: template
     alias: Đúng người (nếu có chọn)
@@ -190,7 +190,7 @@ actions:
                 - action: "notify.{{ repeat.item }}"
                   data:
                     title: Xin chuyển sang video
-                    message: "{{ ten }} xin chuyển cuộc gọi Zalo sang video."
+                    message: "{{ ten }} xin chuyển cuộc gọi Ralo sang video."
                     data:
                       tag: "{{ id_dong_y }}"
                       actions:

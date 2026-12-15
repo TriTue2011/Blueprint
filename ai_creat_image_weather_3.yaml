@@ -455,43 +455,43 @@ blueprint:
           selector:
             text: {}
 
-        enable_zalo_bot:
-          name: ✅ Gửi qua Zalo Bot (Pyscript)
+        enable_chat_bot:
+          name: ✅ Gửi qua Chat Bot (Pyscript)
           default: false
           selector:
             boolean: {}
 
-        zalo_bot_chat_id:
-          name: 🧑‍💻 Zalo Bot Chat ID
+        chat_bot_chat_id:
+          name: 🧑‍💻 Chat Bot Chat ID
           default: ""
           selector:
             text: {}
 
-        enable_zalo_custom:
-          name: ✅ Gửi qua Zalo Custom Integration
+        enable_chat_custom:
+          name: ✅ Gửi qua Bot cá nhân (Chat Custom)
           default: false
           selector:
             boolean: {}
 
-        zalo_custom_account:
-          name: 📱 Tài khoản Zalo
+        chat_custom_account:
+          name: 📱 Tài khoản Bot cá nhân
           default: ""
           selector:
             text: {}
 
-        zalo_custom_thread_id:
+        chat_custom_thread_id:
           name: 💬 Thread ID (Nhóm)
           default: ""
           selector:
             text: {}
 
-        zalo_custom_user_id:
+        chat_custom_user_id:
           name: 👤 User ID (Cá nhân)
           default: ""
           selector:
             text: {}
 
-        zalo_custom_receiver_type:
+        chat_custom_receiver_type:
           name: 👥 Receiver Type
           default: "0"
           selector:
@@ -502,7 +502,7 @@ blueprint:
                 - label: Group (Nhóm)
                   value: "1"
 
-        zalo_custom_ttl:
+        chat_custom_ttl:
           name: ⏳ TTL (ms)
           default: 0
           selector:
@@ -563,12 +563,12 @@ blueprint:
             text:
               multiple: true
 
-    zalo_calling_settings:
+    ralo_settings:
       name: 💬 Ralo (chọn người nhận từ danh sách)
       icon: mdi:phone-message-outline
       collapsed: true
       input:
-        include_zalo_calling:
+        include_ralo:
           name: ✅ Bật gửi qua Ralo
           description: >-
             Gửi qua tích hợp Ralo (kho TriTue2011/Ralo_integration, bản 2026.11.11.3 trở lên). Người nhận chọn từ danh sách
@@ -576,16 +576,16 @@ blueprint:
           default: false
           selector:
             boolean: {}
-        zalo_calling_tai_khoan:
-          name: 📱 Tài khoản Zalo gửi đi (tuỳ chọn)
+        ralo_tai_khoan:
+          name: 📱 Tài khoản Ralo gửi đi (tuỳ chọn)
           description: >-
-            Chỉ cần khi máy chủ có nhiều tài khoản Zalo (mỗi tài khoản là một mục «Ralo»). Để trống = tài khoản mặc định.
+            Chỉ cần khi máy chủ có nhiều tài khoản Ralo (mỗi tài khoản là một mục «Ralo»). Để trống = tài khoản mặc định.
           default: ""
           selector:
             config_entry:
               integration: ralo
 
-        zalo_calling_recipients:
+        ralo_recipients:
           name: 👥 Người nhận Ralo (chọn nhiều)
           description: Thực thể notify.ralo_... của Ralo.
           default: []
@@ -596,26 +596,26 @@ blueprint:
                 - integration: ralo
                   domain: notify
 
-        zalo_calling_ma_nguoi:
-          name: ➕ Thêm người theo mã Zalo (threadID)
+        ralo_ma_nguoi:
+          name: ➕ Thêm người theo mã người nhận (threadID)
           description: Mỗi dòng một mã, chỉ gồm chữ số. Người bất kỳ, không cần cấu hình tích hợp. Xem mã ở *Công cụ nhà phát triển → Hành động → ralo.list_contacts*. Dùng cùng ô chọn bên trên cũng được.
           default: []
           selector:
             text:
               multiple: true
-        zalo_calling_ma_nhom:
-          name: ➕ Thêm nhóm theo mã Zalo (threadID)
+        ralo_ma_nhom:
+          name: ➕ Thêm nhóm theo mã nhóm (threadID)
           description: Mỗi dòng một mã nhóm, chỉ gồm chữ số.
           default: []
           selector:
             text:
               multiple: true
 
-        # ---- Tham số của dịch vụ gửi tin Ralo (sinh bởi bp_zalo_params.py; «Theo mặc định» = không gửi trường đó) ----
-        zalo_calling_ttl:
+        # ---- Tham số của dịch vụ gửi tin Ralo («Theo mặc định» = không gửi trường đó) ----
+        ralo_ttl:
           name: ⏳ Tự xóa tin sau (ms)
           description: >-
-            0 = không tự xóa. Zalo chỉ nhận một số mức cố định (1, 7, 14, 30 ngày); mức khác app sẽ báo lỗi. Muốn thời gian bất kỳ: dùng ô «🧹 Tự xoá (Ralo) sau».
+            0 = không tự xóa. Máy chủ gốc chỉ nhận một số mức cố định (1, 7, 14, 30 ngày); mức khác app sẽ báo lỗi. Muốn thời gian bất kỳ: dùng ô «🧹 Tự xoá (Ralo) sau».
           default: 0
           selector:
             number:
@@ -624,19 +624,19 @@ blueprint:
               step: 1000
               mode: box
               unit_of_measurement: "ms"
-        zalo_calling_ralo_tu_xoa:
+        ralo_tu_xoa:
           name: 🧹 Tự xoá (Ralo) sau — thời gian bất kỳ
           description: >-
             Tự xoá RIÊNG của Ralo, đặt bất kỳ: số giây hoặc 90s / 15m / 2h / 3d. Để trống = không.
-            Khác ô «Tự xóa tin sau (ms)» của Zalo (chỉ nhận mức cố định).
+            Khác ô «Tự xóa tin sau (ms)» của máy chủ gốc (chỉ nhận mức cố định).
           default: ""
           selector:
             text: {}
-        zalo_calling_ralo_che_do:
+        ralo_che_do:
           name: 🧹 Chế độ tự xoá (Ralo)
           description: >-
             Chỉ dùng khi đã đặt «Tự xoá (Ralo) sau». Tự động = theo loại tin; Hai phía = xoá cho mọi người (nhóm, cần quyền quản trị);
-            Chỉ phía tôi = xoá phía tôi + khỏi kho Ralo; Thu hồi = thu hồi tin của tôi ở cả hai phía (trong hạn Zalo cho phép).
+            Chỉ phía tôi = xoá phía tôi + khỏi kho Ralo; Thu hồi = thu hồi tin của tôi ở cả hai phía (trong hạn ứng dụng gốc cho phép).
           default: auto
           selector:
             select:
@@ -649,7 +649,15 @@ blueprint:
                   value: phia_toi
                 - label: Thu hồi
                   value: thu_hoi
-        zalo_calling_recall_after:
+        ralo_bao_gio_xoa:
+          name: 🕒 Báo giờ xoá cho người nhận
+          description: >-
+            Chỉ dùng khi đã đặt «Tự xoá (Ralo) sau». Ghi «🕒 Tự xoá lúc HH:MM» vào tin cho người nhận thấy;
+            ảnh/tệp không có chữ thì gửi kèm một tin báo — tin báo cũng tự xoá cùng giờ.
+          default: false
+          selector:
+            boolean: {}
+        ralo_recall_after:
           name: ↩️ Tự thu hồi sau (giây)
           description: >-
             0 = không thu hồi. Tin biến mất ở cả hai bên đúng giờ; hẹn giờ nằm trong app nên vẫn chạy khi HA khởi động lại. Tối đa 86400 giây.
@@ -661,7 +669,7 @@ blueprint:
               step: 1
               mode: box
               unit_of_measurement: "s"
-        zalo_calling_format:
+        ralo_format:
           name: 🔤 Định dạng chữ
           description: >-
             plain = chữ thường · markdown = **đậm**, __gạch chân__… Chọn «Theo mặc định» để không gửi trường này.
@@ -676,7 +684,7 @@ blueprint:
                   value: "plain"
                 - label: "markdown"
                   value: "markdown"
-        zalo_calling_text_color:
+        ralo_text_color:
           name: 🎨 Màu chữ
           description: >-
             auto = tô màu các con số; hoặc chọn một màu cho cả tin. Chọn «Theo mặc định» để không gửi trường này.
@@ -699,7 +707,7 @@ blueprint:
                   value: "yellow"
                 - label: "green"
                   value: "green"
-        zalo_calling_font_size:
+        ralo_font_size:
           name: 🔠 Cỡ chữ
           description: >-
             auto = tiêu đề to, dòng trong ngoặc nhỏ. Chọn «Theo mặc định» để không gửi trường này.
@@ -718,7 +726,7 @@ blueprint:
                   value: "big"
                 - label: "auto"
                   value: "auto"
-        zalo_calling_bold:
+        ralo_bold:
           name: 🅱️ In đậm
           description: >-
             auto = in đậm các con số. Chọn «Theo mặc định» để không gửi trường này.
@@ -735,7 +743,7 @@ blueprint:
                   value: "on"
                 - label: "auto"
                   value: "auto"
-        zalo_calling_italic:
+        ralo_italic:
           name: 𝑰 In nghiêng
           description: >-
             auto = nghiêng đoạn trong dấu "…" hoặc (…). Chọn «Theo mặc định» để không gửi trường này.
@@ -752,7 +760,7 @@ blueprint:
                   value: "on"
                 - label: "auto"
                   value: "auto"
-        zalo_calling_underline:
+        ralo_underline:
           name: U̲ Gạch chân
           description: >-
             auto = gạch chân liên kết, email. Chọn «Theo mặc định» để không gửi trường này.
@@ -769,7 +777,7 @@ blueprint:
                   value: "on"
                 - label: "auto"
                   value: "auto"
-        zalo_calling_heading:
+        ralo_heading:
           name: 📰 Tiêu đề
           description: >-
             on = dòng đầu thành tiêu đề; auto = tự nhận dòng đầu ngắn. Chọn «Theo mặc định» để không gửi trường này.
@@ -786,7 +794,7 @@ blueprint:
                   value: "on"
                 - label: "auto"
                   value: "auto"
-        zalo_calling_auto_emoji:
+        ralo_auto_emoji:
           name: 😀 Tự thêm emoji
           description: >-
             true = tự chọn emoji theo nội dung; false = không. Chọn «Theo mặc định» để không gửi trường này.
@@ -801,7 +809,7 @@ blueprint:
                   value: "true"
                 - label: "false"
                   value: "false"
-        zalo_calling_ai_style:
+        ralo_ai_style:
           name: 🧠 Nhờ AI chọn định dạng
           description: >-
             true = nhờ trợ lý AI đánh giá các mục «auto» (thêm vài giây); false = quy tắc tức thì. Chọn «Theo mặc định» để không gửi trường này.
@@ -816,7 +824,7 @@ blueprint:
                   value: "true"
                 - label: "false"
                   value: "false"
-        zalo_calling_emoji:
+        ralo_emoji:
           name: 🎯 Emoji đầu tin
           description: >-
             Tên emoji gắn vào đầu tin chữ (alert = 🚨, door = 🚪…); gõ thêm tên riêng được. Chọn «Theo mặc định» để không gửi trường này.
@@ -898,14 +906,14 @@ blueprint:
                   value: "star"
                 - label: "money"
                   value: "money"
-        zalo_calling_video_caption_inside:
+        ralo_video_caption_inside:
           name: 🎬 Chú thích nằm TRONG video
           description: >-
             Bật: chữ chú thích đi cùng video (một tin duy nhất). Tắt: gửi một tin chữ riêng rồi mới tới video.
           default: true
           selector:
             boolean: {}
-        zalo_calling_video_thumbnail:
+        ralo_video_thumbnail:
           name: 🖼️ Ảnh bìa video (tùy chọn)
           description: >-
             Đường dẫn JPEG trong HA (thư mục được phép) hoặc URL. Để trống = khung hình đầu của chính video.
@@ -1639,75 +1647,76 @@ actions:
       _tg_cfg:         !input telegram_config_entry
       _tg_target:      !input telegram_target
       _tg_thread:      !input telegram_thread_id
-      _zb:             !input enable_zalo_bot
-      _zb_id:          !input zalo_bot_chat_id
-      _zc:             !input enable_zalo_custom
-      _zc_acc:         !input zalo_custom_account
-      _zc_tid:         !input zalo_custom_thread_id
-      _zc_uid:         !input zalo_custom_user_id
-      _zc_type:        !input zalo_custom_receiver_type
-      _zc_ttl:         !input zalo_custom_ttl
-      _zcall:          !input include_zalo_calling
-      _zcall_chon:     !input zalo_calling_recipients
-      zalo_calling_ma_nguoi: !input zalo_calling_ma_nguoi
-      zalo_calling_ma_nhom: !input zalo_calling_ma_nhom
-      zalo_calling_tai_khoan: !input zalo_calling_tai_khoan
-      zalo_calling_ttl: !input zalo_calling_ttl
-      zalo_calling_recall_after: !input zalo_calling_recall_after
-      zalo_calling_ralo_tu_xoa: !input zalo_calling_ralo_tu_xoa
-      zalo_calling_ralo_che_do: !input zalo_calling_ralo_che_do
-      zalo_calling_format: !input zalo_calling_format
-      zalo_calling_text_color: !input zalo_calling_text_color
-      zalo_calling_font_size: !input zalo_calling_font_size
-      zalo_calling_bold: !input zalo_calling_bold
-      zalo_calling_italic: !input zalo_calling_italic
-      zalo_calling_underline: !input zalo_calling_underline
-      zalo_calling_heading: !input zalo_calling_heading
-      zalo_calling_auto_emoji: !input zalo_calling_auto_emoji
-      zalo_calling_ai_style: !input zalo_calling_ai_style
-      zalo_calling_emoji: !input zalo_calling_emoji
-      zalo_calling_video_caption_inside: !input zalo_calling_video_caption_inside
-      zalo_calling_video_thumbnail: !input zalo_calling_video_thumbnail
-      zc_opt_msg: >-
+      _cb:             !input enable_chat_bot
+      _cb_id:          !input chat_bot_chat_id
+      _cc:             !input enable_chat_custom
+      _cc_acc:         !input chat_custom_account
+      _cc_tid:         !input chat_custom_thread_id
+      _cc_uid:         !input chat_custom_user_id
+      _cc_type:        !input chat_custom_receiver_type
+      _cc_ttl:         !input chat_custom_ttl
+      _ralo:           !input include_ralo
+      _ralo_chon:      !input ralo_recipients
+      ralo_ma_nguoi: !input ralo_ma_nguoi
+      ralo_ma_nhom: !input ralo_ma_nhom
+      ralo_tai_khoan: !input ralo_tai_khoan
+      ralo_ttl: !input ralo_ttl
+      ralo_recall_after: !input ralo_recall_after
+      ralo_tu_xoa: !input ralo_tu_xoa
+      ralo_che_do: !input ralo_che_do
+      ralo_bao_gio_xoa: !input ralo_bao_gio_xoa
+      ralo_format: !input ralo_format
+      ralo_text_color: !input ralo_text_color
+      ralo_font_size: !input ralo_font_size
+      ralo_bold: !input ralo_bold
+      ralo_italic: !input ralo_italic
+      ralo_underline: !input ralo_underline
+      ralo_heading: !input ralo_heading
+      ralo_auto_emoji: !input ralo_auto_emoji
+      ralo_ai_style: !input ralo_ai_style
+      ralo_emoji: !input ralo_emoji
+      ralo_video_caption_inside: !input ralo_video_caption_inside
+      ralo_video_thumbnail: !input ralo_video_thumbnail
+      ralo_opt_msg: >-
         {% set o = {} %}
-        {% if zalo_calling_tai_khoan | string | trim != '' %}{% set o = dict(o, entry_id=zalo_calling_tai_khoan | string | trim) %}{% endif %}
-        {% if zalo_calling_ttl | int(0) > 0 %}{% set o = dict(o, ttl=zalo_calling_ttl | int) %}{% endif %}
-        {% if zalo_calling_recall_after | int(0) > 0 %}{% set o = dict(o, recall_after=zalo_calling_recall_after | int) %}{% endif %}
-        {% if zalo_calling_ralo_tu_xoa | string | trim not in ['', '0'] %}{% set o = dict(o, ralo_tu_xoa_sau=zalo_calling_ralo_tu_xoa | string | trim, ralo_che_do=(zalo_calling_ralo_che_do | default('auto', true))) %}{% endif %}
-        {% if zalo_calling_format | string not in ['default', ''] %}{% set o = dict(o, format=zalo_calling_format) %}{% endif %}
-        {% if zalo_calling_text_color | string not in ['default', ''] %}{% set o = dict(o, text_color=zalo_calling_text_color) %}{% endif %}
-        {% if zalo_calling_font_size | string not in ['default', ''] %}{% set o = dict(o, font_size=zalo_calling_font_size) %}{% endif %}
-        {% if zalo_calling_bold | string not in ['default', ''] %}{% set o = dict(o, bold=zalo_calling_bold) %}{% endif %}
-        {% if zalo_calling_italic | string not in ['default', ''] %}{% set o = dict(o, italic=zalo_calling_italic) %}{% endif %}
-        {% if zalo_calling_underline | string not in ['default', ''] %}{% set o = dict(o, underline=zalo_calling_underline) %}{% endif %}
-        {% if zalo_calling_heading | string not in ['default', ''] %}{% set o = dict(o, heading=zalo_calling_heading) %}{% endif %}
-        {% if zalo_calling_auto_emoji | string not in ['default', ''] %}{% set o = dict(o, auto_emoji=(zalo_calling_auto_emoji == 'true')) %}{% endif %}
-        {% if zalo_calling_ai_style | string not in ['default', ''] %}{% set o = dict(o, ai_style=(zalo_calling_ai_style == 'true')) %}{% endif %}
-        {% if zalo_calling_emoji | string not in ['default', ''] %}{% set o = dict(o, emoji=zalo_calling_emoji | string) %}{% endif %}
+        {% if ralo_tai_khoan | string | trim != '' %}{% set o = dict(o, entry_id=ralo_tai_khoan | string | trim) %}{% endif %}
+        {% if ralo_ttl | int(0) > 0 %}{% set o = dict(o, ttl=ralo_ttl | int) %}{% endif %}
+        {% if ralo_recall_after | int(0) > 0 %}{% set o = dict(o, recall_after=ralo_recall_after | int) %}{% endif %}
+        {% if ralo_tu_xoa | string | trim not in ['', '0'] %}{% set o = dict(o, ralo_tu_xoa_sau=ralo_tu_xoa | string | trim, ralo_che_do=(ralo_che_do | default('auto', true)), ralo_bao_gio_xoa=(ralo_bao_gio_xoa | default(false, true))) %}{% endif %}
+        {% if ralo_format | string not in ['default', ''] %}{% set o = dict(o, format=ralo_format) %}{% endif %}
+        {% if ralo_text_color | string not in ['default', ''] %}{% set o = dict(o, text_color=ralo_text_color) %}{% endif %}
+        {% if ralo_font_size | string not in ['default', ''] %}{% set o = dict(o, font_size=ralo_font_size) %}{% endif %}
+        {% if ralo_bold | string not in ['default', ''] %}{% set o = dict(o, bold=ralo_bold) %}{% endif %}
+        {% if ralo_italic | string not in ['default', ''] %}{% set o = dict(o, italic=ralo_italic) %}{% endif %}
+        {% if ralo_underline | string not in ['default', ''] %}{% set o = dict(o, underline=ralo_underline) %}{% endif %}
+        {% if ralo_heading | string not in ['default', ''] %}{% set o = dict(o, heading=ralo_heading) %}{% endif %}
+        {% if ralo_auto_emoji | string not in ['default', ''] %}{% set o = dict(o, auto_emoji=(ralo_auto_emoji == 'true')) %}{% endif %}
+        {% if ralo_ai_style | string not in ['default', ''] %}{% set o = dict(o, ai_style=(ralo_ai_style == 'true')) %}{% endif %}
+        {% if ralo_emoji | string not in ['default', ''] %}{% set o = dict(o, emoji=ralo_emoji | string) %}{% endif %}
         {{ o }}
-      zc_opt_media: >-
+      ralo_opt_media: >-
         {% set o = {} %}
-        {% if zalo_calling_tai_khoan | string | trim != '' %}{% set o = dict(o, entry_id=zalo_calling_tai_khoan | string | trim) %}{% endif %}
-        {% if zalo_calling_ttl | int(0) > 0 %}{% set o = dict(o, ttl=zalo_calling_ttl | int) %}{% endif %}
-        {% if zalo_calling_recall_after | int(0) > 0 %}{% set o = dict(o, recall_after=zalo_calling_recall_after | int) %}{% endif %}
-        {% if zalo_calling_ralo_tu_xoa | string | trim not in ['', '0'] %}{% set o = dict(o, ralo_tu_xoa_sau=zalo_calling_ralo_tu_xoa | string | trim, ralo_che_do=(zalo_calling_ralo_che_do | default('auto', true))) %}{% endif %}
+        {% if ralo_tai_khoan | string | trim != '' %}{% set o = dict(o, entry_id=ralo_tai_khoan | string | trim) %}{% endif %}
+        {% if ralo_ttl | int(0) > 0 %}{% set o = dict(o, ttl=ralo_ttl | int) %}{% endif %}
+        {% if ralo_recall_after | int(0) > 0 %}{% set o = dict(o, recall_after=ralo_recall_after | int) %}{% endif %}
+        {% if ralo_tu_xoa | string | trim not in ['', '0'] %}{% set o = dict(o, ralo_tu_xoa_sau=ralo_tu_xoa | string | trim, ralo_che_do=(ralo_che_do | default('auto', true)), ralo_bao_gio_xoa=(ralo_bao_gio_xoa | default(false, true))) %}{% endif %}
         {{ o }}
-      zc_opt_video: >-
+      ralo_opt_video: >-
         {% set o = {} %}
-        {% if zalo_calling_tai_khoan | string | trim != '' %}{% set o = dict(o, entry_id=zalo_calling_tai_khoan | string | trim) %}{% endif %}
-        {% if zalo_calling_ttl | int(0) > 0 %}{% set o = dict(o, ttl=zalo_calling_ttl | int) %}{% endif %}
-        {% if zalo_calling_recall_after | int(0) > 0 %}{% set o = dict(o, recall_after=zalo_calling_recall_after | int) %}{% endif %}
-        {% if zalo_calling_ralo_tu_xoa | string | trim not in ['', '0'] %}{% set o = dict(o, ralo_tu_xoa_sau=zalo_calling_ralo_tu_xoa | string | trim, ralo_che_do=(zalo_calling_ralo_che_do | default('auto', true))) %}{% endif %}
-        {% if zalo_calling_video_thumbnail | string | trim != '' %}{% set o = dict(o, thumbnail=zalo_calling_video_thumbnail | string | trim) %}{% endif %}
+        {% if ralo_tai_khoan | string | trim != '' %}{% set o = dict(o, entry_id=ralo_tai_khoan | string | trim) %}{% endif %}
+        {% if ralo_ttl | int(0) > 0 %}{% set o = dict(o, ttl=ralo_ttl | int) %}{% endif %}
+        {% if ralo_recall_after | int(0) > 0 %}{% set o = dict(o, recall_after=ralo_recall_after | int) %}{% endif %}
+        {% if ralo_tu_xoa | string | trim not in ['', '0'] %}{% set o = dict(o, ralo_tu_xoa_sau=ralo_tu_xoa | string | trim, ralo_che_do=(ralo_che_do | default('auto', true)), ralo_bao_gio_xoa=(ralo_bao_gio_xoa | default(false, true))) %}{% endif %}
+        {% if ralo_video_thumbnail | string | trim != '' %}{% set o = dict(o, thumbnail=ralo_video_thumbnail | string | trim) %}{% endif %}
         {{ o }}
-      _zcall_to: >-
+      _ralo_to: >-
         {% set ns = namespace(l=[], ids=[]) %}
-        {% for e in _zcall_chon %}{% set t = state_attr(e, 'thread_id') | string %}{% if t not in ns.ids %}{% set ns.ids = ns.ids + [t] %}{% set ns.l = ns.l + [{'thread_id': t, 'type': state_attr(e, 'type') | string}] %}{% endif %}{% endfor %}
-        {% for m in zalo_calling_ma_nguoi %}{% set t = m | string | trim %}{% if t is match('^[0-9]+$') and t not in ns.ids %}{% set ns.ids = ns.ids + [t] %}{% set ns.l = ns.l + [{'thread_id': t, 'type': 'user'}] %}{% endif %}{% endfor %}
-        {% for m in zalo_calling_ma_nhom %}{% set t = m | string | trim %}{% if t is match('^[0-9]+$') and t not in ns.ids %}{% set ns.ids = ns.ids + [t] %}{% set ns.l = ns.l + [{'thread_id': t, 'type': 'group'}] %}{% endif %}{% endfor %}
+        {% for e in _ralo_chon %}{% set t = state_attr(e, 'thread_id') | string %}{% if t not in ns.ids %}{% set ns.ids = ns.ids + [t] %}{% set ns.l = ns.l + [{'thread_id': t, 'type': state_attr(e, 'type') | string}] %}{% endif %}{% endfor %}
+        {% for m in ralo_ma_nguoi %}{% set t = m | string | trim %}{% if t is match('^[0-9]+$') and t not in ns.ids %}{% set ns.ids = ns.ids + [t] %}{% set ns.l = ns.l + [{'thread_id': t, 'type': 'user'}] %}{% endif %}{% endfor %}
+        {% for m in ralo_ma_nhom %}{% set t = m | string | trim %}{% if t is match('^[0-9]+$') and t not in ns.ids %}{% set ns.ids = ns.ids + [t] %}{% set ns.l = ns.l + [{'thread_id': t, 'type': 'group'}] %}{% endif %}{% endfor %}
         {{ ns.l }}
-      _zc_resolved: >-
-        {{ _zc_tid if _zc_type == '1' else _zc_uid }}
+      _cc_resolved: >-
+        {{ _cc_tid if _cc_type == '1' else _cc_uid }}
 
   - choose:
       - conditions:
@@ -1746,42 +1755,42 @@ actions:
   - choose:
       - conditions:
           - condition: template
-            value_template: "{{ _zb }}"
+            value_template: "{{ _cb }}"
         sequence:
           - continue_on_error: true
-            action: pyscript.send_zalo_photo
+            action: pyscript.send_chat_bot_photo
             data:
-              chat_id: "{{ _zb_id }}"
+              chat_id: "{{ _cb_id }}"
               file_path: "{{ final_image_path }}"
 
   - choose:
       - conditions:
           - condition: template
             value_template: >
-              {{ _zc and _zc_resolved | trim | length > 0 and _zc_acc | length > 0 }}
+              {{ _cc and _cc_resolved | trim | length > 0 and _cc_acc | length > 0 }}
         sequence:
           - continue_on_error: true
             action: zalo_bot.send_image
             data:
-              account_selection: !input zalo_custom_account
-              thread_id: "{{ _zc_resolved | trim | string }}"
-              type: "{{ _zc_type }}"
+              account_selection: !input chat_custom_account
+              thread_id: "{{ _cc_resolved | trim | string }}"
+              type: "{{ _cc_type }}"
               image_path: "{{ final_image_path }}"
-              ttl: "{{ _zc_ttl }}"
+              ttl: "{{ _cc_ttl }}"
 
   - alias: Gửi ảnh qua Ralo
     if:
       - condition: template
-        value_template: "{{ _zcall and _zcall_to | count > 0 }}"
+        value_template: "{{ _ralo and _ralo_to | count > 0 }}"
     then:
       - repeat:
-          for_each: "{{ _zcall_to }}"
+          for_each: "{{ _ralo_to }}"
           sequence:
             - continue_on_error: true
               action: ralo.send_image
               data: >-
                 {{ {'thread_id': repeat.item.thread_id, 'type': repeat.item.type,
-                    'file': final_image_path} | combine(zc_opt_media) }}
+                    'file': final_image_path} | combine(ralo_opt_media) }}
 
 mode: single
 max_exceeded: silent

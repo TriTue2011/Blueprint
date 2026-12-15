@@ -1,12 +1,12 @@
 blueprint:
   name: Voice - Send to Ralo
-  author: TriTue2011 dựa trên send_to_zalo_custom_bot_full_llm của luuquangvu
+  author: TriTue2011 dựa trên send_to_chat_custom_bot_full_llm của luuquangvu
   source_url: https://github.com/TriTue2011/Blueprint/blob/main/send_to_ralo_full_llm.yaml
   description: |-
     # Công cụ gửi nội dung qua Ralo cho Voice Assistant
 
     Gửi tin nhắn, vị trí hoặc ảnh cho **nhiều người và nhóm cùng lúc** qua tích hợp **Ralo**. Người nhận **chọn từ danh sách**,
-    không phải gõ mã Zalo.
+    không phải gõ mã người nhận / nhóm.
 
     ## Hướng dẫn cài đặt
 
@@ -22,7 +22,7 @@ blueprint:
 
     ### Lưu ý
 
-    - Cung cấp mô tả ngắn gọn và chính xác cho script để LLM hiểu đây là script gửi nội dung qua Zalo.
+    - Cung cấp mô tả ngắn gọn và chính xác cho script để LLM hiểu đây là script gửi nội dung qua Ralo.
     - Nhớ expose script cho Assist sau khi lưu.
     - Không thay đổi tên script mặc định.
     - Sau khi tạo script, nhấn dấu 3 chấm góc trên phải, chọn "Edit in YAML", xóa dòng description để khôi phục mặc định.
@@ -30,23 +30,23 @@ blueprint:
   homeassistant:
     min_version: 2026.3.0
   input:
-    zalo_settings:
+    ralo_settings:
       name: Ralo
       icon: mdi:phone-message-outline
       description: Chọn người nhận từ danh sách. Người và nhóm lẫn lộn đều được, mỗi người đúng loại của mình.
       collapsed: true
       input:
-        zalo_calling_tai_khoan:
-          name: 📱 Tài khoản Zalo gửi đi (tuỳ chọn)
+        ralo_tai_khoan:
+          name: 📱 Tài khoản Ralo gửi đi (tuỳ chọn)
           description: >-
-            Chỉ cần khi máy chủ có nhiều tài khoản Zalo (mỗi tài khoản là một mục «Ralo»). Để trống = tài khoản mặc định.
+            Chỉ cần khi máy chủ có nhiều tài khoản Ralo (mỗi tài khoản là một mục «Ralo»). Để trống = tài khoản mặc định.
           default: ""
           selector:
             config_entry:
               integration: ralo
         recipients:
           name: Người nhận (chọn nhiều)
-          description: Thực thể notify.ralo_... của Ralo. Có thể để trống nếu dùng các ô mã Zalo bên dưới.
+          description: Thực thể notify.ralo_... của Ralo. Có thể để trống nếu dùng các ô mã người nhận / nhóm bên dưới.
           selector:
             entity:
               multiple: true
@@ -55,14 +55,14 @@ blueprint:
                   domain: notify
           default: []
         ma_nguoi:
-          name: Thêm người theo mã Zalo (threadID)
+          name: Thêm người theo mã người nhận (threadID)
           description: Mỗi dòng một mã, chỉ gồm chữ số. Người bất kỳ, không cần cấu hình tích hợp. Xem mã ở *Công cụ nhà phát triển → Hành động → ralo.list_contacts*.
           selector:
             text:
               multiple: true
           default: []
         ma_nhom:
-          name: Thêm nhóm theo mã Zalo (threadID)
+          name: Thêm nhóm theo mã nhóm (threadID)
           description: Mỗi dòng một mã nhóm, chỉ gồm chữ số.
           selector:
             text:
@@ -70,7 +70,7 @@ blueprint:
           default: []
         delete_after_send:
           name: Delete Image After Sending
-          description: Automatically delete the image file after it has been sent to Zalo.
+          description: Automatically delete the image file after it has been sent to Ralo.
           selector:
             boolean: {}
           default: true
@@ -123,7 +123,7 @@ blueprint:
 mode: queued
 max: 30
 max_exceeded: silent
-description: Sends messages, locations, or images to Zalo for several people and groups at once (Ralo integration)
+description: Sends messages, locations, or images to Ralo for several people and groups at once (Ralo integration)
 variables:
   version: 20261111
 fields:
@@ -160,7 +160,7 @@ fields:
       text:
 sequence:
   - variables:
-      zalo_calling_tai_khoan: !input zalo_calling_tai_khoan
+      ralo_tai_khoan: !input ralo_tai_khoan
       recipients_chon: !input recipients
       ma_nguoi: !input ma_nguoi
       ma_nhom: !input ma_nhom
@@ -215,11 +215,11 @@ sequence:
         variables:
           response:
             error: >-
-              Unable to send the message to Zalo because one or more inputs are
+              Unable to send the message to Ralo because one or more inputs are
               missing or invalid (recipients, summary, content_type, location,
               or image_path).
       - alias: Stop the script
-        stop: Unable to send the message to Zalo due to invalid inputs.
+        stop: Unable to send the message to Ralo due to invalid inputs.
         response_variable: response
 
   - alias: Gửi cho từng người nhận (người hoặc nhóm)
@@ -227,7 +227,7 @@ sequence:
       for_each: "{{ recipients }}"
       sequence:
         - variables:
-            zc_to: "{{ repeat.item }}"
+            ralo_to: "{{ repeat.item }}"
         - choose:
             - conditions:
                 - condition: template
@@ -236,8 +236,8 @@ sequence:
                 - continue_on_error: true
                   action: ralo.send_message
                   data: >-
-                    {{ {'thread_id': zc_to.thread_id, 'type': zc_to.type,
-                        'message': tin_thong_tin if content_type == 'information' else tin_vi_tri} | combine({'entry_id': zalo_calling_tai_khoan} if zalo_calling_tai_khoan | string | trim != '' else {}) }}
+                    {{ {'thread_id': ralo_to.thread_id, 'type': ralo_to.type,
+                        'message': tin_thong_tin if content_type == 'information' else tin_vi_tri} | combine({'entry_id': ralo_tai_khoan} if ralo_tai_khoan | string | trim != '' else {}) }}
             - conditions:
                 - condition: template
                   value_template: "{{ content_type == 'image' }}"
@@ -249,11 +249,11 @@ sequence:
                     - continue_on_error: true
                       action: ralo.send_message
                       data: >-
-                        {{ {'thread_id': zc_to.thread_id, 'type': zc_to.type, 'message': noi_dung} | combine({'entry_id': zalo_calling_tai_khoan} if zalo_calling_tai_khoan | string | trim != '' else {}) }}
+                        {{ {'thread_id': ralo_to.thread_id, 'type': ralo_to.type, 'message': noi_dung} | combine({'entry_id': ralo_tai_khoan} if ralo_tai_khoan | string | trim != '' else {}) }}
                 - continue_on_error: true
                   action: ralo.send_image
                   data: >-
-                    {{ {'thread_id': zc_to.thread_id, 'type': zc_to.type, 'file': image_path_resolved} | combine({'entry_id': zalo_calling_tai_khoan} if zalo_calling_tai_khoan | string | trim != '' else {}) }}
+                    {{ {'thread_id': ralo_to.thread_id, 'type': ralo_to.type, 'file': image_path_resolved} | combine({'entry_id': ralo_tai_khoan} if ralo_tai_khoan | string | trim != '' else {}) }}
 
   - if:
       - condition: template
@@ -267,7 +267,7 @@ sequence:
     variables:
       response:
         success: >-
-          Sent the {{ content_type }} "{{ summary }}" to {{ recipients | count }} Zalo recipient(s) successfully.
+          Sent the {{ content_type }} "{{ summary }}" to {{ recipients | count }} Ralo recipient(s) successfully.
 
   - stop: Finish and return response data
     response_variable: response

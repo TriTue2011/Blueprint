@@ -14,13 +14,13 @@ blueprint:
 
     **Phiên bản: v.2026.11.24**
   input:
-    tai_khoan_zalo:
-      name: ⓪ Tài khoản Zalo
+    tai_khoan_ralo:
+      name: ⓪ Tài khoản Ralo
       icon: mdi:account-switch
       input:
         tai_khoan:
-          name: Tài khoản Zalo điều khiển (tuỳ chọn)
-          description: Chỉ cần khi máy chủ có nhiều tài khoản Zalo (mỗi tài khoản là một mục «Ralo»). Để trống = mục đầu tiên. Với automation chạy theo sự kiện, chỉ phản ứng với sự kiện của tài khoản đã chọn.
+          name: Tài khoản Ralo điều khiển (tuỳ chọn)
+          description: Chỉ cần khi máy chủ có nhiều tài khoản Ralo (mỗi tài khoản là một mục «Ralo»). Để trống = mục đầu tiên. Với automation chạy theo sự kiện, chỉ phản ứng với sự kiện của tài khoản đã chọn.
           selector:
             config_entry:
               integration: ralo
@@ -141,7 +141,7 @@ blueprint:
         kieu_dang_nhap:
           name: Áp dụng cho kiểu đăng nhập
           description: >-
-            Web và PC là hai phiên Zalo riêng nên Ralo lưu bộ cài đặt thiết bị RIÊNG cho từng kiểu. «Kiểu đang dùng» sửa bộ của kiểu app đang đăng nhập;
+            Web và PC là hai phiên riêng nên Ralo lưu bộ cài đặt thiết bị RIÊNG cho từng kiểu. «Kiểu đang dùng» sửa bộ của kiểu app đang đăng nhập;
             chọn Web hoặc PC để sửa sẵn bộ của kiểu đó (kể cả khi chưa đăng nhập bằng kiểu ấy).
           default: dang_dung
           selector:
@@ -152,7 +152,7 @@ blueprint:
                   value: dang_dung
                 - label: Web (Qua Web)
                   value: web
-                - label: PC (Zalo PC)
+                - label: PC (ứng dụng PC)
                   value: pc
         am_luong_loa:
           name: Âm lượng loa lúc nghe máy (%)

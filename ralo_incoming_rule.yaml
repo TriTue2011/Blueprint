@@ -7,14 +7,14 @@ blueprint:
   domain: automation
   description: "**Phiên bản: v.2026.11.24** — mỗi cuộc gọi đến kích hoạt automation này và chính nó áp quy tắc cho cuộc gọi đó (nhiều quy tắc khác nhau không còn đè nhau, tắt automation là hết quy tắc)."
   input:
-    tai_khoan_zalo:
-      name: ⓪ Tài khoản Zalo
+    tai_khoan_ralo:
+      name: ⓪ Tài khoản Ralo
       icon: mdi:account-switch
       collapsed: true
       input:
         tai_khoan:
-          name: Tài khoản Zalo điều khiển (tuỳ chọn)
-          description: Chỉ cần khi máy chủ có nhiều tài khoản Zalo (mỗi tài khoản là một mục «Ralo»). Để trống = mục đầu tiên. Với automation chạy theo sự kiện, chỉ phản ứng với sự kiện của tài khoản đã chọn.
+          name: Tài khoản Ralo điều khiển (tuỳ chọn)
+          description: Chỉ cần khi máy chủ có nhiều tài khoản Ralo (mỗi tài khoản là một mục «Ralo»). Để trống = mục đầu tiên. Với automation chạy theo sự kiện, chỉ phản ứng với sự kiện của tài khoản đã chọn.
           selector:
             config_entry:
               integration: ralo
@@ -64,7 +64,7 @@ blueprint:
                   domain: notify
           default: []
         them_theo_ma:
-          name: Thêm người hoặc nhóm theo mã Zalo (threadID) (chỉ khi «Áp dụng cho» = Một người hoặc một nhóm cụ thể)
+          name: Thêm người hoặc nhóm theo mã người nhận/nhóm (threadID) (chỉ khi «Áp dụng cho» = Một người hoặc một nhóm cụ thể)
           description: Mỗi dòng một mã (chỉ gồm chữ số). Không cần cấu hình tích hợp. Mã là duy nhất nên không nhầm khi trùng tên. Xem mã ở *Công cụ nhà phát triển → Hành động → ralo.list_contacts* (hiện id và tên của bạn bè và nhóm). Dùng cùng ô chọn bên trên cũng được.
           selector:
             text:
@@ -78,7 +78,7 @@ blueprint:
           default: ""
         ten_goi:
           name: Tên gọi (để bạn nhớ)
-          description: Cũng là tên đọc ra loa khi báo có cuộc gọi. Bỏ trống thì dùng tên Zalo của người gọi.
+          description: Cũng là tên đọc ra loa khi báo có cuộc gọi. Bỏ trống thì dùng tên hiển thị của người gọi.
           selector:
             text: {}
           default: ""
@@ -450,7 +450,7 @@ triggers:
 
 conditions:
   - condition: template
-    alias: Đúng tài khoản Zalo (nếu có chọn)
+    alias: Đúng tài khoản Ralo (nếu có chọn)
     value_template: "{{ tai_khoan == '' or not (trigger.event is defined and (trigger.event.event_type | default('')).startswith('ralo')) or (trigger.event.data.entry_id | default('')) == tai_khoan }}"
 
 actions:
@@ -522,7 +522,7 @@ actions:
                 data:
                   level: warning
                   logger: ralo.blueprint
-                  message: "Quy tắc cuộc gọi đến: mã Zalo không hợp lệ (chỉ gồm chữ số): {{ ds_thread.sai | join(', ') }}"
+                  message: "Quy tắc cuộc gọi đến: mã người nhận không hợp lệ (chỉ gồm chữ số): {{ ds_thread.sai | join(', ') }}"
           - repeat:
               for_each: "{{ muc_tieu }}"
               sequence:

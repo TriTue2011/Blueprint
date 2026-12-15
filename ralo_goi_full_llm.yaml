@@ -1,17 +1,17 @@
 blueprint:
-  name: Voice - Gọi Zalo, chọn camera, loa, mic và âm lượng
+  name: Voice - Gọi Ralo, chọn camera, loa, mic và âm lượng
   author: TriTue2011
   source_url: https://github.com/TriTue2011/Blueprint/blob/main/ralo_goi_full_llm.yaml
   description: |-
-    # Công cụ gọi Zalo cho Voice Assistant: chọn đúng camera, loa, mic và âm lượng
+    # Công cụ gọi Ralo cho Voice Assistant: chọn đúng camera, loa, mic và âm lượng
 
-    Cho trợ lý (Assist / LLM) **gọi điện Zalo** và **chọn thiết bị trong nhà** ngay trong câu nói, ví dụ *«gọi Đại ca bằng camera phòng khách, loa bếp, âm lượng 40»*.
+    Cho trợ lý (Assist / LLM) **gọi điện Ralo** và **chọn thiết bị trong nhà** ngay trong câu nói, ví dụ *«gọi Đại ca bằng camera phòng khách, loa bếp, âm lượng 40»*.
     Sau khi gọi, trợ lý **trả lời kèm danh sách thiết bị đã dùng và thiết bị còn có thể chọn**, nên bạn nói tiếp được: *«đổi sang loa phòng ngủ»*.
 
-    - **Người gọi** chọn từ danh sách (thực thể `notify.ralo_...`) hoặc gõ mã Zalo; trợ lý chọn theo **tên**.
+    - **Người gọi** chọn từ danh sách (thực thể `notify.ralo_...`) hoặc gõ mã người nhận; trợ lý chọn theo **tên**.
     - **Camera, loa, mic** là danh sách bạn cho phép (thứ tự = **ưu tiên dự phòng**: thiết bị đầu không dùng được thì lấy thiết bị kế). Trợ lý nói tên (một phần tên cũng được) hoặc bỏ trống để dùng mặc định.
     - **Âm lượng** loa (0 - 100 %), trả lại mức cũ khi cúp. Bỏ trống = mặc định của blueprint (0 = giữ nguyên âm lượng loa).
-    - Muốn chỉ **xem danh sách thiết bị** mà không gọi: nói *«liệt kê thiết bị gọi Zalo»*.
+    - Muốn chỉ **xem danh sách thiết bị** mà không gọi: nói *«liệt kê thiết bị gọi Ralo»*.
 
     ## Cài đặt
     - Tích hợp **Ralo** bản `2026.11.14` trở lên.
@@ -23,13 +23,13 @@ blueprint:
   homeassistant:
     min_version: 2026.3.0
   input:
-    tai_khoan_zalo:
-      name: ⓪ Tài khoản Zalo
+    tai_khoan_ralo:
+      name: ⓪ Tài khoản Ralo
       icon: mdi:account-switch
       input:
         tai_khoan:
-          name: Tài khoản Zalo điều khiển (tuỳ chọn)
-          description: Chỉ cần khi máy chủ có nhiều tài khoản Zalo (mỗi tài khoản là một mục «Ralo»). Để trống = mục đầu tiên. Với automation chạy theo sự kiện, chỉ phản ứng với sự kiện của tài khoản đã chọn.
+          name: Tài khoản Ralo điều khiển (tuỳ chọn)
+          description: Chỉ cần khi máy chủ có nhiều tài khoản Ralo (mỗi tài khoản là một mục «Ralo»). Để trống = mục đầu tiên. Với automation chạy theo sự kiện, chỉ phản ứng với sự kiện của tài khoản đã chọn.
           selector:
             config_entry:
               integration: ralo
@@ -49,7 +49,7 @@ blueprint:
                 - integration: ralo
                   domain: notify
         ma_nguoi:
-          name: Thêm người theo mã Zalo (threadID)
+          name: Thêm người theo mã người nhận (threadID)
           description: Mỗi dòng một mã, chỉ gồm chữ số. Trợ lý gọi được bằng chính mã này.
           default: []
           selector:
@@ -142,12 +142,12 @@ mode: queued
 max: 10
 max_exceeded: silent
 description: >-
-  Gọi điện Zalo cho một người trong danh sách và chọn camera, loa, mic, âm lượng trong nhà. Trả lời kèm danh sách thiết bị đã dùng và thiết bị còn có thể chọn.
+  Gọi điện Ralo cho một người trong danh sách và chọn camera, loa, mic, âm lượng trong nhà. Trả lời kèm danh sách thiết bị đã dùng và thiết bị còn có thể chọn.
   Dùng liet_ke_thiet_bi=true để chỉ xem danh sách.
 fields:
   ten_nguoi:
     name: Tên người cần gọi
-    description: Tên hiển thị của người trong danh bạ Zalo (một phần tên cũng được) hoặc mã Zalo. Bỏ trống khi chỉ muốn liệt kê thiết bị.
+    description: Tên hiển thị của người trong danh bạ Ralo (một phần tên cũng được) hoặc mã người nhận. Bỏ trống khi chỉ muốn liệt kê thiết bị.
     selector:
       text:
   loai_cuoc_goi:
@@ -287,7 +287,7 @@ sequence:
             devices: "{{ liet_ke }}"
             ket_qua: >-
               {% if chi_liet_ke %}Đã liệt kê, chưa gọi ai.{% else %}Chưa biết gọi ai: hãy nói tên người cần gọi.{% endif %}
-      - stop: Chỉ liệt kê thiết bị Zalo
+      - stop: Chỉ liệt kê thiết bị Ralo
         response_variable: response
 
   - alias: Không tìm thấy người cần gọi
@@ -297,7 +297,7 @@ sequence:
     then:
       - variables:
           response:
-            error: "Không có người tên «{{ yc_nguoi }}» trong danh sách gọi Zalo."
+            error: "Không có người tên «{{ yc_nguoi }}» trong danh sách gọi Ralo."
             devices: "{{ liet_ke }}"
       - stop: Không tìm thấy người cần gọi
         response_variable: response

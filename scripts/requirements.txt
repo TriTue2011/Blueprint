@@ -1,4 +1,4 @@
-# Requires for telegram_bot_handle_tool.py and zalo_bot_handle_tool.py
+# Requires for telegram_bot_handle_tool.py and chat_bot_handle_tool.py
 h2
 
 # Requires for youtube_data_tool.py

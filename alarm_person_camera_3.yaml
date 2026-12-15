@@ -5,7 +5,7 @@ blueprint:
     min_version: 2026.3.0
   description: >
     Phân tích sự kiện camera bằng AI Task (Structured Output) HOẶC JSON (OpenAI/raw).
-    Gửi thông báo với ảnh và phân tích AI qua điện thoại, Telegram, Zalo và TTS ra loa.
+    Gửi thông báo với ảnh và phân tích AI qua điện thoại, Telegram, Chat Bot, Bot cá nhân, Ralo và TTS ra loa.
 
     <details>
     <summary><b>Chi tiết:</b> - Nhấn để mở rộng</summary>
@@ -22,7 +22,7 @@ blueprint:
 
         3- **Gửi thông báo ngay lập tức** với ảnh, sau đó cập nhật kết quả phân tích AI (2 bước).
 
-        4- **Hỗ trợ đa nền tảng:** Mobile App (Android/iOS), Telegram, Zalo Bot (Pyscript), Zalo Custom Integration, TTS ra loa.
+        4- **Hỗ trợ đa nền tảng:** Mobile App (Android/iOS), Telegram, Chat Bot (Pyscript), Bot cá nhân (tích hợp ngoài), Ralo, TTS ra loa.
 
         5- **Phát hiện người và/hoặc động vật** (chó, mèo, chim) — lọc báo động ảo.
 
@@ -32,7 +32,7 @@ blueprint:
 
         8- **continue_on_error** cho tất cả action gửi thông báo (HA 2026.3+).
 
-        9- **Gửi nhiều ảnh theo từng kênh** — Mobile App, Telegram, Zalo Bot và Zalo Custom.
+        9- **Gửi nhiều ảnh theo từng kênh** — Mobile App, Telegram, Chat Bot và Bot cá nhân.
 
         10- **MỚI: Trigger Confirmation** — tùy chọn chờ một khoảng thời gian rồi kiểm tra lại sensor đã kích hoạt và toàn bộ Run Conditions trước khi chụp ảnh.
 
@@ -278,11 +278,11 @@ blueprint:
           name: 🖼️ [KHÔNG CÒN DÙNG] Gửi tất cả ảnh chụp cùng lúc
           description: |
             👉 Bật để gửi TOÀN BỘ các ảnh đã chụp (thay vì chỉ ảnh đầu tiên) ngay ở bước gửi ảnh ban đầu.
-            ✅ Mobile App & Telegram & Zalo Bot (Pyscript): mỗi ảnh sẽ được gửi thành 1 thông báo/tin nhắn riêng biệt, đánh số thứ tự.
-            ✅ Zalo Custom Integration: tất cả ảnh sẽ được gộp gửi chung trong 1 tin nhắn (tích hợp tự động xử lý khi nhận nhiều đường dẫn ảnh).
+            ✅ Mobile App & Telegram & Chat Bot (Pyscript): mỗi ảnh sẽ được gửi thành 1 thông báo/tin nhắn riêng biệt, đánh số thứ tự.
+            ✅ Bot cá nhân (tích hợp ngoài): tất cả ảnh sẽ được gộp gửi chung trong 1 tin nhắn (tích hợp tự động xử lý khi nhận nhiều đường dẫn ảnh).
             ⚠️ KHÔNG CÒN DÙNG — mỗi kênh giờ có công tắc RIÊNG trong section của
-            kênh đó, vì trần mỗi kênh khác nhau: Zalo cá nhân gộp 1 album tới 50
-            ảnh, Telegram tối đa 10 ảnh/album, Zalo Bot không có album (mỗi ảnh 1
+            kênh đó, vì trần mỗi kênh khác nhau: Bot cá nhân gộp 1 album tới 50
+            ảnh, Telegram tối đa 10 ảnh/album, Chat Bot không có album (mỗi ảnh 1
             tin), Mobile App mỗi thông báo 1 ảnh. Một công tắc chung không diễn
             tả được khác biệt đó. Giữ ô này để automation cũ không vỡ.
           default: false
@@ -515,7 +515,7 @@ blueprint:
             text: {}
 
     # ============================================================
-    # ZALO BOT SETTINGS (PYSCRIPT)
+    # CHAT BOT SETTINGS (PYSCRIPT)
     # ============================================================
     # ============================================================
     # TELEGRAM CALLING SETTINGS (tách riêng khỏi Telegram Bot — chọn người nhận từ danh sách, như Ralo)
@@ -568,71 +568,71 @@ blueprint:
             text:
               multiple: true
 
-    zalo_bot_section:
-      name: Zalo Bot Settings (Pyscript)
+    chat_bot_section:
+      name: Chat Bot Settings (Pyscript)
       icon: mdi:chat
       collapsed: true
       input:
-        enable_zalo_bot:
-          name: ✅ Enable Zalo Bot (Pyscript)
+        enable_chat_bot:
+          name: ✅ Enable Chat Bot (Pyscript)
           description: |
-            👉 Bật/tắt gửi thông báo qua Zalo Bot dùng Pyscript.
+            👉 Bật/tắt gửi thông báo qua Chat Bot dùng Pyscript.
           default: false
           selector:
             boolean: {}
 
-        zalo_bot_chat_id:
-          name: 🧑‍💻 Zalo Bot Chat ID
-          description: 👉 Chat ID hoặc User ID nhận thông báo Zalo Bot qua Pyscript.
+        chat_bot_chat_id:
+          name: 🧑‍💻 Chat Bot Chat ID
+          description: 👉 Chat ID hoặc User ID nhận thông báo Chat Bot qua Pyscript.
           default: ""
           selector:
             text: {}
 
-        zalo_bot_send_all_images:
-          name: 🖼️ Zalo Bot — gửi tất cả ảnh (từng tin riêng)
+        chat_bot_send_all_images:
+          name: 🖼️ Chat Bot — gửi tất cả ảnh (từng tin riêng)
           description: >
-            Zalo Bot API KHÔNG có album — mỗi ảnh là MỘT TIN RIÊNG. Bật với 3 ảnh
+            Chat Bot API KHÔNG có album — mỗi ảnh là MỘT TIN RIÊNG. Bật với 3 ảnh
             là nhận 3 tin. TẮT: chỉ gửi 1 ảnh đầu.
           default: false
           selector:
             boolean: {}
 
-        zalo_bot_initial_caption:
-          name: 📝 Zalo Bot Initial Caption
-          description: 👉 Caption khi gửi ảnh ban đầu qua Zalo Bot.
+        chat_bot_initial_caption:
+          name: 📝 Chat Bot Initial Caption
+          description: 👉 Caption khi gửi ảnh ban đầu qua Chat Bot.
           default: "🔔 Phát hiện chuyển động!"
           selector:
             text: {}
 
     # ============================================================
-    # ZALO CUSTOM INTEGRATION SETTINGS
+    # CHAT CUSTOM INTEGRATION SETTINGS
     # ============================================================
-    zalo_custom_section:
-      name: Zalo Custom Integration Settings
+    chat_custom_section:
+      name: Bot cá nhân (tích hợp ngoài)
       icon: mdi:chat-processing
       collapsed: true
       input:
-        enable_zalo_custom:
-          name: ✅ Enable Zalo Custom Integration
+        enable_chat_custom:
+          name: ✅ Enable Bot cá nhân (tích hợp ngoài)
           description: |
-            👉 Bật/tắt gửi thông báo qua Zalo Custom Integration (zalo_bot).
+            👉 Bật/tắt gửi thông báo qua Bot cá nhân (tích hợp ngoài).
           default: false
           selector:
             boolean: {}
 
-        zalo_custom_account:
-          name: 📱 Zalo Account
+        chat_custom_account:
+          name: 📱 Tài khoản Bot cá nhân
           description: |
-            👉 Số điện thoại tài khoản Zalo dùng để gửi tin nhắn.
+            👉 Số điện thoại tài khoản Bot cá nhân dùng để gửi tin nhắn.
             ⚠️ Ví dụ: +84376861184
           default: ""
           selector:
             text: {}
 
-        zalo_custom_thread_id:
+        chat_custom_thread_id:
           name: 💬 Thread ID (Nhóm)
           description: |
-            👉 ID của nhóm Zalo muốn gửi thông báo.
+            👉 ID của nhóm chat muốn gửi thông báo.
             ⚠️ Nhập dạng text để tránh mất độ chính xác với số lớn.
             ⚠️ Chỉ dùng khi Receiver Type = Group.
           default: ""
@@ -640,10 +640,10 @@ blueprint:
             text:
               multiple: false
 
-        zalo_custom_user_id:
+        chat_custom_user_id:
           name: 👤 User ID (Cá nhân)
           description: |
-            👉 ID của người nhận Zalo.
+            👉 ID của người nhận.
             ⚠️ Nhập dạng text để tránh mất độ chính xác với số lớn.
             ⚠️ Chỉ dùng khi Receiver Type = User.
           default: ""
@@ -651,10 +651,10 @@ blueprint:
             text:
               multiple: false
 
-        zalo_custom_receiver_type:
+        chat_custom_receiver_type:
           name: 👥 Type of Receiver
           description: |
-            👉 Loại người nhận tin nhắn Zalo.
+            👉 Loại người nhận tin nhắn.
           default: "0"
           selector:
             select:
@@ -665,18 +665,18 @@ blueprint:
                   value: "1"
               multiple: false
 
-        zalo_custom_send_all_images:
-          name: 🖼️ Zalo cá nhân — gửi tất cả ảnh (Album)
+        chat_custom_send_all_images:
+          name: 🖼️ Bot cá nhân — gửi tất cả ảnh (Album)
           description: >
             BẬT: gộp TOÀN BỘ ảnh thành 1 ALBUM trong MỘT tin (giới hạn thật của
-            phiên Zalo là 50 ảnh/tin). Chú thích sẽ đi thành một tin chữ riêng
+            ứng dụng gốc là 50 ảnh/tin). Chú thích sẽ đi thành một tin chữ riêng
             TRƯỚC album, vì service gửi nhiều ảnh không có tham số caption.
             TẮT: chỉ gửi 1 ảnh đầu kèm chú thích như cũ.
           default: false
           selector:
             boolean: {}
 
-        zalo_custom_ttl:
+        chat_custom_ttl:
           name: ⏳ Message TTL
           description: |
             👉 Thời gian tự động thu hồi tin nhắn (milliseconds).
@@ -689,20 +689,20 @@ blueprint:
               step: 1000
               mode: box
 
-        zalo_custom_initial_caption:
+        chat_custom_initial_caption:
           name: 📝 Initial Caption
-          description: 👉 Nội dung tin nhắn ban đầu gửi kèm ảnh qua Zalo Custom.
+          description: 👉 Nội dung tin nhắn ban đầu gửi kèm ảnh qua Bot cá nhân.
           default: "🔔 Phát hiện chuyển động!"
           selector:
             text:
               multiline: true
 
-    zalo_calling_settings:
+    ralo_settings:
       name: Ralo (chọn người nhận từ danh sách)
       icon: mdi:phone-message-outline
       collapsed: true
       input:
-        include_zalo_calling:
+        include_ralo:
           name: ✅ Bật gửi qua Ralo
           description: >-
             Gửi qua tích hợp Ralo (kho TriTue2011/Ralo_integration, bản 2026.11.11.3 trở lên). Người nhận chọn từ danh sách
@@ -710,16 +710,16 @@ blueprint:
           default: false
           selector:
             boolean: {}
-        zalo_calling_tai_khoan:
-          name: 📱 Tài khoản Zalo gửi đi (tuỳ chọn)
+        ralo_tai_khoan:
+          name: 📱 Tài khoản Ralo gửi đi (tuỳ chọn)
           description: >-
-            Chỉ cần khi máy chủ có nhiều tài khoản Zalo (mỗi tài khoản là một mục «Ralo»). Để trống = tài khoản mặc định.
+            Chỉ cần khi máy chủ có nhiều tài khoản Ralo (mỗi tài khoản là một mục «Ralo»). Để trống = tài khoản mặc định.
           default: ""
           selector:
             config_entry:
               integration: ralo
 
-        zalo_calling_recipients:
+        ralo_recipients:
           name: 👥 Người nhận Ralo (chọn nhiều)
           description: Thực thể notify.ralo_... của Ralo.
           default: []
@@ -729,26 +729,26 @@ blueprint:
               filter:
                 - integration: ralo
                   domain: notify
-        zalo_calling_ma_nguoi:
-          name: ➕ Thêm người theo mã Zalo (threadID)
+        ralo_ma_nguoi:
+          name: ➕ Thêm người theo mã người nhận (threadID)
           description: Mỗi dòng một mã, chỉ gồm chữ số. Người bất kỳ, không cần cấu hình tích hợp. Xem mã ở *Công cụ nhà phát triển → Hành động → ralo.list_contacts*. Dùng cùng ô chọn bên trên cũng được.
           default: []
           selector:
             text:
               multiple: true
-        zalo_calling_ma_nhom:
-          name: ➕ Thêm nhóm theo mã Zalo (threadID)
+        ralo_ma_nhom:
+          name: ➕ Thêm nhóm theo mã nhóm (threadID)
           description: Mỗi dòng một mã nhóm, chỉ gồm chữ số.
           default: []
           selector:
             text:
               multiple: true
 
-        # ---- Tham số của dịch vụ gửi tin Ralo (sinh bởi bp_zalo_params.py; «Theo mặc định» = không gửi trường đó) ----
-        zalo_calling_ttl:
+        # ---- Tham số của dịch vụ gửi tin Ralo («Theo mặc định» = không gửi trường đó) ----
+        ralo_ttl:
           name: ⏳ Tự xóa tin sau (ms)
           description: >-
-            0 = không tự xóa. Zalo chỉ nhận một số mức cố định (1, 7, 14, 30 ngày); mức khác app sẽ báo lỗi. Muốn thời gian bất kỳ: dùng ô «🧹 Tự xoá (Ralo) sau».
+            0 = không tự xóa. Máy chủ gốc chỉ nhận một số mức cố định (1, 7, 14, 30 ngày); mức khác app sẽ báo lỗi. Muốn thời gian bất kỳ: dùng ô «🧹 Tự xoá (Ralo) sau».
           default: 0
           selector:
             number:
@@ -757,19 +757,19 @@ blueprint:
               step: 1000
               mode: box
               unit_of_measurement: "ms"
-        zalo_calling_ralo_tu_xoa:
+        ralo_tu_xoa:
           name: 🧹 Tự xoá (Ralo) sau — thời gian bất kỳ
           description: >-
             Tự xoá RIÊNG của Ralo, đặt bất kỳ: số giây hoặc 90s / 15m / 2h / 3d. Để trống = không.
-            Khác ô «Tự xóa tin sau (ms)» của Zalo (chỉ nhận mức cố định).
+            Khác ô «Tự xóa tin sau (ms)» của máy chủ gốc (chỉ nhận mức cố định).
           default: ""
           selector:
             text: {}
-        zalo_calling_ralo_che_do:
+        ralo_che_do:
           name: 🧹 Chế độ tự xoá (Ralo)
           description: >-
             Chỉ dùng khi đã đặt «Tự xoá (Ralo) sau». Tự động = theo loại tin; Hai phía = xoá cho mọi người (nhóm, cần quyền quản trị);
-            Chỉ phía tôi = xoá phía tôi + khỏi kho Ralo; Thu hồi = thu hồi tin của tôi ở cả hai phía (trong hạn Zalo cho phép).
+            Chỉ phía tôi = xoá phía tôi + khỏi kho Ralo; Thu hồi = thu hồi tin của tôi ở cả hai phía (trong hạn ứng dụng gốc cho phép).
           default: auto
           selector:
             select:
@@ -782,7 +782,15 @@ blueprint:
                   value: phia_toi
                 - label: Thu hồi
                   value: thu_hoi
-        zalo_calling_recall_after:
+        ralo_bao_gio_xoa:
+          name: 🕒 Báo giờ xoá cho người nhận
+          description: >-
+            Chỉ dùng khi đã đặt «Tự xoá (Ralo) sau». Ghi «🕒 Tự xoá lúc HH:MM» vào tin cho người nhận thấy;
+            ảnh/tệp không có chữ thì gửi kèm một tin báo — tin báo cũng tự xoá cùng giờ.
+          default: false
+          selector:
+            boolean: {}
+        ralo_recall_after:
           name: ↩️ Tự thu hồi sau (giây)
           description: >-
             0 = không thu hồi. Tin biến mất ở cả hai bên đúng giờ; hẹn giờ nằm trong app nên vẫn chạy khi HA khởi động lại. Tối đa 86400 giây.
@@ -794,7 +802,7 @@ blueprint:
               step: 1
               mode: box
               unit_of_measurement: "s"
-        zalo_calling_format:
+        ralo_format:
           name: 🔤 Định dạng chữ
           description: >-
             plain = chữ thường · markdown = **đậm**, __gạch chân__… Chọn «Theo mặc định» để không gửi trường này.
@@ -809,7 +817,7 @@ blueprint:
                   value: "plain"
                 - label: "markdown"
                   value: "markdown"
-        zalo_calling_text_color:
+        ralo_text_color:
           name: 🎨 Màu chữ
           description: >-
             auto = tô màu các con số; hoặc chọn một màu cho cả tin. Chọn «Theo mặc định» để không gửi trường này.
@@ -832,7 +840,7 @@ blueprint:
                   value: "yellow"
                 - label: "green"
                   value: "green"
-        zalo_calling_font_size:
+        ralo_font_size:
           name: 🔠 Cỡ chữ
           description: >-
             auto = tiêu đề to, dòng trong ngoặc nhỏ. Chọn «Theo mặc định» để không gửi trường này.
@@ -851,7 +859,7 @@ blueprint:
                   value: "big"
                 - label: "auto"
                   value: "auto"
-        zalo_calling_bold:
+        ralo_bold:
           name: 🅱️ In đậm
           description: >-
             auto = in đậm các con số. Chọn «Theo mặc định» để không gửi trường này.
@@ -868,7 +876,7 @@ blueprint:
                   value: "on"
                 - label: "auto"
                   value: "auto"
-        zalo_calling_italic:
+        ralo_italic:
           name: 𝑰 In nghiêng
           description: >-
             auto = nghiêng đoạn trong dấu "…" hoặc (…). Chọn «Theo mặc định» để không gửi trường này.
@@ -885,7 +893,7 @@ blueprint:
                   value: "on"
                 - label: "auto"
                   value: "auto"
-        zalo_calling_underline:
+        ralo_underline:
           name: U̲ Gạch chân
           description: >-
             auto = gạch chân liên kết, email. Chọn «Theo mặc định» để không gửi trường này.
@@ -902,7 +910,7 @@ blueprint:
                   value: "on"
                 - label: "auto"
                   value: "auto"
-        zalo_calling_heading:
+        ralo_heading:
           name: 📰 Tiêu đề
           description: >-
             on = dòng đầu thành tiêu đề; auto = tự nhận dòng đầu ngắn. Chọn «Theo mặc định» để không gửi trường này.
@@ -919,7 +927,7 @@ blueprint:
                   value: "on"
                 - label: "auto"
                   value: "auto"
-        zalo_calling_auto_emoji:
+        ralo_auto_emoji:
           name: 😀 Tự thêm emoji
           description: >-
             true = tự chọn emoji theo nội dung; false = không. Chọn «Theo mặc định» để không gửi trường này.
@@ -934,7 +942,7 @@ blueprint:
                   value: "true"
                 - label: "false"
                   value: "false"
-        zalo_calling_ai_style:
+        ralo_ai_style:
           name: 🧠 Nhờ AI chọn định dạng
           description: >-
             true = nhờ trợ lý AI đánh giá các mục «auto» (thêm vài giây); false = quy tắc tức thì. Chọn «Theo mặc định» để không gửi trường này.
@@ -949,7 +957,7 @@ blueprint:
                   value: "true"
                 - label: "false"
                   value: "false"
-        zalo_calling_emoji:
+        ralo_emoji:
           name: 🎯 Emoji đầu tin
           description: >-
             Tên emoji gắn vào đầu tin chữ (alert = 🚨, door = 🚪…); gõ thêm tên riêng được. Chọn «Theo mặc định» để không gửi trường này.
@@ -1031,28 +1039,28 @@ blueprint:
                   value: "star"
                 - label: "money"
                   value: "money"
-        zalo_calling_video_caption_inside:
+        ralo_video_caption_inside:
           name: 🎬 Chú thích nằm TRONG video
           description: >-
             Bật: chữ chú thích đi cùng video (một tin duy nhất). Tắt: gửi một tin chữ riêng rồi mới tới video.
           default: true
           selector:
             boolean: {}
-        zalo_calling_video_thumbnail:
+        ralo_video_thumbnail:
           name: 🖼️ Ảnh bìa video (tùy chọn)
           description: >-
             Đường dẫn JPEG trong HA (thư mục được phép) hoặc URL. Để trống = khung hình đầu của chính video.
           default: ""
           selector:
             text: {}
-        zalo_calling_initial_caption:
+        ralo_initial_caption:
           name: 📝 Chú thích kèm ảnh
           description: Tin chữ gửi trước ảnh. Để trống = không gửi chú thích.
           default: "🔔 Phát hiện chuyển động!"
           selector:
             text:
               multiline: true
-        zalo_calling_send_all_images:
+        ralo_send_all_images:
           name: 🖼️ Gửi tất cả ảnh chụp được
           description: Bật = gửi mọi ảnh, tắt = chỉ ảnh đầu tiên.
           default: false
@@ -1160,8 +1168,8 @@ variables:
   # Công tắc nhiều ảnh RIÊNG từng kênh — trần mỗi kênh khác nhau nên không dùng
   # chung một cờ được (xem mô tả từng input).
   telegram_send_all_images: !input telegram_send_all_images
-  zalo_bot_send_all_images: !input zalo_bot_send_all_images
-  zalo_custom_send_all_images: !input zalo_custom_send_all_images
+  chat_bot_send_all_images: !input chat_bot_send_all_images
+  chat_custom_send_all_images: !input chat_custom_send_all_images
   mobile_send_all_images: !input mobile_send_all_images
 
   # AI
@@ -1388,85 +1396,86 @@ variables:
   telegram_thread_id: !input telegram_thread_id
   telegram_initial_caption: !input telegram_initial_caption
 
-  # Zalo Bot (Pyscript)
-  enable_zalo_bot: !input enable_zalo_bot
-  zalo_bot_chat_id: !input zalo_bot_chat_id
-  zalo_bot_initial_caption: !input zalo_bot_initial_caption
+  # Chat Bot (Pyscript)
+  enable_chat_bot: !input enable_chat_bot
+  chat_bot_chat_id: !input chat_bot_chat_id
+  chat_bot_initial_caption: !input chat_bot_initial_caption
 
-  # Zalo Custom Integration
-  enable_zalo_custom: !input enable_zalo_custom
-  zalo_custom_account: !input zalo_custom_account
-  zalo_custom_thread_id: !input zalo_custom_thread_id
-  zalo_custom_user_id: !input zalo_custom_user_id
-  zalo_custom_receiver_type: !input zalo_custom_receiver_type
-  zalo_custom_ttl: !input zalo_custom_ttl
-  zalo_custom_initial_caption: !input zalo_custom_initial_caption
-  include_zalo_calling: !input include_zalo_calling
-  zalo_calling_tai_khoan: !input zalo_calling_tai_khoan
-  zalo_calling_recipients: !input zalo_calling_recipients
-  zalo_calling_ma_nguoi: !input zalo_calling_ma_nguoi
-  zalo_calling_ma_nhom: !input zalo_calling_ma_nhom
-  zalo_calling_ttl: !input zalo_calling_ttl
-  zalo_calling_recall_after: !input zalo_calling_recall_after
-  zalo_calling_ralo_tu_xoa: !input zalo_calling_ralo_tu_xoa
-  zalo_calling_ralo_che_do: !input zalo_calling_ralo_che_do
-  zalo_calling_format: !input zalo_calling_format
-  zalo_calling_text_color: !input zalo_calling_text_color
-  zalo_calling_font_size: !input zalo_calling_font_size
-  zalo_calling_bold: !input zalo_calling_bold
-  zalo_calling_italic: !input zalo_calling_italic
-  zalo_calling_underline: !input zalo_calling_underline
-  zalo_calling_heading: !input zalo_calling_heading
-  zalo_calling_auto_emoji: !input zalo_calling_auto_emoji
-  zalo_calling_ai_style: !input zalo_calling_ai_style
-  zalo_calling_emoji: !input zalo_calling_emoji
-  zalo_calling_video_caption_inside: !input zalo_calling_video_caption_inside
-  zalo_calling_video_thumbnail: !input zalo_calling_video_thumbnail
-  zc_opt_msg: >-
+  # Bot cá nhân (tích hợp ngoài)
+  enable_chat_custom: !input enable_chat_custom
+  chat_custom_account: !input chat_custom_account
+  chat_custom_thread_id: !input chat_custom_thread_id
+  chat_custom_user_id: !input chat_custom_user_id
+  chat_custom_receiver_type: !input chat_custom_receiver_type
+  chat_custom_ttl: !input chat_custom_ttl
+  chat_custom_initial_caption: !input chat_custom_initial_caption
+  include_ralo: !input include_ralo
+  ralo_tai_khoan: !input ralo_tai_khoan
+  ralo_recipients: !input ralo_recipients
+  ralo_ma_nguoi: !input ralo_ma_nguoi
+  ralo_ma_nhom: !input ralo_ma_nhom
+  ralo_ttl: !input ralo_ttl
+  ralo_recall_after: !input ralo_recall_after
+  ralo_tu_xoa: !input ralo_tu_xoa
+  ralo_che_do: !input ralo_che_do
+  ralo_bao_gio_xoa: !input ralo_bao_gio_xoa
+  ralo_format: !input ralo_format
+  ralo_text_color: !input ralo_text_color
+  ralo_font_size: !input ralo_font_size
+  ralo_bold: !input ralo_bold
+  ralo_italic: !input ralo_italic
+  ralo_underline: !input ralo_underline
+  ralo_heading: !input ralo_heading
+  ralo_auto_emoji: !input ralo_auto_emoji
+  ralo_ai_style: !input ralo_ai_style
+  ralo_emoji: !input ralo_emoji
+  ralo_video_caption_inside: !input ralo_video_caption_inside
+  ralo_video_thumbnail: !input ralo_video_thumbnail
+  ralo_opt_msg: >-
     {% set o = {} %}
-    {% if zalo_calling_tai_khoan | string | trim != '' %}{% set o = dict(o, entry_id=zalo_calling_tai_khoan | string | trim) %}{% endif %}
-    {% if zalo_calling_ttl | int(0) > 0 %}{% set o = dict(o, ttl=zalo_calling_ttl | int) %}{% endif %}
-    {% if zalo_calling_recall_after | int(0) > 0 %}{% set o = dict(o, recall_after=zalo_calling_recall_after | int) %}{% endif %}
-    {% if zalo_calling_ralo_tu_xoa | string | trim not in ['', '0'] %}{% set o = dict(o, ralo_tu_xoa_sau=zalo_calling_ralo_tu_xoa | string | trim, ralo_che_do=(zalo_calling_ralo_che_do | default('auto', true))) %}{% endif %}
-    {% if zalo_calling_format | string not in ['default', ''] %}{% set o = dict(o, format=zalo_calling_format) %}{% endif %}
-    {% if zalo_calling_text_color | string not in ['default', ''] %}{% set o = dict(o, text_color=zalo_calling_text_color) %}{% endif %}
-    {% if zalo_calling_font_size | string not in ['default', ''] %}{% set o = dict(o, font_size=zalo_calling_font_size) %}{% endif %}
-    {% if zalo_calling_bold | string not in ['default', ''] %}{% set o = dict(o, bold=zalo_calling_bold) %}{% endif %}
-    {% if zalo_calling_italic | string not in ['default', ''] %}{% set o = dict(o, italic=zalo_calling_italic) %}{% endif %}
-    {% if zalo_calling_underline | string not in ['default', ''] %}{% set o = dict(o, underline=zalo_calling_underline) %}{% endif %}
-    {% if zalo_calling_heading | string not in ['default', ''] %}{% set o = dict(o, heading=zalo_calling_heading) %}{% endif %}
-    {% if zalo_calling_auto_emoji | string not in ['default', ''] %}{% set o = dict(o, auto_emoji=(zalo_calling_auto_emoji == 'true')) %}{% endif %}
-    {% if zalo_calling_ai_style | string not in ['default', ''] %}{% set o = dict(o, ai_style=(zalo_calling_ai_style == 'true')) %}{% endif %}
-    {% if zalo_calling_emoji | string not in ['default', ''] %}{% set o = dict(o, emoji=zalo_calling_emoji | string) %}{% endif %}
+    {% if ralo_tai_khoan | string | trim != '' %}{% set o = dict(o, entry_id=ralo_tai_khoan | string | trim) %}{% endif %}
+    {% if ralo_ttl | int(0) > 0 %}{% set o = dict(o, ttl=ralo_ttl | int) %}{% endif %}
+    {% if ralo_recall_after | int(0) > 0 %}{% set o = dict(o, recall_after=ralo_recall_after | int) %}{% endif %}
+    {% if ralo_tu_xoa | string | trim not in ['', '0'] %}{% set o = dict(o, ralo_tu_xoa_sau=ralo_tu_xoa | string | trim, ralo_che_do=(ralo_che_do | default('auto', true)), ralo_bao_gio_xoa=(ralo_bao_gio_xoa | default(false, true))) %}{% endif %}
+    {% if ralo_format | string not in ['default', ''] %}{% set o = dict(o, format=ralo_format) %}{% endif %}
+    {% if ralo_text_color | string not in ['default', ''] %}{% set o = dict(o, text_color=ralo_text_color) %}{% endif %}
+    {% if ralo_font_size | string not in ['default', ''] %}{% set o = dict(o, font_size=ralo_font_size) %}{% endif %}
+    {% if ralo_bold | string not in ['default', ''] %}{% set o = dict(o, bold=ralo_bold) %}{% endif %}
+    {% if ralo_italic | string not in ['default', ''] %}{% set o = dict(o, italic=ralo_italic) %}{% endif %}
+    {% if ralo_underline | string not in ['default', ''] %}{% set o = dict(o, underline=ralo_underline) %}{% endif %}
+    {% if ralo_heading | string not in ['default', ''] %}{% set o = dict(o, heading=ralo_heading) %}{% endif %}
+    {% if ralo_auto_emoji | string not in ['default', ''] %}{% set o = dict(o, auto_emoji=(ralo_auto_emoji == 'true')) %}{% endif %}
+    {% if ralo_ai_style | string not in ['default', ''] %}{% set o = dict(o, ai_style=(ralo_ai_style == 'true')) %}{% endif %}
+    {% if ralo_emoji | string not in ['default', ''] %}{% set o = dict(o, emoji=ralo_emoji | string) %}{% endif %}
     {{ o }}
-  zc_opt_media: >-
+  ralo_opt_media: >-
     {% set o = {} %}
-    {% if zalo_calling_tai_khoan | string | trim != '' %}{% set o = dict(o, entry_id=zalo_calling_tai_khoan | string | trim) %}{% endif %}
-    {% if zalo_calling_ttl | int(0) > 0 %}{% set o = dict(o, ttl=zalo_calling_ttl | int) %}{% endif %}
-    {% if zalo_calling_recall_after | int(0) > 0 %}{% set o = dict(o, recall_after=zalo_calling_recall_after | int) %}{% endif %}
-    {% if zalo_calling_ralo_tu_xoa | string | trim not in ['', '0'] %}{% set o = dict(o, ralo_tu_xoa_sau=zalo_calling_ralo_tu_xoa | string | trim, ralo_che_do=(zalo_calling_ralo_che_do | default('auto', true))) %}{% endif %}
+    {% if ralo_tai_khoan | string | trim != '' %}{% set o = dict(o, entry_id=ralo_tai_khoan | string | trim) %}{% endif %}
+    {% if ralo_ttl | int(0) > 0 %}{% set o = dict(o, ttl=ralo_ttl | int) %}{% endif %}
+    {% if ralo_recall_after | int(0) > 0 %}{% set o = dict(o, recall_after=ralo_recall_after | int) %}{% endif %}
+    {% if ralo_tu_xoa | string | trim not in ['', '0'] %}{% set o = dict(o, ralo_tu_xoa_sau=ralo_tu_xoa | string | trim, ralo_che_do=(ralo_che_do | default('auto', true)), ralo_bao_gio_xoa=(ralo_bao_gio_xoa | default(false, true))) %}{% endif %}
     {{ o }}
-  zc_opt_video: >-
+  ralo_opt_video: >-
     {% set o = {} %}
-    {% if zalo_calling_tai_khoan | string | trim != '' %}{% set o = dict(o, entry_id=zalo_calling_tai_khoan | string | trim) %}{% endif %}
-    {% if zalo_calling_ttl | int(0) > 0 %}{% set o = dict(o, ttl=zalo_calling_ttl | int) %}{% endif %}
-    {% if zalo_calling_recall_after | int(0) > 0 %}{% set o = dict(o, recall_after=zalo_calling_recall_after | int) %}{% endif %}
-    {% if zalo_calling_ralo_tu_xoa | string | trim not in ['', '0'] %}{% set o = dict(o, ralo_tu_xoa_sau=zalo_calling_ralo_tu_xoa | string | trim, ralo_che_do=(zalo_calling_ralo_che_do | default('auto', true))) %}{% endif %}
-    {% if zalo_calling_video_thumbnail | string | trim != '' %}{% set o = dict(o, thumbnail=zalo_calling_video_thumbnail | string | trim) %}{% endif %}
+    {% if ralo_tai_khoan | string | trim != '' %}{% set o = dict(o, entry_id=ralo_tai_khoan | string | trim) %}{% endif %}
+    {% if ralo_ttl | int(0) > 0 %}{% set o = dict(o, ttl=ralo_ttl | int) %}{% endif %}
+    {% if ralo_recall_after | int(0) > 0 %}{% set o = dict(o, recall_after=ralo_recall_after | int) %}{% endif %}
+    {% if ralo_tu_xoa | string | trim not in ['', '0'] %}{% set o = dict(o, ralo_tu_xoa_sau=ralo_tu_xoa | string | trim, ralo_che_do=(ralo_che_do | default('auto', true)), ralo_bao_gio_xoa=(ralo_bao_gio_xoa | default(false, true))) %}{% endif %}
+    {% if ralo_video_thumbnail | string | trim != '' %}{% set o = dict(o, thumbnail=ralo_video_thumbnail | string | trim) %}{% endif %}
     {{ o }}
-  zalo_calling_ds: >-
+  ralo_ds: >-
     {% set ns = namespace(l=[], ids=[]) %}
-    {% for e in zalo_calling_recipients %}{% set t = state_attr(e, 'thread_id') | string %}{% if t not in ns.ids %}{% set ns.ids = ns.ids + [t] %}{% set ns.l = ns.l + [{'thread_id': t, 'type': state_attr(e, 'type') | string}] %}{% endif %}{% endfor %}
-    {% for m in zalo_calling_ma_nguoi %}{% set t = m | string | trim %}{% if t is match('^[0-9]+$') and t not in ns.ids %}{% set ns.ids = ns.ids + [t] %}{% set ns.l = ns.l + [{'thread_id': t, 'type': 'user'}] %}{% endif %}{% endfor %}
-    {% for m in zalo_calling_ma_nhom %}{% set t = m | string | trim %}{% if t is match('^[0-9]+$') and t not in ns.ids %}{% set ns.ids = ns.ids + [t] %}{% set ns.l = ns.l + [{'thread_id': t, 'type': 'group'}] %}{% endif %}{% endfor %}
+    {% for e in ralo_recipients %}{% set t = state_attr(e, 'thread_id') | string %}{% if t not in ns.ids %}{% set ns.ids = ns.ids + [t] %}{% set ns.l = ns.l + [{'thread_id': t, 'type': state_attr(e, 'type') | string}] %}{% endif %}{% endfor %}
+    {% for m in ralo_ma_nguoi %}{% set t = m | string | trim %}{% if t is match('^[0-9]+$') and t not in ns.ids %}{% set ns.ids = ns.ids + [t] %}{% set ns.l = ns.l + [{'thread_id': t, 'type': 'user'}] %}{% endif %}{% endfor %}
+    {% for m in ralo_ma_nhom %}{% set t = m | string | trim %}{% if t is match('^[0-9]+$') and t not in ns.ids %}{% set ns.ids = ns.ids + [t] %}{% set ns.l = ns.l + [{'thread_id': t, 'type': 'group'}] %}{% endif %}{% endfor %}
     {{ ns.l }}
-  zalo_calling_initial_caption: !input zalo_calling_initial_caption
-  zalo_calling_send_all_images: !input zalo_calling_send_all_images
+  ralo_initial_caption: !input ralo_initial_caption
+  ralo_send_all_images: !input ralo_send_all_images
   # Chỉ dùng để KIỂM TRA có ID hay chưa. TUYỆT ĐỐI không dùng làm thread_id:
   # kết quả template bị HA diễn giải thành số và ID 19 chữ số bị làm tròn.
-  zalo_resolved_id: >-
-    {{ (zalo_custom_thread_id if zalo_custom_receiver_type == '1'
-        else zalo_custom_user_id) | trim }}
+  chat_custom_resolved_id: >-
+    {{ (chat_custom_thread_id if chat_custom_receiver_type == '1'
+        else chat_custom_user_id) | trim }}
 
   # TTS
   include_tts_announcement: !input include_tts_announcement
@@ -1625,7 +1634,7 @@ actions:
         {%- endfor -%}
         {{ ns.images }}
       snapshot_first: /media/local/snapshots/{{ file_path_dynamic }}_snapshot1.jpg
-      # Danh sách đường dẫn tuyệt đối (dùng cho Telegram, Zalo Bot Pyscript, Zalo Custom)
+      # Danh sách đường dẫn tuyệt đối (dùng cho Telegram, Chat Bot Pyscript, Bot cá nhân)
       all_snapshot_paths: >
         {% set snap_count = num_snapshots | int %}
         {% set camera = file_path_dynamic %}
@@ -1634,7 +1643,7 @@ actions:
           {% set ns.paths = ns.paths + ['/media/snapshots/' ~ camera ~ '_snapshot' ~ i ~ '.jpg'] %}
         {%- endfor -%}
         {{ ns.paths }}
-      # Chuỗi các đường dẫn nối bằng dấu phẩy (dùng cho Zalo Custom Integration khi gộp nhiều ảnh)
+      # Chuỗi các đường dẫn nối bằng dấu phẩy (dùng cho Bot cá nhân khi gộp nhiều ảnh)
       all_snapshot_paths_comma: "{{ all_snapshot_paths | join(',') }}"
       # Danh sách đường dẫn media (dùng cho Mobile App image/attachment)
       all_snapshot_media_paths: >
@@ -1789,46 +1798,46 @@ actions:
                         {% endif %}
                         {{ data }}
 
-  # --- Zalo Bot (Pyscript): gửi ảnh + caption ban đầu ---
+  # --- Chat Bot (Pyscript): gửi ảnh + caption ban đầu ---
   - choose:
-      - alias: "Zalo Bot Pyscript - Gửi 1 ảnh (mặc định)"
+      - alias: "Chat Bot Pyscript - Gửi 1 ảnh (mặc định)"
         conditions:
           - condition: template
-            value_template: "{{ enable_zalo_bot and not zalo_bot_send_all_images }}"
+            value_template: "{{ enable_chat_bot and not chat_bot_send_all_images }}"
         sequence:
-          - alias: "Gửi ảnh qua Zalo Bot (Pyscript)"
+          - alias: "Gửi ảnh qua Chat Bot (Pyscript)"
             continue_on_error: true
-            action: pyscript.send_zalo_photo
+            action: pyscript.send_chat_bot_photo
             data:
-              chat_id: "{{ zalo_bot_chat_id }}"
+              chat_id: "{{ chat_bot_chat_id }}"
               file_path: /media/snapshots/{{ file_path_dynamic }}_snapshot1.jpg
-              caption: "{{ zalo_bot_initial_caption }}"
-            response_variable: zalo_bot_photo_response
+              caption: "{{ chat_bot_initial_caption }}"
+            response_variable: chat_bot_photo_response
 
-      - alias: "Zalo Bot Pyscript - Gửi tất cả ảnh"
+      - alias: "Chat Bot Pyscript - Gửi tất cả ảnh"
         conditions:
           - condition: template
-            value_template: "{{ enable_zalo_bot and zalo_bot_send_all_images }}"
+            value_template: "{{ enable_chat_bot and chat_bot_send_all_images }}"
         sequence:
-          - alias: "Gửi toàn bộ ảnh qua Zalo Bot (Pyscript)"
+          - alias: "Gửi toàn bộ ảnh qua Chat Bot (Pyscript)"
             repeat:
               for_each: "{{ all_snapshot_paths }}"
               sequence:
                 - continue_on_error: true
-                  action: pyscript.send_zalo_photo
+                  action: pyscript.send_chat_bot_photo
                   data:
-                    chat_id: "{{ zalo_bot_chat_id }}"
+                    chat_id: "{{ chat_bot_chat_id }}"
                     file_path: "{{ repeat.item }}"
-                    caption: "{{ zalo_bot_initial_caption if repeat.index == 1 else '' }}"
-                  response_variable: zalo_bot_photo_response
+                    caption: "{{ chat_bot_initial_caption if repeat.index == 1 else '' }}"
+                  response_variable: chat_bot_photo_response
 
-  # --- Zalo Custom Integration: gửi ảnh + caption ban đầu ---
+  # --- Bot cá nhân (tích hợp ngoài): gửi ảnh + caption ban đầu ---
   #
   # thread_id PHẢI lấy bằng `!input`, KHÔNG qua template.
   #
   # Đo thật (trace 30/07 04:39): khai thread_id 3295299208151385728, HA gửi đi
   # 3295299208151385600 — LỆCH 128. Vì kết quả template được HA tự diễn giải
-  # thành SỐ, mà ID Zalo dài 19 chữ số nên bị làm tròn qua float64. `| string`
+  # thành SỐ, mà ID người nhận/nhóm dài 19 chữ số nên bị làm tròn qua float64. `| string`
   # KHÔNG cứu được: HA parse lại sau khi filter chạy.
   #
   # Hệ quả nặng hơn cái lỗi báo ra: `send_images_to_group` ném
@@ -1839,14 +1848,14 @@ actions:
   # Vì `!input` không chọn được bằng template, phải tách hẳn hai nhánh
   # NHÓM / CÁ NHÂN — dài hơn nhưng là cách duy nhất giữ ID nguyên chuỗi.
   - choose:
-      - alias: "Zalo cá nhân — NHÓM"
+      - alias: "Bot cá nhân — NHÓM"
         conditions:
           - condition: template
             value_template: >
-              {{ enable_zalo_custom
-                 and zalo_custom_receiver_type == '1'
-                 and zalo_custom_thread_id | length > 0
-                 and zalo_custom_account | length > 0 }}
+              {{ enable_chat_custom
+                 and chat_custom_receiver_type == '1'
+                 and chat_custom_thread_id | length > 0
+                 and chat_custom_account | length > 0 }}
         sequence:
           # Chú thích đi TIN CHỮ RIÊNG: service gửi nhiều ảnh không có tham số
           # caption (const.py:116-120 — chỉ image_paths/thread_id/account_selection,
@@ -1854,21 +1863,21 @@ actions:
           # lời gọi).
           - if:
               - condition: template
-                value_template: "{{ zalo_custom_send_all_images and zalo_custom_initial_caption | length > 0 }}"
+                value_template: "{{ chat_custom_send_all_images and chat_custom_initial_caption | length > 0 }}"
             then:
               - alias: "Nhóm — tin chữ chú thích"
                 continue_on_error: true
                 action: zalo_bot.send_message
                 data:
-                  account_selection: !input zalo_custom_account
-                  thread_id: !input zalo_custom_thread_id
+                  account_selection: !input chat_custom_account
+                  thread_id: !input chat_custom_thread_id
                   type: "1"
-                  message: !input zalo_custom_initial_caption
-                  ttl: !input zalo_custom_ttl
+                  message: !input chat_custom_initial_caption
+                  ttl: !input chat_custom_ttl
 
           - if:
               - condition: template
-                value_template: "{{ zalo_custom_send_all_images }}"
+                value_template: "{{ chat_custom_send_all_images }}"
             then:
               # send_images_to_group là service DUY NHẤT tách chuỗi dấu phẩy.
               # `send_image` gọi os.path.isfile() trên CẢ chuỗi (chat_features.py:151)
@@ -1877,98 +1886,98 @@ actions:
                 continue_on_error: true
                 action: zalo_bot.send_images_to_group
                 data:
-                  account_selection: !input zalo_custom_account
-                  thread_id: !input zalo_custom_thread_id
+                  account_selection: !input chat_custom_account
+                  thread_id: !input chat_custom_thread_id
                   image_paths: "{{ all_snapshot_paths_comma }}"
-                response_variable: zalo_custom_image_response
+                response_variable: chat_custom_image_response
             else:
               - alias: "Nhóm — một ảnh kèm chú thích"
                 continue_on_error: true
                 action: zalo_bot.send_image
                 data:
-                  account_selection: !input zalo_custom_account
-                  thread_id: !input zalo_custom_thread_id
+                  account_selection: !input chat_custom_account
+                  thread_id: !input chat_custom_thread_id
                   type: "1"
                   image_path: "/media/snapshots/{{ file_path_dynamic }}_snapshot1.jpg"
-                  message: !input zalo_custom_initial_caption
-                  ttl: !input zalo_custom_ttl
-                response_variable: zalo_custom_image_response
+                  message: !input chat_custom_initial_caption
+                  ttl: !input chat_custom_ttl
+                response_variable: chat_custom_image_response
 
-      - alias: "Zalo cá nhân — CÁ NHÂN"
+      - alias: "Bot cá nhân — CÁ NHÂN"
         conditions:
           - condition: template
             value_template: >
-              {{ enable_zalo_custom
-                 and zalo_custom_receiver_type != '1'
-                 and zalo_custom_user_id | length > 0
-                 and zalo_custom_account | length > 0 }}
+              {{ enable_chat_custom
+                 and chat_custom_receiver_type != '1'
+                 and chat_custom_user_id | length > 0
+                 and chat_custom_account | length > 0 }}
         sequence:
           - if:
               - condition: template
-                value_template: "{{ zalo_custom_send_all_images and zalo_custom_initial_caption | length > 0 }}"
+                value_template: "{{ chat_custom_send_all_images and chat_custom_initial_caption | length > 0 }}"
             then:
               - alias: "Cá nhân — tin chữ chú thích"
                 continue_on_error: true
                 action: zalo_bot.send_message
                 data:
-                  account_selection: !input zalo_custom_account
-                  thread_id: !input zalo_custom_user_id
+                  account_selection: !input chat_custom_account
+                  thread_id: !input chat_custom_user_id
                   type: "0"
-                  message: !input zalo_custom_initial_caption
-                  ttl: !input zalo_custom_ttl
+                  message: !input chat_custom_initial_caption
+                  ttl: !input chat_custom_ttl
 
           - if:
               - condition: template
-                value_template: "{{ zalo_custom_send_all_images }}"
+                value_template: "{{ chat_custom_send_all_images }}"
             then:
               - alias: "Cá nhân — ALBUM nhiều ảnh (1 tin)"
                 continue_on_error: true
                 action: zalo_bot.send_images_to_user
                 data:
-                  account_selection: !input zalo_custom_account
-                  thread_id: !input zalo_custom_user_id
+                  account_selection: !input chat_custom_account
+                  thread_id: !input chat_custom_user_id
                   image_paths: "{{ all_snapshot_paths_comma }}"
-                response_variable: zalo_custom_image_response
+                response_variable: chat_custom_image_response
             else:
               - alias: "Cá nhân — một ảnh kèm chú thích"
                 continue_on_error: true
                 action: zalo_bot.send_image
                 data:
-                  account_selection: !input zalo_custom_account
-                  thread_id: !input zalo_custom_user_id
+                  account_selection: !input chat_custom_account
+                  thread_id: !input chat_custom_user_id
                   type: "0"
                   image_path: "/media/snapshots/{{ file_path_dynamic }}_snapshot1.jpg"
-                  message: !input zalo_custom_initial_caption
-                  ttl: !input zalo_custom_ttl
-                response_variable: zalo_custom_image_response
+                  message: !input chat_custom_initial_caption
+                  ttl: !input chat_custom_ttl
+                response_variable: chat_custom_image_response
 
   - alias: Gửi qua Ralo
     if:
       - condition: template
-        value_template: "{{ include_zalo_calling and zalo_calling_ds | count > 0 }}"
+        value_template: "{{ include_ralo and ralo_ds | count > 0 }}"
     then:
       - repeat:
-          for_each: "{{ zalo_calling_ds }}"
+          for_each: "{{ ralo_ds }}"
           sequence:
             - variables:
-                zc_to: "{{ repeat.item }}"
+                ralo_to: "{{ repeat.item }}"
             - if:
                 - condition: template
-                  value_template: "{{ (zalo_calling_initial_caption) | trim | length > 0 }}"
+                  value_template: "{{ (ralo_initial_caption) | trim | length > 0 }}"
               then:
                 - continue_on_error: true
                   action: ralo.send_message
                   data: >-
-                    {{ {'thread_id': zc_to.thread_id, 'type': zc_to.type,
-                        'message': (zalo_calling_initial_caption) | trim} | combine(zc_opt_msg) }}
+                    {{ {'thread_id': ralo_to.thread_id, 'type': ralo_to.type,
+                        'message': (ralo_initial_caption) | trim} | combine(ralo_opt_msg) }}
             - repeat:
-                for_each: "{{ (all_snapshot_paths_comma.split(',') if zalo_calling_send_all_images else ['/media/snapshots/' ~ file_path_dynamic ~ '_snapshot1.jpg']) }}"
+                for_each: "{{ (all_snapshot_paths_comma.split(',') if ralo_send_all_images else ['/media/snapshots/' ~ file_path_dynamic ~ '_snapshot1.jpg']) }}"
                 sequence:
                   - continue_on_error: true
                     action: ralo.send_image
                     data: >-
-                      {{ {'thread_id': zc_to.thread_id, 'type': zc_to.type,
-                          'file': repeat.item} | combine(zc_opt_media) }}
+                      {{ {'thread_id': ralo_to.thread_id, 'type': ralo_to.type,
+                          'file': repeat.item} | combine(ralo_opt_media) }}
 
   # --- Mobile App: Bước 1 — Gửi ảnh ngay lập tức (thông báo riêng, không tag) ---
   - if:
@@ -2396,22 +2405,22 @@ actions:
                                     {% endif %}
                                     {{ data }}
 
-                  # --- Zalo Bot (Pyscript): gửi kết quả phân tích AI ---
+                  # --- Chat Bot (Pyscript): gửi kết quả phân tích AI ---
                   - choose:
                       - conditions:
                           - condition: template
-                            value_template: "{{ enable_zalo_bot }}"
+                            value_template: "{{ enable_chat_bot }}"
                         sequence:
-                          - alias: "Gửi kết quả AI qua Zalo Bot"
+                          - alias: "Gửi kết quả AI qua Chat Bot"
                             continue_on_error: true
-                            action: pyscript.send_zalo_message
+                            action: pyscript.send_chat_bot_message
                             data:
-                              chat_id: "{{ zalo_bot_chat_id }}"
+                              chat_id: "{{ chat_bot_chat_id }}"
                               message: "{{ ai_messages }}"
-                            response_variable: zalo_bot_message_response
+                            response_variable: chat_bot_message_response
 
-                  # --- Zalo Custom Integration: gửi kết quả phân tích AI ---
-                  # thread_id bằng !input, KHÔNG qua template: ID Zalo 19 chữ số bị HA
+                  # --- Bot cá nhân (tích hợp ngoài): gửi kết quả phân tích AI ---
+                  # thread_id bằng !input, KHÔNG qua template: ID người nhận/nhóm 19 chữ số bị HA
                   # diễn giải thành số rồi làm tròn qua float64 (đo thật …385728 → …385600).
                   # `cv.string` ở đây tự chuyển nên KHÔNG có lỗi nào báo ra — tin đi êm vào
                   # một ID SAI. Đó là kiểu sai tệ nhất: im lặng và không ai kiểm được.
@@ -2420,58 +2429,58 @@ actions:
                         conditions:
                           - condition: template
                             value_template: >
-                              {{ enable_zalo_custom
-                                 and zalo_custom_receiver_type == '1'
-                                 and zalo_custom_thread_id | length > 0
-                                 and zalo_custom_account | length > 0 }}
+                              {{ enable_chat_custom
+                                 and chat_custom_receiver_type == '1'
+                                 and chat_custom_thread_id | length > 0
+                                 and chat_custom_account | length > 0 }}
                         sequence:
                           - continue_on_error: true
-                            alias: "Gửi kết quả AI qua Zalo Custom (nhóm)"
+                            alias: "Gửi kết quả AI qua Bot cá nhân (nhóm)"
                             action: zalo_bot.send_message
                             data:
-                              account_selection: !input zalo_custom_account
-                              thread_id: !input zalo_custom_thread_id
+                              account_selection: !input chat_custom_account
+                              thread_id: !input chat_custom_thread_id
                               type: "1"
                               message: "{{ ai_messages }}"
-                              ttl: !input zalo_custom_ttl
+                              ttl: !input chat_custom_ttl
 
                       - alias: "Kết quả AI → CÁ NHÂN"
                         conditions:
                           - condition: template
                             value_template: >
-                              {{ enable_zalo_custom
-                                 and zalo_custom_receiver_type != '1'
-                                 and zalo_custom_user_id | length > 0
-                                 and zalo_custom_account | length > 0 }}
+                              {{ enable_chat_custom
+                                 and chat_custom_receiver_type != '1'
+                                 and chat_custom_user_id | length > 0
+                                 and chat_custom_account | length > 0 }}
                         sequence:
                           - continue_on_error: true
-                            alias: "Gửi kết quả AI qua Zalo Custom (cá nhân)"
+                            alias: "Gửi kết quả AI qua Bot cá nhân (cá nhân)"
                             action: zalo_bot.send_message
                             data:
-                              account_selection: !input zalo_custom_account
-                              thread_id: !input zalo_custom_user_id
+                              account_selection: !input chat_custom_account
+                              thread_id: !input chat_custom_user_id
                               type: "0"
                               message: "{{ ai_messages }}"
-                              ttl: !input zalo_custom_ttl
+                              ttl: !input chat_custom_ttl
 
                   - alias: Gửi qua Ralo
                     if:
                       - condition: template
-                        value_template: "{{ include_zalo_calling and zalo_calling_ds | count > 0 }}"
+                        value_template: "{{ include_ralo and ralo_ds | count > 0 }}"
                     then:
                       - repeat:
-                          for_each: "{{ zalo_calling_ds }}"
+                          for_each: "{{ ralo_ds }}"
                           sequence:
                             - variables:
-                                zc_to: "{{ repeat.item }}"
+                                ralo_to: "{{ repeat.item }}"
                             - repeat:
                                 for_each: "{{ [ai_messages] }}"
                                 sequence:
                                     - continue_on_error: true
                                       action: ralo.send_message
                                       data: >-
-                                        {{ {'thread_id': zc_to.thread_id, 'type': zc_to.type,
-                                            'message': (repeat.item) | trim} | combine(zc_opt_msg) }}
+                                        {{ {'thread_id': ralo_to.thread_id, 'type': ralo_to.type,
+                                            'message': (repeat.item) | trim} | combine(ralo_opt_msg) }}
 
                   # --- TTS ra loa ---
                   - if:
@@ -2615,15 +2624,15 @@ actions:
               - choose:
                   - conditions:
                       - condition: template
-                        value_template: "{{ enable_zalo_bot }}"
+                        value_template: "{{ enable_chat_bot }}"
                     sequence:
                       - continue_on_error: true
-                        action: pyscript.send_zalo_message
+                        action: pyscript.send_chat_bot_message
                         data:
-                          chat_id: "{{ zalo_bot_chat_id }}"
+                          chat_id: "{{ chat_bot_chat_id }}"
                           message: "{{ error_message }}"
 
-              # thread_id bằng !input, KHÔNG qua template: ID Zalo 19 chữ số bị HA
+              # thread_id bằng !input, KHÔNG qua template: ID người nhận/nhóm 19 chữ số bị HA
               # diễn giải thành số rồi làm tròn qua float64 (đo thật …385728 → …385600).
               # `cv.string` ở đây tự chuyển nên KHÔNG có lỗi nào báo ra — tin đi êm vào
               # một ID SAI. Đó là kiểu sai tệ nhất: im lặng và không ai kiểm được.
@@ -2632,56 +2641,56 @@ actions:
                     conditions:
                       - condition: template
                         value_template: >
-                          {{ enable_zalo_custom
-                             and zalo_custom_receiver_type == '1'
-                             and zalo_custom_thread_id | length > 0
-                             and zalo_custom_account | length > 0 }}
+                          {{ enable_chat_custom
+                             and chat_custom_receiver_type == '1'
+                             and chat_custom_thread_id | length > 0
+                             and chat_custom_account | length > 0 }}
                     sequence:
                       - continue_on_error: true
                         action: zalo_bot.send_message
                         data:
-                          account_selection: !input zalo_custom_account
-                          thread_id: !input zalo_custom_thread_id
+                          account_selection: !input chat_custom_account
+                          thread_id: !input chat_custom_thread_id
                           type: "1"
                           message: "{{ error_message }}"
-                          ttl: !input zalo_custom_ttl
+                          ttl: !input chat_custom_ttl
 
                   - alias: "Kết quả AI → CÁ NHÂN"
                     conditions:
                       - condition: template
                         value_template: >
-                          {{ enable_zalo_custom
-                             and zalo_custom_receiver_type != '1'
-                             and zalo_custom_user_id | length > 0
-                             and zalo_custom_account | length > 0 }}
+                          {{ enable_chat_custom
+                             and chat_custom_receiver_type != '1'
+                             and chat_custom_user_id | length > 0
+                             and chat_custom_account | length > 0 }}
                     sequence:
                       - continue_on_error: true
                         action: zalo_bot.send_message
                         data:
-                          account_selection: !input zalo_custom_account
-                          thread_id: !input zalo_custom_user_id
+                          account_selection: !input chat_custom_account
+                          thread_id: !input chat_custom_user_id
                           type: "0"
                           message: "{{ error_message }}"
-                          ttl: !input zalo_custom_ttl
+                          ttl: !input chat_custom_ttl
 
               - alias: Gửi qua Ralo
                 if:
                   - condition: template
-                    value_template: "{{ include_zalo_calling and zalo_calling_ds | count > 0 }}"
+                    value_template: "{{ include_ralo and ralo_ds | count > 0 }}"
                 then:
                   - repeat:
-                      for_each: "{{ zalo_calling_ds }}"
+                      for_each: "{{ ralo_ds }}"
                       sequence:
                         - variables:
-                            zc_to: "{{ repeat.item }}"
+                            ralo_to: "{{ repeat.item }}"
                         - repeat:
                             for_each: "{{ [error_message] }}"
                             sequence:
                                 - continue_on_error: true
                                   action: ralo.send_message
                                   data: >-
-                                    {{ {'thread_id': zc_to.thread_id, 'type': zc_to.type,
-                                        'message': (repeat.item) | trim} | combine(zc_opt_msg) }}
+                                    {{ {'thread_id': ralo_to.thread_id, 'type': ralo_to.type,
+                                        'message': (repeat.item) | trim} | combine(ralo_opt_msg) }}
 
   # ============================================================
   # BƯỚC CUỐI: COOLDOWN

@@ -15,7 +15,7 @@ blueprint:
     *cảm biến + trạng thái nghĩa là «đang cần việc này»* (ví dụ cảm biến cuộc gọi = `incoming`), và các hành động (lời gọi dịch vụ) sẽ chạy.
 
     **Chọn việc theo cảm biến gần nhất:** mỗi lần bấm, các việc khớp kiểu nhấn VÀ có cảm biến đang ở trạng thái cần được so với nhau; việc có cảm biến **vừa đổi trạng thái gần đây nhất** thắng
-    (ví dụ vừa có cuộc gọi Telegram đến thì nhấn sẽ nghe cuộc Telegram, dù cuộc Zalo cũng đang đổ chuông từ trước). Có thể đổi sang «việc đứng trước» hoặc «chạy hết các việc khớp».
+    (ví dụ vừa có cuộc gọi Telegram đến thì nhấn sẽ nghe cuộc Telegram, dù cuộc Ralo cũng đang đổ chuông từ trước). Có thể đổi sang «việc đứng trước» hoặc «chạy hết các việc khớp».
     Việc KHÔNG chọn cảm biến là việc dự phòng: chỉ chạy khi không việc nào có cảm biến khớp.
 
     **Lưu ý về hành động:** ô hành động trong mỗi việc chạy các lời gọi dịch vụ (action) với dữ liệu đã nhập. Nếu cần giá trị lấy từ mẫu (`{{ }}`), dùng ô «Việc dự phòng»

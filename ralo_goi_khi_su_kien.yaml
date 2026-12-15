@@ -14,13 +14,13 @@ blueprint:
 
     **Phiên bản: v.2026.11.24**
   input:
-    tai_khoan_zalo:
-      name: ⓪ Tài khoản Zalo
+    tai_khoan_ralo:
+      name: ⓪ Tài khoản Ralo
       icon: mdi:account-switch
       input:
         tai_khoan:
-          name: Tài khoản Zalo điều khiển (tuỳ chọn)
-          description: Chỉ cần khi máy chủ có nhiều tài khoản Zalo (mỗi tài khoản là một mục «Ralo»). Để trống = mục đầu tiên. Với automation chạy theo sự kiện, chỉ phản ứng với sự kiện của tài khoản đã chọn.
+          name: Tài khoản Ralo điều khiển (tuỳ chọn)
+          description: Chỉ cần khi máy chủ có nhiều tài khoản Ralo (mỗi tài khoản là một mục «Ralo»). Để trống = mục đầu tiên. Với automation chạy theo sự kiện, chỉ phản ứng với sự kiện của tài khoản đã chọn.
           selector:
             config_entry:
               integration: ralo
@@ -97,7 +97,7 @@ blueprint:
       input:
         nguoi_nhan:
           name: Người nhận
-          description: Thực thể `notify.zalo_...` của Ralo. Thứ tự chọn là thứ tự gọi.
+          description: Thực thể `notify.ralo_...` của Ralo. Thứ tự chọn là thứ tự gọi.
           selector:
             entity:
               multiple: true
@@ -106,14 +106,14 @@ blueprint:
                   domain: notify
           default: []
         ma_nguoi:
-          name: Thêm người theo mã Zalo (threadID)
+          name: Thêm người theo mã người nhận (threadID)
           description: Mỗi dòng một mã, chỉ gồm chữ số. Người bất kỳ, không cần cấu hình tích hợp. Mã là duy nhất nên không nhầm khi trùng tên. Xem mã ở *Công cụ nhà phát triển → Hành động → ralo.list_contacts*. Dùng cùng ô chọn bên trên cũng được.
           selector:
             text:
               multiple: true
           default: []
         ma_nhom:
-          name: Thêm nhóm theo mã Zalo (threadID)
+          name: Thêm nhóm theo mã nhóm (threadID)
           description: Mỗi dòng một mã nhóm, chỉ gồm chữ số. Chỉ dùng khi gửi tin nhắn (nhóm không gọi điện được).
           selector:
             text:
@@ -313,12 +313,12 @@ variables:
   do_to_loa: !input do_to_loa
   giong_tts: !input giong_tts
   ngon_ngu_doc: !input ngon_ngu_doc
-  zc_audio: >-
+  ralo_audio: >-
     {% set o = {} %}
     {% if do_to_mic | int(0) > 0 %}{% set o = dict(o, mic_gain=do_to_mic | int) %}{% endif %}
     {% if do_to_loa | int(0) > 0 %}{% set o = dict(o, speaker_gain=do_to_loa | int) %}{% endif %}
     {{ o }}
-  zc_tts: >-
+  ralo_tts: >-
     {% set o = {} %}
     {% if giong_tts | string | trim != '' %}{% set o = dict(o, tts_engine=giong_tts | string | trim) %}{% endif %}
     {% if ngon_ngu_doc | string | trim != '' %}{% set o = dict(o, language=ngon_ngu_doc | string | trim) %}{% endif %}
@@ -441,7 +441,7 @@ actions:
                         {% if mic %}{% set d = dict(d, mic=mic) %}{% endif %}
                         {% if camera %}{% set d = dict(d, camera=camera) %}{% endif %}
                         {% if noi_gom | count > 0 %}{% set d = dict(d, connect=noi_gom) %}{% endif %}
-                        {% set d = d | combine(zc_audio) | combine(zc_tts) %}
+                        {% set d = d | combine(ralo_audio) | combine(ralo_tts) %}
                         {{ (d) | combine({'entry_id': tai_khoan}) }}
               default:
                   - action: ralo.alert_call
@@ -454,7 +454,7 @@ actions:
                       {% if camera %}{% set d = dict(d, camera=camera) %}{% endif %}
                       {% if sau_khi_doc != 'mac_dinh' %}{% set d = dict(d, after=sau_khi_doc) %}{% endif %}
                       {% if noi_gom | count > 0 %}{% set d = dict(d, connect=noi_gom) %}{% endif %}
-                      {% set d = d | combine(zc_audio) | combine(zc_tts) %}
+                      {% set d = d | combine(ralo_audio) | combine(ralo_tts) %}
                       {{ (d) | combine({'entry_id': tai_khoan}) }}
             - if:
                 - condition: template

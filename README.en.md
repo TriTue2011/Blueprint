@@ -24,10 +24,10 @@ A collection of **Home Assistant Blueprints** powered by AI (LLM) to automate yo
   - [👁️ LLM Vision Camera](#️-llm-vision-camera)
 - **Messaging**
   - [📩 Send to Telegram (Voice + Delete File)](#-send-to-telegram-voice--delete-file)
-  - [💬 Send to Zalo Official Bot (Voice)](#-send-to-zalo-official-bot-voice)
-  - [🧩 Send to Zalo Custom Bot (Voice + Delete File)](#-send-to-zalo-custom-bot-voice--delete-file)
-  - [🔗 Zalo Calling in the older blueprints](#-zalo-calling-in-the-older-blueprints)
-  - [🎤 Voice send to Zalo Calling (many people and groups)](#-voice-send-to-zalo-calling-many-people-and-groups)
+  - [💬 Send to Official Chat Bot (Voice)](#-send-to-official-chat-bot-voice)
+  - [🧩 Send to Chat Custom (Voice + Delete File)](#-send-to-chat-custom-voice--delete-file)
+  - [🔗 Ralo in the older blueprints](#-ralo-in-the-older-blueprints)
+  - [🎤 Voice send to Ralo (many people and groups)](#-voice-send-to-ralo-many-people-and-groups)
   - [📞 Ralo alert call when a sensor triggers](#-ralo-alert-call-when-a-sensor-triggers)
   - [📲 Ralo incoming-call rules](#-ralo-incoming-call-rules)
   - [💬 Ralo custom Messenger](#-ralo-custom-messenger)
@@ -69,7 +69,7 @@ A collection of **Home Assistant Blueprints** powered by AI (LLM) to automate yo
 
 | `.py` file | Blueprints that use it |
 |---|---|
-| `common_utilities.py` | `devices_schedules_restart_handler.yaml`, `telegram_bot_webhook.yaml`, `zalo_bot_webhook.yaml`, `memory_tool_local.yaml`, `devices_schedules.yaml` |
+| `common_utilities.py` | `devices_schedules_restart_handler.yaml`, `telegram_bot_webhook.yaml`, `chat_bot_webhook.yaml`, `memory_tool_local.yaml`, `devices_schedules.yaml` |
 | `date_conversion_tool.py` | `create_lunar_events.yaml`, `date_lookup_and_conversion_full_llm.yaml` |
 | `devices_scheduler.py` | `devices_schedules_controller_v2_full_llm.yaml` |
 | `flow_image.py` | `ai_creat_image_weather_3.yaml` |
@@ -77,7 +77,7 @@ A collection of **Home Assistant Blueprints** powered by AI (LLM) to automate yo
 | `telegram_bot_handle_tool.py` | `send_to_telegram_full_llm.yaml`, `telegram_bot_webhook.yaml` |
 | `weather_image.py` | `ai_creat_image_weather_2.yaml`, `ai_creat_image_weather_3.yaml` |
 | `youtube_data_tool.py` | `advanced_youtube_search_full_llm.yaml` |
-| `zalo_bot_handle_tool.py` | `ai_creat_image_weather_3.yaml`, `alarm_person_camera.yaml`, `alarm_person_camera_2.yaml`, `alarm_person_camera_3.yaml`, `alarm_person_camera_4.yaml`, `calendar_weather_notification.yaml`, `send_to_zalo_bot_full_llm.yaml`, `zalo_bot_webhook.yaml` |
+| `chat_bot_handle_tool.py` | `ai_creat_image_weather_3.yaml`, `alarm_person_camera.yaml`, `alarm_person_camera_2.yaml`, `alarm_person_camera_3.yaml`, `alarm_person_camera_4.yaml`, `calendar_weather_notification.yaml`, `send_to_chat_bot_full_llm.yaml`, `chat_bot_webhook.yaml` |
 
 ---
 
@@ -93,7 +93,7 @@ Generate images from a text prompt using AI. Just describe what you want and the
 
 > **Running chatgpt2api? Do not install this blueprint.** The
 > [chatgpt2api](https://github.com/TriTue2011/chatgpt2api) gateway already ships a
-> `generate_image` tool that works from every channel — Zalo, Telegram and the in-house
+> `generate_image` tool that works from every channel — Ralo, Chat Bot, Telegram and the in-house
 > assistant — plus `library_media` to browse results and `delete_media` to clean up. Tick
 > **🎨 Ảnh** under **Settings → Home Assistant → capability limits** and saying "draw me a cat"
 > to a speaker produces an image, with no script in Home Assistant at all.
@@ -129,7 +129,7 @@ Generate AI images with an attached reference image (glasses, clothing, accessor
 
 > **Running chatgpt2api? Do not install this blueprint.** The
 > [chatgpt2api](https://github.com/TriTue2011/chatgpt2api) gateway already ships a
-> `generate_image` tool that works from every channel — Zalo, Telegram and the in-house
+> `generate_image` tool that works from every channel — Ralo, Chat Bot, Telegram and the in-house
 > assistant — plus `library_media` to browse results and `delete_media` to clean up. Tick
 > **🎨 Ảnh** under **Settings → Home Assistant → capability limits** and saying "draw me a cat"
 > to a speaker produces an image, with no script in Home Assistant at all.
@@ -229,7 +229,7 @@ template:
 
 **Gemini version.** Uses the [Gemini-FastAPI](https://github.com/luuquangvu/Gemini-FastAPI) add-on together with the [hass_local_openai_llm](https://github.com/luuquangvu/hass_local_openai_llm) integration.
 
-**Needs Pyscript file(s):** `weather_image.py`, `flow_image.py`, `zalo_bot_handle_tool.py` (in the `scripts/` folder, copy to `/config/pyscript/`).
+**Needs Pyscript file(s):** `weather_image.py`, `flow_image.py`, `chat_bot_handle_tool.py` (in the `scripts/` folder, copy to `/config/pyscript/`).
 
 [![Import Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2Fai_creat_image_weather.yaml)
 
@@ -237,7 +237,7 @@ template:
 
 [![Import Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2Fai_creat_image_weather_2.yaml)
 
-**Merged version** — both of the above, plus sending the image over Zalo.
+**Merged version** — both of the above, plus sending the image over Ralo / Chat Bot.
 
 [![Import Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2Fai_creat_image_weather_3.yaml)
 
@@ -325,7 +325,7 @@ Send an image or file to a large language model for content analysis and get an 
 
 ## 🚨 Person Detection Camera Alarm
 
-Analyze camera events with AI Task when someone enters the monitored zone. Sends a notification with the snapshot and the AI analysis to your phone, Telegram, Zalo, and TTS speakers.
+Analyze camera events with AI Task when someone enters the monitored zone. Sends a notification with the snapshot and the AI analysis to your phone, Telegram, Ralo / Chat Bot, and TTS speakers.
 
 | Info | Details |
 |------|---------|
@@ -339,11 +339,11 @@ Analyze camera events with AI Task when someone enters the monitored zone. Sends
 - **Person Occupancy Sensor:** (optional) wait for person detection before analyzing
 - **Maximum Wait Time:** how long to wait for person detection (0 = no limit)
 
-**Notification channels:** mobile app, Telegram, Zalo Bot / Zalo Custom Bot, and TTS.
+**Notification channels:** mobile app, Telegram, Chat Bot (Pyscript) / Personal Chat Bot (external integration), and TTS.
 
 **Gemini**
 
-**Needs Pyscript file(s):** `zalo_bot_handle_tool.py` (in the `scripts/` folder, copy to `/config/pyscript/`).
+**Needs Pyscript file(s):** `chat_bot_handle_tool.py` (in the `scripts/` folder, copy to `/config/pyscript/`).
 
 [![Import Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2Falarm_person_camera.yaml)
 
@@ -409,9 +409,9 @@ The three rows involving "security concern" only work in **Security** analysis m
 
 ### A single image or video carries its analysis with it
 
-Telegram and personal Zalo both allow a caption on an image or video, so you receive exactly **one** message with both the picture and the words. Only multi-image sends have to split into two messages, because the album API has no place for a caption.
+Telegram and Personal Chat Bot (external integration) both allow a caption on an image or video, so you receive exactly **one** message with both the picture and the words. Only multi-image sends have to split into two messages, because the album API has no place for a caption.
 
-Each channel has a different ceiling and the blueprint accounts for it: Telegram groups up to 10 images per album, personal Zalo up to 50, Zalo Bot has no album so each image is its own message, and phone notifications get one notification per image.
+Each channel has a different ceiling and the blueprint accounts for it: Telegram groups up to 10 images per album, Personal Chat Bot (Chat Custom) up to 50, Official Chat Bot (Pyscript) has no album so each image is its own message, and phone notifications get one notification per image.
 
 ### Tapping the notification opens that exact image
 
@@ -449,7 +449,7 @@ Without it, neither AI Task nor phone notifications can read the images.
 
 If you want the video branch to feed the mp4 directly to the AI, you need a provider that reads video — currently Google Gemini. Models running at home through Ollama or llama.cpp accept still images only, so with those keep video on send-only, which is also the default.
 
-**Needs Pyscript file(s):** `zalo_bot_handle_tool.py` (in the `scripts/` folder, copy to `/config/pyscript/`).
+**Needs Pyscript file(s):** `chat_bot_handle_tool.py` (in the `scripts/` folder, copy to `/config/pyscript/`).
 
 [![Import Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2Falarm_person_camera_4.yaml)
 
@@ -503,7 +503,7 @@ The model holds VRAM for the whole window — around 4.4 GB on an 8 GB card for 
 
 ## 👁️ LLM Vision Camera
 
-Summarize door events with AI, including person detection. Sends notifications to your phone and Zalo, and analyzes the camera when the door opens.
+Summarize door events with AI, including person detection. Sends notifications to your phone and Ralo / Chat Bot, and analyzes the camera when the door opens.
 
 | Info | Details |
 |------|---------|
@@ -554,52 +554,52 @@ Send messages, images, or files to Telegram by voice. Can delete the file automa
 
 ---
 
-## 💬 Send to Zalo Official Bot (Voice)
+## 💬 Send to Official Chat Bot (Voice)
 
-Send messages to Zalo via the official bot using voice commands. Locations automatically include a Google Maps link.
+Send messages via the Official Chat Bot using voice commands. Locations automatically include a Google Maps link.
 
 | Info | Details |
 |------|---------|
 | **Type** | Script |
 | **HA minimum** | 2024.10.0 |
-| **Requires** | Zalo Bot integration (HACS) |
+| **Requires** | Official Chat Bot (Pyscript) |
 
 **Example voice commands:**
-- "Find great restaurants in Hanoi and send to Zalo"
-- "Send the address of the Temple of Literature to Zalo"
+- "Find great restaurants in Hanoi and send via Chat Bot"
+- "Send the address of the Temple of Literature via Chat Bot"
 
-**Needs Pyscript file(s):** `zalo_bot_handle_tool.py` (in the `scripts/` folder, copy to `/config/pyscript/`).
+**Needs Pyscript file(s):** `chat_bot_handle_tool.py` (in the `scripts/` folder, copy to `/config/pyscript/`).
 
-[![Import Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2Fsend_to_zalo_bot_full_llm.yaml)
+[![Import Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2Fsend_to_chat_bot_full_llm.yaml)
 
 *Please read the blueprint description carefully before getting started.*
 
 ---
 
-## 🧩 Send to Zalo Custom Bot (Voice + Delete File)
+## 🧩 Send to Chat Custom (Voice + Delete File)
 
-Send messages, images, and videos through a personal Zalo account. Supports webhooks, state syncing, and deleting the file after sending.
+Send messages, images, and videos through a Personal Chat Bot (external integration). Supports webhooks, state syncing, and deleting the file after sending.
 
 | Info | Details |
 |------|---------|
 | **Type** | Script |
 | **HA minimum** | 2024.10.0 |
-| **Requires** | Zalo Bot integration (HACS) + [delete-file-home-assistant](https://github.com/chomupashchuk/delete-file-home-assistant) |
+| **Requires** | Personal Chat Bot integration (HACS) + [delete-file-home-assistant](https://github.com/chomupashchuk/delete-file-home-assistant) |
 
-> **This is a fork-local branch.** On 2026-08-18 the upstream repository [luuquangvu/tutorials](https://github.com/luuquangvu/tutorials) dropped the Zalo Custom Bot path and folded everything into the official OA bot. The blueprint below is kept and maintained here instead, because it sends through a **personal Zalo account** — something the OA bot cannot do. Do not install it alongside [Send to Zalo Official Bot](#-send-to-zalo-official-bot-voice): two scripts both claiming to send to Zalo will make the assistant pick the wrong one.
+> **This is a fork-local branch.** On 2026-08-18 the upstream repository [luuquangvu/tutorials](https://github.com/luuquangvu/tutorials) dropped the Chat Custom path and folded everything into the Official Chat Bot. The blueprint below is kept and maintained here instead, because it sends through a **personal account** — something the Official Chat Bot cannot do. Do not install it alongside [Send to Official Chat Bot](#-send-to-official-chat-bot-voice): two scripts both claiming to send chat messages will make the assistant pick the wrong one.
 
-**Zalo configuration:**
-- **Account:** the Zalo account phone number
+**Chat Custom configuration:**
+- **Account:** the personal account phone number
 - **Thread ID:** the conversation ID
 - **Type of Receiver:** user (0) or group (1)
 - **TTL:** self-destruct time in ms, 0 = never
 - **Delete After Send:** remove the image file after sending
 
 **Example voice commands:**
-- "Send the yard camera photo to the family Zalo group"
-- "Send West Lake address to my wife on Zalo"
+- "Send the yard camera photo to the family group via Chat Custom"
+- "Send West Lake address to my wife via Chat Custom"
 
-[![Import Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2Fsend_to_zalo_custom_bot_full_llm.yaml)
+[![Import Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2Fsend_to_chat_custom_bot_full_llm.yaml)
 
 *Please read the blueprint description carefully before getting started.*
 
@@ -607,7 +607,7 @@ Send messages, images, and videos through a personal Zalo account. Supports webh
 
 ## 📞 Ralo alert call when a sensor triggers
 
-When a sensor triggers (person, smoke, water leak, open door, power loss...) **call the person you pick on Zalo**: the alert is read out, then the home speaker, mic and camera are connected. Calls people **one after another** until someone answers. **Everything is picked from lists**, no typing ids.
+When a sensor triggers (person, smoke, water leak, open door, power loss...) **call the person you pick on Ralo**: the alert is read out, then the home speaker, mic and camera are connected. Calls people **one after another** until someone answers. **Everything is picked from lists**, no typing ids.
 
 **Needs:** Ralo 2026.11.11.2 or newer; recipients picked in *Ralo → Configure*.
 
@@ -629,7 +629,7 @@ Decide what happens when **someone calls in**: **announce on a speaker**, **auto
 
 ## 💬 Ralo custom Messenger
 
-Send a Zalo message (or call) when a device changes, **widely customizable but only by picking from lists**: watched devices, mode (any change, on, off, above/below a threshold, daily report), ready-made sentences, text style (emoji, bold, color, size), recipients.
+Send a Ralo message (or call) when a device changes, **widely customizable but only by picking from lists**: watched devices, mode (any change, on, off, above/below a threshold, daily report), ready-made sentences, text style (emoji, bold, color, size), recipients.
 
 **Needs:** Ralo 2026.11.11.2 or newer; recipients picked in *Ralo → Configure*.
 
@@ -639,7 +639,7 @@ Send a Zalo message (or call) when a device changes, **widely customizable but o
 
 ## 💬 Ralo two-way chat with the assistant
 
-Whoever messages your Zalo account (the people or groups you pick) gets a reply from the **Home Assistant conversation assistant**, which keeps the thread per person/group. Pick people/groups from the address book or paste a **Zalo ID** for strangers; in groups it only answers when the message contains the **trigger word**. **No Pyscript, no bot token, no separate webhook**: the integration receives the messages from the app.
+Whoever sends a Ralo message to your account (the people or groups you pick) gets a reply from the **Home Assistant conversation assistant**, which keeps the thread per person/group. Pick people/groups from the address book or paste a **Thread ID / recipient ID** for strangers; in groups it only answers when the message contains the **trigger word**. **No Pyscript, no bot token, no separate webhook**: the integration receives the messages from the app.
 
 **Needs:** Ralo connected to the app and a conversation assistant with an AI model selected. Do not enable it together with Ralo's `reply_ai` rule for the same person/group (each message would be answered twice).
 
@@ -649,7 +649,7 @@ Whoever messages your Zalo account (the people or groups you pick) gets a reply 
 
 ## ⏰ Ralo scheduled reminder call or message
 
-At the chosen time, **call someone on Zalo and read a reminder** (or message them): medicine, bedtime, wake-up, meals, water, exercise, meetings, watering plants. Great for older relatives who rarely read messages.
+At the chosen time, **call someone on Ralo and read a reminder** (or message them): medicine, bedtime, wake-up, meals, water, exercise, meetings, watering plants. Great for older relatives who rarely read messages.
 
 **Needs:** Ralo 2026.11.11.2 or newer; recipients picked in *Ralo → Configure*.
 
@@ -679,21 +679,21 @@ The caller asks to switch from voice to video: **ask on your phone** (Accept / D
 
 ---
 
-## 🎤 Voice send to Zalo Calling (many people and groups)
+## 🎤 Voice send to Ralo (many people and groups)
 
-A script for the **Voice Assistant** (Assist): send a message, a location or an image to **several people and groups at once** through **Zalo Calling**. Recipients are **picked from a list** (`notify.ralo_...` entities), no typing Zalo ids. Same shape as «Send to Zalo Custom Bot», without the account phone number and group id.
+A script for the **Voice Assistant** (Assist): send a message, a location or an image to **several people and groups at once** through **Ralo**. Recipients are **picked from a list** (`notify.ralo_...` entities), no typing Thread ID / recipient ID. Same shape as «Send to Chat Custom», without the account phone number and group id.
 
-**Needs:** Zalo Calling 2026.11.11.3 or newer; recipients picked in *Ralo → Configure*.
+**Needs:** Ralo 2026.11.11.3 or newer; recipients picked in *Ralo → Configure*.
 
 [![Import Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2Fsend_to_ralo_full_llm.yaml)
 
 ---
 
-## 🔗 Zalo Calling in the older blueprints
+## 🔗 Ralo in the older blueprints
 
-These blueprints **now have a «Zalo Calling» group** (next to Zalo Bot / Zalo Custom): turn it on, pick recipients from a list (people and groups mixed), and the blueprint sends **in parallel** through Zalo Calling. Needs Zalo Calling `2026.11.11.3` or newer.
+These blueprints **now have a «Ralo» group** (next to Chat Bot / Chat Custom): turn it on, pick recipients from a list (people and groups mixed), and the blueprint sends **in parallel** through Ralo. Needs Ralo `2026.11.11.3` or newer.
 
-| Blueprint | Sent through Zalo Calling |
+| Blueprint | Sent through Ralo |
 |---|---|
 | Person Camera Alarm (1, 2, 3) | Snapshot with caption, AI result, error message |
 | Camera AI Alarm 4 | Early/late images, early/late video, AI result, extra text, error message |
@@ -718,7 +718,7 @@ Install the **Pyscript** integration (HACS), enable `allow_all_imports` and `has
 - [Import](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2Fdevices_schedules_restart_handler.yaml) — `devices_schedules_restart_handler.yaml`: Restore device timers after Home Assistant restarts (legacy); needs `common_utilities.py`
 - [Import](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2Flink_multiple_devices.yaml) — `link_multiple_devices.yaml`: Link the on/off state of several devices; no `.py` file needed
 - [Import](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2Ftelegram_bot_webhook.yaml) — `telegram_bot_webhook.yaml`: Two-way Telegram bot for Home Assistant (webhook); needs `telegram_bot_handle_tool.py`, `common_utilities.py`
-- [Import](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2Fzalo_bot_webhook.yaml) — `zalo_bot_webhook.yaml`: Two-way Zalo bot for Home Assistant (webhook); needs `zalo_bot_handle_tool.py`, `common_utilities.py`
+- [Import](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2Fchat_bot_webhook.yaml) — `chat_bot_webhook.yaml`: Two-way Chat Bot for Home Assistant (webhook); needs `chat_bot_handle_tool.py`, `common_utilities.py`
 - [Import](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2Fcheck_the_device_turns_on_manually.yaml) — `check_the_device_turns_on_manually.yaml`: Detect a device turned on manually; no `.py` file needed
 - [Import](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2Fstate_activated_device_with_timer.yaml) — `state_activated_device_with_timer.yaml`: Turn a device off after a delay once it is on; no `.py` file needed
 - [Import](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2Fmemory_tool_local.yaml) — `memory_tool_local.yaml`: Local memory for Assist (scheduled cleanup); needs `memory.py`, `common_utilities.py`
@@ -773,9 +773,9 @@ Daily reminders for lunar calendar events combined with weather information. The
 - **Notification times:** a list, e.g. `["08:00:00", "20:00:00"]`
 - **Event type:** all / death anniversaries only / 1st and 15th / custom sensors
 
-**Notification channels:** mobile app, Telegram, Zalo Bot / Zalo Custom Bot, and TTS.
+**Notification channels:** mobile app, Telegram, Chat Bot (Pyscript) / Personal Chat Bot (external integration), and TTS.
 
-**Needs Pyscript file(s):** `zalo_bot_handle_tool.py` (in the `scripts/` folder, copy to `/config/pyscript/`).
+**Needs Pyscript file(s):** `chat_bot_handle_tool.py` (in the `scripts/` folder, copy to `/config/pyscript/`).
 
 [![Import Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2Fcalendar_weather_notification.yaml)
 
@@ -871,7 +871,7 @@ When an entity changes state as configured, **start a timer**, **store the expir
 
 ## 🔄 Auto-Update Blueprints
 
-Check for and apply blueprint updates automatically, with a Zalo notification when a new version lands.
+Check for and apply blueprint updates automatically, with a Ralo / Chat Bot notification when a new version lands.
 
 | Info | Details |
 |------|---------|
@@ -893,7 +893,7 @@ Check for and apply blueprint updates automatically, with a Zalo notification wh
 - **Schedule:** enable or disable the periodic check
 - **Check hour:** 0–23 (default: 3 AM)
 - **Reload after update:** reload automations and scripts automatically
-- **Notifications:** Zalo notification when an update is available
+- **Notifications:** Ralo / Chat Bot notification when an update is available
 
 [![Import Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FTriTue2011%2FBlueprint%2Fmain%2FBlueprints_update_manager.yaml)
 
@@ -985,7 +985,7 @@ You should get a JSON list containing `entity_id` and `aliases`. If you get `Non
 1. Install the **Pyscript** integration through HACS.
 2. In `configuration.yaml`: `pyscript:` with `allow_all_imports: true` and `hass_is_global: true`.
 3. Copy the needed `.py` files and `requirements.txt` from `scripts/` into `/config/pyscript/` (or use the “Auto-Update Pyscript” blueprint above).
-4. Put bot tokens in `secrets.yaml` (for example `zalo_bot_token`, `telegram_bot_token`) as described in each blueprint.
+4. Put bot tokens in `secrets.yaml` (for example `chat_bot_token`, `telegram_bot_token`) as described in each blueprint.
 
 ---
 
@@ -1026,8 +1026,8 @@ Both run automatically via [`.github/workflows/soat-blueprint.yaml`](/.github/wo
 | 10 | Keep AI Model Awake | Automation | 2026.3.0 | Periodic calls to a locally hosted model |
 | 11 | LLM Vision Camera | Automation | 2024.10.0 | Real-time camera analysis |
 | 12 | Send to Telegram | Script | 2024.10.0 | Send text and images over Telegram |
-| 13 | Send to Zalo Bot | Script | 2024.10.0 | Send over the official Zalo bot |
-| 14 | Send to Zalo Custom | Script | 2024.10.0 | Send over a personal Zalo account |
+| 13 | Send to Chat Bot | Script | 2024.10.0 | Send over the Official Chat Bot |
+| 14 | Send to Chat Custom | Script | 2024.10.0 | Send over a Personal Chat Bot (external integration) |
 | 15 | Lunar Calendar & Weather | Automation | 2024.10.0 | Lunar event and weather reminders |
 | 16 | Daily Quote | Automation | 2025.7.0 | Automatic AI quote |
 | 17 | Check Device Source | Automation | 2024.10.0 | Tell manual from app from automation |
@@ -1038,11 +1038,11 @@ Both run automatically via [`.github/workflows/soat-blueprint.yaml`](/.github/wo
 | 22 | Ralo Messenger | Automation | 2026.3.0 | Customizable message or call by device |
 | 23 | Ralo Reminder | Automation | 2026.3.0 | Scheduled reminder call or message |
 | 24 | Cooldown Recovery | Automation | 2024.10.0 | Timer that recovers after a restart |
-| 25 | Voice send to Zalo Calling | Script | 2026.3.0 | Send text/location/image to many people and groups |
+| 25 | Voice send to Ralo | Script | 2026.3.0 | Send text/location/image to many people and groups |
 | 26 | Restore device timers after Home Assistant restarts | Automation | — | common_utilities.py |
 | 27 | Link the on/off state of several devices | Automation | 2024.12.0 | — |
 | 28 | Two-way Telegram bot for Home Assistant | Automation | 2025.8.0 | telegram_bot_handle_tool.py, common_utilities.py |
-| 29 | Two-way Zalo bot for Home Assistant | Automation | 2025.8.0 | zalo_bot_handle_tool.py, common_utilities.py |
+| 29 | Two-way Chat Bot for Home Assistant | Automation | 2025.8.0 | chat_bot_handle_tool.py, common_utilities.py |
 | 30 | Detect a device turned on manually | Automation | 2024.12.0 | — |
 | 31 | Turn a device off after a delay once it is on | Automation | 2024.12.0 | — |
 | 32 | Local memory for Assist | Automation | 2024.12.0 | memory.py, common_utilities.py |
@@ -1066,7 +1066,7 @@ Both run automatically via [`.github/workflows/soat-blueprint.yaml`](/.github/wo
 | 50 | Memory tool for Assist | Script | 2024.12.0 | memory.py |
 | 51 | Ralo custom outgoing call | Automation | 2026.3.0 | Ralo custom outgoing call |
 | 52 | Ralo caller asks to switch to video | Automation | 2026.3.0 | Ralo caller asks to switch to video |
-| 53 | Ralo two-way chat with the assistant | Automation | 2026.3.0 | The assistant answers Zalo messages |
+| 53 | Ralo two-way chat with the assistant | Automation | 2026.3.0 | The assistant answers Ralo messages |
 | 54 | Any button, add as many jobs as you like | Automation | 2026.3.0 | One automation for every button; the job whose sensor changed most recently wins |
 | 55 | Telegram Call incoming-call rules | Automation | 2026.3.0 | apply_call_rule: person/tag/contacts/strangers, announce, auto-answer, voice message |
 

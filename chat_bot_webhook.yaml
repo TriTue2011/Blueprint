@@ -1,37 +1,37 @@
 blueprint:
-  name: Zalo Bot Webhook
+  name: Chat Bot Webhook
   author: luuquangvu
-  source_url: https://github.com/TriTue2011/Blueprint/blob/main/zalo_bot_webhook.yaml
+  source_url: https://github.com/TriTue2011/Blueprint/blob/main/chat_bot_webhook.yaml
   description: |-
-    # A Zalo bot enabling seamless two-way communication with Home Assistant.
+    # A Chat Bot enabling seamless two-way communication with Home Assistant.
 
     ## Blueprint Setup
 
     ### Required
 
-    - Create a Zalo bot if it does not already exist using OA Zalo Bot Manager.
+    - Create a Chat Bot if it does not already exist using the official Bot Manager.
     - The Pyscript integration needs to be installed through HACS and properly configured.
-    - The `scripts/zalo_bot_handle_tool.py` and `scripts/common_utilities.py` scripts need to be copied into the `config/pyscript` folder.
+    - The `scripts/chat_bot_handle_tool.py` and `scripts/common_utilities.py` scripts need to be copied into the `config/pyscript` folder.
     - The `scripts/requirements.txt` file needs to be copied into the `config/pyscript` folder.
     - The mentioned file(s) is/are included in the repository.
     - You need to enable two Pyscript options through the UI or via YAML to allow importing all Python packages and to make hass available as a global variable.
-    - A Zalo bot token needs to be configured in `config/configuration.yaml` and `config/secrets.yaml`.
+    - A Chat Bot token needs to be configured in `config/configuration.yaml` and `config/secrets.yaml`.
 
     ```
     # File configuration.yaml
     pyscript:
       allow_all_imports: true
       hass_is_global: true
-      zalo_bot_token: !secret zalo_bot_token
+      chat_bot_token: !secret chat_bot_token
     ```
 
     ```
     # File secrets.yaml
-    zalo_bot_token: XXXXXX      # Retrieve the token from the OA Zalo Bot Manager.
+    chat_bot_token: XXXXXX      # Retrieve the token from the official Bot Manager.
     ```
 
-    - Use the `pyscript.get_zalo_updates` action to retrieve chat IDs then use the `pyscript.set_zalo_webhook` action to generate a Webhook ID.
-    - The Zalo API requires `secret_token`; `pyscript.set_zalo_webhook` generates a random token internally for each call.
+    - Use the `pyscript.get_chat_bot_updates` action to retrieve chat IDs then use the `pyscript.set_chat_bot_webhook` action to generate a Webhook ID.
+    - The Bot API requires `secret_token`; `pyscript.set_chat_bot_webhook` generates a random token internally for each call.
 
     ### Note
 
@@ -39,16 +39,16 @@ blueprint:
 
     ### Optional
 
-    - Use the `pyscript.get_zalo_bot_info` action to retrieve Zalo bot basic information.
-    - Use the `pyscript.get_zalo_updates` action to retrieve chat IDs and user IDs.
-    - Use the `pyscript.set_zalo_webhook` action to configure a Zalo Webhook ID.
-    - Use the `pyscript.test_zalo_webhook` action to test whether the configured Zalo Webhook responds successfully.
-    - Use the `pyscript.get_zalo_webhook` action to check the current Zalo Webhook ID.
-    - Use the `pyscript.delete_zalo_webhook` action to delete the Zalo Webhook ID when you are no longer using it.
-    - Use the `pyscript.send_zalo_message` action to send a message directly to Zalo in your automation without any dependencies.
-    - Use the `pyscript.send_zalo_photo` action to send a photo directly to Zalo in your automation without any dependencies.
-    - Use the `pyscript.send_zalo_sticker` action to send a sticker directly to Zalo in your automation without any dependencies.
-    - Use the `pyscript.send_zalo_voice` action to send an AAC voice message directly to a Zalo user without any dependencies.
+    - Use the `pyscript.get_chat_bot_info` action to retrieve Chat Bot basic information.
+    - Use the `pyscript.get_chat_bot_updates` action to retrieve chat IDs and user IDs.
+    - Use the `pyscript.set_chat_bot_webhook` action to configure a Chat Bot Webhook ID.
+    - Use the `pyscript.test_chat_bot_webhook` action to test whether the configured Chat Bot Webhook responds successfully.
+    - Use the `pyscript.get_chat_bot_webhook` action to check the current Chat Bot Webhook ID.
+    - Use the `pyscript.delete_chat_bot_webhook` action to delete the Chat Bot Webhook ID when you are no longer using it.
+    - Use the `pyscript.send_chat_bot_message` action to send a message directly to the Chat Bot in your automation without any dependencies.
+    - Use the `pyscript.send_chat_bot_photo` action to send a photo directly to the Chat Bot in your automation without any dependencies.
+    - Use the `pyscript.send_chat_bot_sticker` action to send a sticker directly to the Chat Bot in your automation without any dependencies.
+    - Use the `pyscript.send_chat_bot_voice` action to send an AAC voice message directly to a chat user without any dependencies.
   domain: automation
   homeassistant:
     min_version: 2025.8.0
@@ -56,27 +56,27 @@ blueprint:
     webhook_settings:
       name: Settings for Webhook
       icon: mdi:webhook
-      description: These settings allow you to set up the Webhook ID for receiving Zalo messages.
+      description: These settings allow you to set up the Webhook ID for receiving Chat Bot messages.
       input:
         webhook_id:
           name: Webhook ID
-          description: Enter the preferred Webhook ID. Use the `pyscript.set_zalo_webhook` action to generate one automatically.
+          description: Enter the preferred Webhook ID. Use the `pyscript.set_chat_bot_webhook` action to generate one automatically.
           selector:
             text:
-    zalo_settings:
-      name: Settings for Zalo
-      icon: mdi:alpha-z-circle-outline
-      description: These settings allow you to set up the Zalo Chat IDs and optionally restrict specific user IDs within group chat IDs.
+    chat_bot_settings:
+      name: Settings for Chat Bot
+      icon: mdi:chat-outline
+      description: These settings allow you to set up the Chat IDs and optionally restrict specific user IDs within group chat IDs.
       input:
         chat_ids:
           name: Chat IDs
-          description: Specified chat IDs enable communication with the Zalo bot. Use the `pyscript.get_zalo_updates` action to retrieve chat IDs.
+          description: Specified chat IDs enable communication with the Chat Bot. Use the `pyscript.get_chat_bot_updates` action to retrieve chat IDs.
           selector:
             text:
               multiple: true
         user_ids:
           name: User IDs
-          description: You can optionally restrict specific user IDs within group chat IDs to enable communication with the Zalo bot. If left empty, by default, all users in the selected group chat IDs are allowed.
+          description: You can optionally restrict specific user IDs within group chat IDs to enable communication with the Chat Bot. If left empty, by default, all users in the selected group chat IDs are allowed.
           selector:
             text:
               multiple: true
@@ -107,7 +107,7 @@ variables:
   chat_ids: !input chat_ids
   user_ids: !input user_ids
   language: !input language
-description: Zalo bot for two-way communication with Home Assistant
+description: Chat Bot for two-way communication with Home Assistant
 triggers:
   - trigger: webhook
     allowed_methods:
@@ -154,13 +154,13 @@ actions:
                   Respond in language: {{ language | trim }}
                 prompt: |-
                   {{ trigger.json.message.text | trim }}
-                zalo_chat_id: "{{ trigger.json.message.chat.id }}"
+                bot_chat_id: "{{ trigger.json.message.chat.id }}"
         alias: Process text
       - conditions:
           - condition: template
             value_template: "{{ trigger.json.event_name == 'message.image.received' }}"
         sequence:
-          - action: pyscript.get_zalo_file
+          - action: pyscript.get_chat_bot_file
             data:
               url: "{{ trigger.json.message.photo_url if trigger.json.message.photo_url is defined else trigger.json.message.photo }}"
             response_variable: file
@@ -172,7 +172,7 @@ actions:
                   {{ (trigger.json.message.caption if trigger.json.message.caption is defined else trigger.json.message.text) | default('') | trim }}
                 file_path: "{{ file.file_path if file.file_path is defined }}"
                 mime_type: "{{ file.mime_type if file.mime_type is defined }}"
-                zalo_chat_id: "{{ trigger.json.message.chat.id }}"
+                bot_chat_id: "{{ trigger.json.message.chat.id }}"
               supported: "{{ file.supported if file.supported is defined }}"
         alias: Process photo
   - choose:
@@ -180,28 +180,28 @@ actions:
           - condition: template
             value_template: "{{ file is defined and file.error is defined }}"
         sequence:
-          - action: pyscript.send_zalo_message
+          - action: pyscript.send_chat_bot_message
             data:
               chat_id: "{{ trigger.json.message.chat.id }}"
               message: "{{ file.error }}"
-            response_variable: zalo_response
+            response_variable: chat_bot_response
       - conditions:
           - condition: template
             value_template: "{{ supported is defined and not supported | bool(true) }}"
         sequence:
-          - action: pyscript.send_zalo_message
+          - action: pyscript.send_chat_bot_message
             data:
               chat_id: "{{ trigger.json.message.chat.id }}"
               message: This file type is not supported for analysis at the moment. The file has been stored without further processing.
-            response_variable: zalo_response
+            response_variable: chat_bot_response
       - conditions:
           - condition: template
             value_template: "{{ agent_input is defined }}"
         sequence:
-          - action: pyscript.send_zalo_chat_action
+          - action: pyscript.send_chat_bot_chat_action
             data:
               chat_id: "{{ trigger.json.message.chat.id }}"
-            response_variable: zalo_chat_action
+            response_variable: chat_bot_action
           - if:
               - condition: template
                 value_template: "{{ not conversation_id }}"
@@ -238,14 +238,14 @@ actions:
                   value: "{{ result.conversation_id }}"
                   key: "{{ chat_id }}"
                 response_variable: set_chat
-          - action: pyscript.send_zalo_message
+          - action: pyscript.send_chat_bot_message
             data:
               chat_id: "{{ trigger.json.message.chat.id }}"
               message: "{{ response | trim }}"
-            response_variable: zalo_response
+            response_variable: chat_bot_response
     default:
-      - action: pyscript.send_zalo_message
+      - action: pyscript.send_chat_bot_message
         data:
           chat_id: "{{ trigger.json.message.chat.id }}"
           message: This type of message is not supported by the current handler.
-        response_variable: zalo_response
+        response_variable: chat_bot_response

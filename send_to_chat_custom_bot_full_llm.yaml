@@ -1,15 +1,15 @@
 blueprint:
-  name: Voice - Send to Zalo
+  name: Voice - Send to Personal Chat Bot
   author: TriTue2011 nguồn luuquangvu
-  source_url: https://github.com/TriTue2011/Blueprint/blob/main/send_to_zalo_custom_bot_full_llm.yaml
+  source_url: https://github.com/TriTue2011/Blueprint/blob/main/send_to_chat_custom_bot_full_llm.yaml
   description: |-
-    # Công cụ gửi nội dung qua Zalo cho Voice Assistant
+    # Công cụ gửi nội dung qua Bot cá nhân cho Voice Assistant
 
     ## Hướng dẫn cài đặt
 
     ### Bắt buộc
 
-    - Phải cài đặt Zalo Bot integration qua HACS và cấu hình đúng.
+    - Phải cài đặt tích hợp Bot cá nhân (HACS) và cấu hình đúng.
     - Cài đặt integration `delete-file-home-assistant` qua HACS nếu dùng tính năng xóa ảnh sau khi gửi.
 
     ### Tùy chọn
@@ -18,7 +18,7 @@ blueprint:
 
     ### Lưu ý
 
-    - Cung cấp mô tả ngắn gọn và chính xác cho script để LLM hiểu đây là script gửi nội dung qua Zalo.
+    - Cung cấp mô tả ngắn gọn và chính xác cho script để LLM hiểu đây là script gửi nội dung qua Bot cá nhân.
     - Nhớ expose script cho Assist sau khi lưu.
     - Không thay đổi tên script mặc định.
     - Sau khi tạo script, nhấn dấu 3 chấm góc trên phải, chọn "Edit in YAML", xóa dòng description để khôi phục mặc định.
@@ -26,10 +26,10 @@ blueprint:
   homeassistant:
     min_version: 2024.10.0
   input:
-    zalo_settings:
-      name: Settings for Zalo
-      icon: mdi:alpha-z-circle-outline
-      description: You can use these settings to configure Zalo for sending the message.
+    chat_custom_settings:
+      name: Settings for Personal Chat Bot
+      icon: mdi:chat-outline
+      description: You can use these settings to configure Personal Chat Bot for sending the message.
       input:
         account:
           name: Account
@@ -63,7 +63,7 @@ blueprint:
           default: 0
         delete_after_send:
           name: Delete Image After Sending
-          description: Automatically delete the image file after it has been sent to Zalo.
+          description: Automatically delete the image file after it has been sent to the Personal Chat Bot.
           selector:
             boolean: {}
           default: true
@@ -116,7 +116,7 @@ blueprint:
 mode: queued
 max: 30
 max_exceeded: silent
-description: Sends messages, locations, or images to Zalo through a personal Zalo account (Zalo Bot integration)
+description: Sends messages, locations, or images to a chat through a Personal Chat Bot (compatible external integration)
 variables:
   version: 20260207
 fields:
@@ -186,11 +186,11 @@ sequence:
         variables:
           response:
             error: >-
-              Unable to send the message to Zalo because one or more inputs are
+              Unable to send the message to Personal Chat Bot because one or more inputs are
               missing or invalid (summary, content_type, account, thread_id,
               receiver, location, or image_path).
       - alias: Stop the script
-        stop: Unable to send the message to Zalo due to invalid inputs.
+        stop: Unable to send the message to Personal Chat Bot due to invalid inputs.
         response_variable: response
 
   - choose:
@@ -260,7 +260,7 @@ sequence:
     variables:
       response:
         success: >-
-          Sent the {{ content_type }} "{{ summary }}" to Zalo (thread
+          Sent the {{ content_type }} "{{ summary }}" to Personal Chat Bot (thread
           {{ default_thread_id | default('unspecified') }}) successfully.
 
   - stop: Finish and return response data

@@ -535,32 +535,32 @@ blueprint:
           selector:
             icon: {}
 
-    # Zalo
-    zalo_settings:
-      name: Zalo Notification
+    # Personal Chat Bot
+    chat_custom_settings:
+      name: Personal Chat Bot Notification
       icon: mdi:message-image-outline
       collapsed: true
       input:
-        include_zalo_notify:
-          name: Bat thong bao Zalo
+        include_chat_custom_notify:
+          name: Bat thong bao Bot ca nhan
           default: false
           selector:
             boolean: {}
 
-        zalo_group_id:
-          name: Zalo Group ID / User ID
+        chat_custom_group_id:
+          name: Group ID / User ID
           default: ""
           selector:
             text: {}
 
-        zalo_phone:
-          name: Zalo Account (so dien thoai)
+        chat_custom_phone:
+          name: Account (so dien thoai)
           default: "+84000000000"
           selector:
             text: {}
 
-        zalo_types:
-          name: Loai Zalo
+        chat_custom_types:
+          name: Loai nguoi nhan
           default: "0"
           selector:
             select:
@@ -570,7 +570,7 @@ blueprint:
                 - label: "Nhom (Group)"
                   value: "1"
 
-        zalo_ttl:
+        chat_custom_ttl:
           name: TTL (ms, 0 = khong het han)
           default: 0
           selector:
@@ -597,7 +597,7 @@ trigger:
 condition: []
 
 # Mirror tat ca !input -> variables
-# Bat buoc voi nested input sections (zalo_settings, notification_section)
+# Bat buoc voi nested input sections (chat_custom_settings, notification_section)
 variables:
   update_mode:          !input update_mode
   reload_after_update:  !input reload_after_update
@@ -608,11 +608,11 @@ variables:
   notification_color:   !input notification_color
   notification_icon:    !input notification_icon
 
-  include_zalo_notify:  !input include_zalo_notify
-  zalo_group_id:        !input zalo_group_id
-  zalo_phone:           !input zalo_phone
-  zalo_types:           !input zalo_types
-  zalo_ttl:             !input zalo_ttl
+  include_chat_custom_notify:  !input include_chat_custom_notify
+  chat_custom_group_id:        !input chat_custom_group_id
+  chat_custom_phone:           !input chat_custom_phone
+  chat_custom_types:           !input chat_custom_types
+  chat_custom_ttl:             !input chat_custom_ttl
 
   # Chuyen device_id -> ten service notify
   # Vi du: "My Phone" -> "mobile_app_my_phone"
@@ -755,17 +755,17 @@ action:
                   color:   "{{ notification_color }}"
                   notification_icon: "{{ notification_icon }}"
 
-  # Zalo notify
+  # Personal Chat Bot notify
   - if:
       - condition: template
-        value_template: "{{ include_zalo_notify }}"
+        value_template: "{{ include_chat_custom_notify }}"
     then:
       - action: zalo_bot.send_message
         data:
-          type:              !input zalo_types
-          ttl:               !input zalo_ttl
-          thread_id:         !input zalo_group_id
-          account_selection: !input zalo_phone
+          type:              !input chat_custom_types
+          ttl:               !input chat_custom_ttl
+          thread_id:         !input chat_custom_group_id
+          account_selection: !input chat_custom_phone
           message: >
             📋 PYSCRIPT UPDATE REPORT
 

@@ -1,5 +1,5 @@
 blueprint:
-  name: Ralo - Nhắn tin hai chiều với trợ lý Home Assistant (AI trả lời tin Zalo)
+  name: Ralo - Nhắn tin hai chiều với trợ lý Home Assistant (AI trả lời tin Ralo)
   author: TriTue2011
   source_url: https://github.com/TriTue2011/Blueprint/blob/main/ralo_webhook.yaml
   homeassistant:
@@ -7,13 +7,13 @@ blueprint:
   domain: automation
   description: "**Phiên bản: v.2026.11.29.1**"
   input:
-    tai_khoan_zalo:
-      name: ⓪ Tài khoản Zalo
+    tai_khoan_ralo:
+      name: ⓪ Tài khoản Ralo
       icon: mdi:account-switch
       input:
         tai_khoan:
-          name: Tài khoản Zalo điều khiển (tuỳ chọn)
-          description: Chỉ cần khi máy chủ có nhiều tài khoản Zalo (mỗi tài khoản là một mục «Ralo»). Để trống = mục đầu tiên. Với automation chạy theo sự kiện, chỉ phản ứng với sự kiện của tài khoản đã chọn.
+          name: Tài khoản Ralo điều khiển (tuỳ chọn)
+          description: Chỉ cần khi máy chủ có nhiều tài khoản Ralo (mỗi tài khoản là một mục «Ralo»). Để trống = mục đầu tiên. Với automation chạy theo sự kiện, chỉ phản ứng với sự kiện của tài khoản đã chọn.
           selector:
             config_entry:
               integration: ralo
@@ -39,14 +39,14 @@ blueprint:
             boolean: {}
           default: true
         ma_nguoi:
-          name: Thêm người theo mã Zalo (threadID) - dành cho người lạ
+          name: Thêm người theo mã người nhận (threadID) - dành cho người lạ
           description: Người KHÔNG có trong danh bạ thì dán mã vào đây, mỗi dòng một mã, chỉ gồm chữ số. Xem mã ở app Ralo (mục "Người lạ nhắn tin" hoặc dưới tên trong khung chat).
           selector:
             text:
               multiple: true
           default: []
         ma_nhom:
-          name: Thêm nhóm theo mã Zalo (threadID)
+          name: Thêm nhóm theo mã nhóm (threadID)
           description: Mỗi dòng một mã nhóm, chỉ gồm chữ số. Dùng cho nhóm chưa có trong danh bạ.
           selector:
             text:
@@ -54,7 +54,7 @@ blueprint:
           default: []
         user_ids:
           name: Chỉ cho phép một số thành viên trong nhóm (tuỳ chọn)
-          description: Mã Zalo của người được phép nhắn trong NHÓM. Để trống = mọi thành viên của nhóm đã chọn. Tin 1-1 không bị ảnh hưởng.
+          description: Mã Ralo của người được phép nhắn trong NHÓM. Để trống = mọi thành viên của nhóm đã chọn. Tin 1-1 không bị ảnh hưởng.
           selector:
             text:
               multiple: true
@@ -106,7 +106,7 @@ blueprint:
             boolean: {}
           default: false
         send_error:
-          name: Báo lỗi lên Zalo khi trợ lý không trả lời được
+          name: Báo lỗi lên Ralo khi trợ lý không trả lời được
           description: Tắt đi thì im lặng khi lỗi (chỉ ghi vào nhật ký của Home Assistant).
           selector:
             boolean: {}
@@ -175,7 +175,7 @@ triggers:
 
 conditions:
   - condition: template
-    alias: Đúng tài khoản Zalo (nếu có chọn)
+    alias: Đúng tài khoản Ralo (nếu có chọn)
     value_template: "{{ tai_khoan == '' or not (trigger.event is defined and (trigger.event.event_type | default('')).startswith('ralo')) or (trigger.event.data.entry_id | default('')) == tai_khoan }}"
   - alias: Tin còn mới (bỏ qua tin đến lúc Ralo offline, quá «Chỉ trả lời tin đến trong vòng N phút»)
     condition: template
@@ -222,7 +222,7 @@ actions:
         and result.response.speech is defined and result.response.speech.plain is defined) else '' }}
       can_mention: "{{ mention_sender and is_group and sender_name | length > 0 and (sender_id | string) | length > 0 }}"
   - choose:
-      - alias: Có câu trả lời thì gửi lên Zalo
+      - alias: Có câu trả lời thì gửi lên Ralo
         conditions:
           - condition: template
             value_template: "{{ speech | length > 0 }}"
