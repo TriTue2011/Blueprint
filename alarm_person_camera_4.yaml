@@ -2456,6 +2456,19 @@ actions:
       duong_dan: >
         {% if ghi_de_anh %}{{ ten_file }}{% else %}{{ ten_file }}_{{ context.id }}{% endif %}
 
+  # Ghi đè ảnh cũ = tên tệp cố định. Xoá bộ tệp của lần trước TRƯỚC khi chụp/quay để bước tạo tệp
+  # (continue_on_error) hỏng thì bước gửi không có gì để gửi, thay vì gửi nhầm ảnh/video cũ.
+  # Cần shell_command.xoa_tep_chup trong configuration.yaml (không có thì bước này bị bỏ qua, hành vi như cũ).
+  - if:
+      - condition: template
+        value_template: "{{ ghi_de_anh }}"
+    then:
+      - alias: "Xoá tệp chụp/quay của lần trước"
+        continue_on_error: true
+        action: shell_command.xoa_tep_chup
+        data:
+          tien_to: "{{ duong_dan }}"
+
   # ============================================================
   # BƯỚC 3: CHỜ RỒI CHỤP ẢNH CHO CỬA LỌC
   # Đúng một ảnh, bằng camera phân tích. Cửa lọc chỉ cần biết có ai hay không.
